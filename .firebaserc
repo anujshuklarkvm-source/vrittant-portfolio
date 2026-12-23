@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "aerial-flow-dtpdm",
+    "production": "aerial-flow-dtpdm"
+  }
+}

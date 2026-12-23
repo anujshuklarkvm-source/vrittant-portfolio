@@ -1,0 +1,377 @@
+rules_version = '2';
+
+// ============================================================================
+// Assumed Data Model
+// ============================================================================
+//
+// 1. Collection: /portfolio_profile/{profileId}
+//    Document ID: 'main' (singleton public portfolio profile)
+//    Fields:
+//      - name: string (required, 1..120)
+//      - role: string (required, 1..160)
+//      - email: string (required, valid email format, <= 254)
+//      - bio: string (required, 1..2000)
+//      - ownerUid: string (required, immutable, 1..128, == request.auth.uid on create)
+//      - updatedAt: string (required, ISO-8601 date string, 1..40)
+//      - initials: string (optional, <= 8)
+//      - monogram: string (optional, <= 8)
+//      - location: string (optional, <= 160)
+//      - availability: string (optional, <= 200)
+//      - phone: string (optional, <= 40)
+//      - github: string (optional, '' or http(s) URL, <= 2048)
+//      - linkedin: string (optional, '' or http(s) URL, <= 2048)
+//      - avatar: string (optional, '' or http(s) URL or safe raster data:image base64, <= 450000)
+//      - extendedBio: string (optional, <= 4000)
+//      - skillsByCategory: list (optional, <= 15 items)
+//      - education: list (optional, <= 10 items)
+//      - leadership: list (optional, <= 20 items)
+//      - certifications: list (optional, <= 20 items)
+//
+// 2. Collection: /projects/{projectSlug}
+//    Document ID: {projectSlug} (kebab-case slug matching data.slug)
+//    Fields:
+//      - id: string (required, immutable, 1..80)
+//      - slug: string (required, immutable, 1..100, ^[a-z0-9-]+$, == projectSlug)
+//      - title: string (required, 1..160)
+//      - track: string (required, enum: 'full-stack' | 'ml-ai' | 'mlops-data' | 'backend')
+//      - summary: string (required, 1..1200)
+//      - ownerUid: string (required, immutable, 1..128, == request.auth.uid on create)
+//      - updatedAt: string (required, ISO-8601 date string, 1..40)
+//      - tags: list (optional, <= 30 items)
+//      - date: string (optional, <= 40)
+//      - readingTime: string (optional, <= 40)
+//      - techStack: list (optional, <= 30 items)
+//      - githubUrl: string (optional, '' or http(s) URL, <= 2048)
+//      - liveUrl: string (optional, '' or http(s) URL, <= 2048)
+//      - bannerTheme: string (optional, <= 40)
+//      - architecture: map (optional, keys: ['nodes', 'edges'], nodes <= 40, edges <= 80)
+//      - caseStudy: map (optional, keys: ['problem', 'approach', 'decisions', 'challenges', 'outcomes', 'limitations'])
+//      - relatedPosts: list (optional, <= 20 items)
+//      - order: number (optional, 0..10000)
+//
+// 3. Collection: /articles/{articleSlug}
+//    Document ID: {articleSlug} (kebab-case slug matching data.slug)
+//    Fields:
+//      - id: string (required, immutable, 1..80)
+//      - slug: string (required, immutable, 1..100, ^[a-z0-9-]+$, == articleSlug)
+//      - title: string (required, 1..200)
+//      - track: string (required, enum: 'full-stack' | 'ml-ai' | 'mlops-data' | 'backend')
+//      - summary: string (required, 1..1200)
+//      - ownerUid: string (required, immutable, 1..128, == request.auth.uid on create)
+//      - updatedAt: string (required, ISO-8601 date string, 1..40)
+//      - tags: list (optional, <= 25 items)
+//      - date: string (optional, <= 40)
+//      - readingTime: string (optional, <= 40)
+//      - relatedProjectSlug: string (optional, '' or ^[a-z0-9-]+$, <= 100)
+//      - sections: list (optional, <= 25 items)
+//      - order: number (optional, 0..10000)
+//
+// 4. Collection: /contact_messages/{messageId}
+//    Document ID: {messageId} (matching data.id)
+//    Fields:
+//      - id: string (required, 1..80, == messageId)
+//      - name: string (required, 1..120)
+//      - email: string (required, valid email format, <= 254)
+//      - subject: string (required, 1..200)
+//      - message: string (required, 1..4000)
+//      - senderUid: string (required, 1..128, == request.auth.uid on create)
+//      - createdAt: string (required, ISO-8601 date string, 1..40)
+//
+// ============================================================================
+// Access Matrix
+// ============================================================================
+//
+// - /portfolio_profile/{profileId}
+//     get, list: public (unauthenticated visitors)
+//     create:    isAdmin() only, profileId == 'main', ownerUid == request.auth.uid, isValidPortfolioProfile
+//     update:    isAdmin() only, profileId == 'main', isValidPortfolioProfile, ownerUid immutable
+//     delete:    denied (false)
+//
+// - /projects/{projectSlug}
+//     get, list: public (unauthenticated visitors)
+//     create:    isAdmin() only, slug == projectSlug, ownerUid == request.auth.uid, isValidProjectCaseStudy
+//     update:    isAdmin() only, slug == projectSlug, isValidProjectCaseStudy, ownerUid/id/slug immutable
+//     delete:    isAdmin() only
+//
+// - /articles/{articleSlug}
+//     get, list: public (unauthenticated visitors)
+//     create:    isAdmin() only, slug == articleSlug, ownerUid == request.auth.uid, isValidBlogArticle
+//     update:    isAdmin() only, slug == articleSlug, isValidBlogArticle, ownerUid/id/slug immutable
+//     delete:    isAdmin() only
+//
+// - /contact_messages/{messageId}
+//     get, list: isAdmin() only (strictly private visitor inbox PII)
+//     create:    isAuthenticated() && senderUid == request.auth.uid && id == messageId && isValidContactMessage
+//     update:    denied (false)
+//     delete:    isAdmin() only
+//
+// - All other paths: denied by default
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------------
+    // Authentication & Authority Helpers
+    // ------------------------------------------------------------------------
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'anujshuklarkvm@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // ------------------------------------------------------------------------
+    // Schema & Type Validation Helpers
+    // ------------------------------------------------------------------------
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidStringLimit(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidListLimit(val, maxLen) {
+      return val is list && val.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 3
+        && email.size() <= 254
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string
+        && url.size() <= 2048
+        && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string
+        && url.size() <= 2048
+        && (url == '' || isValidUrl(url));
+    }
+
+    function isValidAvatar(avatar) {
+      return avatar is string
+        && avatar.size() <= 450000
+        && (avatar == ''
+          || isValidUrl(avatar)
+          || avatar.matches("^data:image/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$"));
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string
+        && dateStr.size() >= 1
+        && dateStr.size() <= 40
+        && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}([.][0-9]{1,9})?Z?$");
+    }
+
+    function isValidSlug(slug) {
+      return slug is string
+        && slug.size() >= 1
+        && slug.size() <= 100
+        && slug.matches("^[a-z0-9-]+$");
+    }
+
+    function isValidTrack(track) {
+      return track is string
+        && track in ['full-stack', 'ml-ai', 'mlops-data', 'backend'];
+    }
+
+    function isValidArchitecture(arch) {
+      return arch is map
+        && arch.keys().hasOnly(['nodes', 'edges'])
+        && (!('nodes' in arch) || isValidListLimit(arch.nodes, 40))
+        && (!('edges' in arch) || isValidListLimit(arch.edges, 80));
+    }
+
+    function isValidCaseStudy(cs) {
+      return cs is map
+        && cs.keys().hasOnly(['problem', 'approach', 'decisions', 'challenges', 'outcomes', 'limitations'])
+        && (!('problem' in cs) || isValidStringLimit(cs.problem, 5000))
+        && (!('approach' in cs) || isValidStringLimit(cs.approach, 5000))
+        && (!('decisions' in cs) || isValidListLimit(cs.decisions, 20))
+        && (!('challenges' in cs) || isValidStringLimit(cs.challenges, 5000))
+        && (!('outcomes' in cs) || isValidStringLimit(cs.outcomes, 5000))
+        && (!('limitations' in cs) || isValidStringLimit(cs.limitations, 5000));
+    }
+
+    // ------------------------------------------------------------------------
+    // Domain Validators
+    // ------------------------------------------------------------------------
+    function isValidPortfolioProfile(data) {
+      return hasRequiredFields(['name', 'role', 'email', 'bio', 'ownerUid', 'updatedAt'])
+        && hasOnlyAllowedFields([
+          'name', 'initials', 'monogram', 'role', 'location', 'availability',
+          'email', 'phone', 'github', 'linkedin', 'avatar', 'bio', 'extendedBio',
+          'skillsByCategory', 'education', 'leadership', 'certifications',
+          'ownerUid', 'updatedAt'
+        ])
+        && isValidNonEmptyString(data.name, 120)
+        && isValidNonEmptyString(data.role, 160)
+        && isValidEmail(data.email)
+        && isValidNonEmptyString(data.bio, 2000)
+        && isValidNonEmptyString(data.ownerUid, 128)
+        && isValidDateString(data.updatedAt)
+        && (!('initials' in data) || isValidStringLimit(data.initials, 8))
+        && (!('monogram' in data) || isValidStringLimit(data.monogram, 8))
+        && (!('location' in data) || isValidStringLimit(data.location, 160))
+        && (!('availability' in data) || isValidStringLimit(data.availability, 200))
+        && (!('phone' in data) || isValidStringLimit(data.phone, 40))
+        && (!('github' in data) || isValidOptionalUrl(data.github))
+        && (!('linkedin' in data) || isValidOptionalUrl(data.linkedin))
+        && (!('avatar' in data) || isValidAvatar(data.avatar))
+        && (!('extendedBio' in data) || isValidStringLimit(data.extendedBio, 4000))
+        && (!('skillsByCategory' in data) || isValidListLimit(data.skillsByCategory, 15))
+        && (!('education' in data) || isValidListLimit(data.education, 10))
+        && (!('leadership' in data) || isValidListLimit(data.leadership, 20))
+        && (!('certifications' in data) || isValidListLimit(data.certifications, 20));
+    }
+
+    function isValidProjectCaseStudy(data) {
+      return hasRequiredFields(['id', 'slug', 'title', 'track', 'summary', 'ownerUid', 'updatedAt'])
+        && hasOnlyAllowedFields([
+          'id', 'slug', 'title', 'track', 'tags', 'date', 'readingTime',
+          'summary', 'techStack', 'githubUrl', 'liveUrl', 'bannerTheme',
+          'architecture', 'caseStudy', 'relatedPosts', 'order',
+          'ownerUid', 'updatedAt'
+        ])
+        && isValidNonEmptyString(data.id, 80)
+        && isValidSlug(data.slug)
+        && isValidNonEmptyString(data.title, 160)
+        && isValidTrack(data.track)
+        && isValidNonEmptyString(data.summary, 1200)
+        && isValidNonEmptyString(data.ownerUid, 128)
+        && isValidDateString(data.updatedAt)
+        && (!('tags' in data) || isValidListLimit(data.tags, 30))
+        && (!('date' in data) || isValidStringLimit(data.date, 40))
+        && (!('readingTime' in data) || isValidStringLimit(data.readingTime, 40))
+        && (!('techStack' in data) || isValidListLimit(data.techStack, 30))
+        && (!('githubUrl' in data) || isValidOptionalUrl(data.githubUrl))
+        && (!('liveUrl' in data) || isValidOptionalUrl(data.liveUrl))
+        && (!('bannerTheme' in data) || isValidStringLimit(data.bannerTheme, 40))
+        && (!('architecture' in data) || isValidArchitecture(data.architecture))
+        && (!('caseStudy' in data) || isValidCaseStudy(data.caseStudy))
+        && (!('relatedPosts' in data) || isValidListLimit(data.relatedPosts, 20))
+        && (!('order' in data) || (data.order is number && data.order >= 0 && data.order <= 10000));
+    }
+
+    function isValidBlogArticle(data) {
+      return hasRequiredFields(['id', 'slug', 'title', 'track', 'summary', 'ownerUid', 'updatedAt'])
+        && hasOnlyAllowedFields([
+          'id', 'slug', 'title', 'track', 'tags', 'date', 'readingTime',
+          'relatedProjectSlug', 'summary', 'sections', 'order',
+          'ownerUid', 'updatedAt'
+        ])
+        && isValidNonEmptyString(data.id, 80)
+        && isValidSlug(data.slug)
+        && isValidNonEmptyString(data.title, 200)
+        && isValidTrack(data.track)
+        && isValidNonEmptyString(data.summary, 1200)
+        && isValidNonEmptyString(data.ownerUid, 128)
+        && isValidDateString(data.updatedAt)
+        && (!('tags' in data) || isValidListLimit(data.tags, 25))
+        && (!('date' in data) || isValidStringLimit(data.date, 40))
+        && (!('readingTime' in data) || isValidStringLimit(data.readingTime, 40))
+        && (!('relatedProjectSlug' in data)
+          || (data.relatedProjectSlug is string
+            && data.relatedProjectSlug.size() <= 100
+            && (data.relatedProjectSlug == '' || isValidSlug(data.relatedProjectSlug))))
+        && (!('sections' in data) || isValidListLimit(data.sections, 25))
+        && (!('order' in data) || (data.order is number && data.order >= 0 && data.order <= 10000));
+    }
+
+    function isValidContactMessage(data) {
+      return hasRequiredFields(['id', 'name', 'email', 'subject', 'message', 'senderUid', 'createdAt'])
+        && hasOnlyAllowedFields(['id', 'name', 'email', 'subject', 'message', 'senderUid', 'createdAt'])
+        && isValidNonEmptyString(data.id, 80)
+        && isValidNonEmptyString(data.name, 120)
+        && isValidEmail(data.email)
+        && isValidNonEmptyString(data.subject, 200)
+        && isValidNonEmptyString(data.message, 4000)
+        && isValidNonEmptyString(data.senderUid, 128)
+        && isValidDateString(data.createdAt);
+    }
+
+    // ------------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------------
+
+    // Public portfolio profile (singleton 'main'), writable only by verified admin
+    match /portfolio_profile/{profileId} {
+      allow get, list: if true;
+      allow create: if isAdmin()
+        && profileId == 'main'
+        && request.resource.data.ownerUid == request.auth.uid
+        && isValidPortfolioProfile(request.resource.data);
+      allow update: if isAdmin()
+        && profileId == 'main'
+        && isValidPortfolioProfile(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerUid']);
+      allow delete: if false;
+    }
+
+    // Public project case studies, writable only by verified admin
+    match /projects/{projectSlug} {
+      allow get, list: if true;
+      allow create: if isAdmin()
+        && request.resource.data.slug == projectSlug
+        && request.resource.data.ownerUid == request.auth.uid
+        && isValidProjectCaseStudy(request.resource.data);
+      allow update: if isAdmin()
+        && request.resource.data.slug == projectSlug
+        && isValidProjectCaseStudy(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerUid', 'id', 'slug']);
+      allow delete: if isAdmin();
+    }
+
+    // Public technical blog articles, writable only by verified admin
+    match /articles/{articleSlug} {
+      allow get, list: if true;
+      allow create: if isAdmin()
+        && request.resource.data.slug == articleSlug
+        && request.resource.data.ownerUid == request.auth.uid
+        && isValidBlogArticle(request.resource.data);
+      allow update: if isAdmin()
+        && request.resource.data.slug == articleSlug
+        && isValidBlogArticle(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerUid', 'id', 'slug']);
+      allow delete: if isAdmin();
+    }
+
+    // Private visitor contact inbox: authenticated visitors may submit their own message;
+    // only verified admin may read or delete messages; updates are forbidden.
+    match /contact_messages/{messageId} {
+      allow get, list, delete: if isAdmin();
+      allow create: if isAuthenticated()
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.id == messageId
+        && isValidContactMessage(request.resource.data);
+      allow update: if false;
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

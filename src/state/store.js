@@ -1,7 +1,7 @@
 import { DEFAULT_PROFILE } from '../data/profile.js';
 import { DEFAULT_PROJECTS } from '../data/projects.js';
 import { DEFAULT_ARTICLES } from '../data/articles.js';
-import { sanitizeUrl, sha256Hex, slugify, trimNonEmpty } from '../utils/sanitize.js';
+import { sanitizeUrl, slugify, trimNonEmpty } from '../utils/sanitize.js';
 
 export const STORAGE_KEYS = {
   PROFILE: 'vrittant_profile_v2',
@@ -11,12 +11,7 @@ export const STORAGE_KEYS = {
   BOOKMARKS: 'vrittant_bookmarks_v2',
   THEME: 'vrittant_theme_v2',
   API_URL: 'vrittant_api_url_v2',
-  STUDIO_HASH: 'vrittant_studio_hash_v2',
 };
-
-// Precomputed SHA-256 digest of initial studio passcode (changeable inside Author Studio).
-export const DEFAULT_STUDIO_HASH =
-  '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
 export const HARDENED_BACKEND_SNIPPET = `// server.js — Hardened Express + Nodemailer Contact Endpoint
 import express from 'express';
@@ -427,7 +422,6 @@ export function createStore(providedStorage) {
     messages: loadMessages(),
     bookmarks: loadBookmarks(),
     backendApiUrl: sanitizeUrl(safeRead(storage, STORAGE_KEYS.API_URL) || ''),
-    studioHash: trimNonEmpty(safeRead(storage, STORAGE_KEYS.STUDIO_HASH)) || DEFAULT_STUDIO_HASH,
     filters: {
       track: 'all',
       contentType: 'all', // 'all' | 'projects' | 'articles'
@@ -716,23 +710,36 @@ export function createStore(providedStorage) {
       return { ok: true, url: safe };
     },
 
-    async verifyStudioPasscode(passcode) {
-      const candidate = trimNonEmpty(passcode);
-      if (!candidate) return false;
-      const digest = await sha256Hex(candidate);
-      return digest === state.studioHash;
+    hydrateCloudProfile(rawProfile) {
+      if (!rawProfile || typeof rawProfile !== 'object') return;
+      const next = normalizeProfile(rawProfile);
+      state.profile = next;
+      safeWrite(storage, STORAGE_KEYS.PROFILE, next);
+      notify();
     },
 
-    async updateStudioPasscode(newPasscode) {
-      const candidate = trimNonEmpty(newPasscode);
-      if (candidate.length < 4) {
-        return { ok: false, error: 'Passcode must be at least 4 characters.' };
-      }
-      const digest = await sha256Hex(candidate);
-      const writeRes = safeWrite(storage, STORAGE_KEYS.STUDIO_HASH, digest);
-      if (!writeRes.ok) return writeRes;
-      state.studioHash = digest;
-      return { ok: true };
+    hydrateCloudProjects(rawProjects) {
+      if (!Array.isArray(rawProjects)) return;
+      const next = rawProjects.map((p, i) => normalizeProject(p, i)).filter(Boolean);
+      state.projects = next;
+      safeWrite(storage, STORAGE_KEYS.PROJECTS, next);
+      notify();
+    },
+
+    hydrateCloudArticles(rawArticles) {
+      if (!Array.isArray(rawArticles)) return;
+      const next = rawArticles.map((a, i) => normalizeArticle(a, i)).filter(Boolean);
+      state.articles = next;
+      safeWrite(storage, STORAGE_KEYS.ARTICLES, next);
+      notify();
+    },
+
+    hydrateCloudMessages(rawMessages) {
+      if (!Array.isArray(rawMessages)) return;
+      const next = rawMessages.map((m) => normalizeMessage(m)).filter(Boolean);
+      state.messages = next;
+      safeWrite(storage, STORAGE_KEYS.MESSAGES, next);
+      notify();
     },
 
     exportPortfolioJson() {

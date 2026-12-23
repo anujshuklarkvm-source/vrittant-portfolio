@@ -166,8 +166,14 @@ test('store rejects whitespace-only contact messages and supports CRUD + JSON ex
   assert.equal(store.toggleBookmark('ayur-ganit'), true);
   assert.equal(store.isBookmarked('ayur-ganit'), true);
 
-  assert.equal(await store.verifyStudioPasscode('wrong'), false);
-  assert.equal(await store.verifyStudioPasscode('1234'), true);
+  store.hydrateCloudProfile({ name: 'Anuj Shukla', bio: 'Updated cloud ML & Full-Stack bio' });
+  assert.equal(store.getState().profile.bio, 'Updated cloud ML & Full-Stack bio');
+  store.hydrateCloudProjects([{ title: 'Cloud Synced System', track: 'full-stack', summary: 'Live CMS test' }]);
+  assert.equal(store.getState().projects.length, 1);
+  store.hydrateCloudArticles([{ title: 'Live Blog Post', track: 'ml-ai', summary: 'Live CMS post' }]);
+  assert.equal(store.getState().articles.length, 1);
+  store.resetToDefaults();
+  assert.equal(store.getState().projects.length, 11);
 
   const exported = store.exportPortfolioJson();
   const upserted = store.upsertProject({ title: 'New ML Pipeline', track: 'ml-ai' });

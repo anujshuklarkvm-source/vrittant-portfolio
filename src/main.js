@@ -29,6 +29,26 @@ import {
   syncMailtoFallback,
 } from './components/ContactSection.js';
 import { createAuthorStudio } from './components/AuthorStudio.js';
+import {
+  ADMIN_EMAIL,
+  auth,
+  deleteArticleFromCloud,
+  deleteContactMessageFromCloud,
+  deleteProjectFromCloud,
+  ensureCloudSeeded,
+  isEmbeddedWebview,
+  isPortfolioAdmin,
+  saveArticleToCloud,
+  saveContactMessageToCloud,
+  saveProfileToCloud,
+  saveProjectToCloud,
+  signInWithGoogle,
+  signOutUser,
+  subscribeAdminMessages,
+  subscribeAuth,
+  subscribePublicPortfolio,
+  syncAllDefaultsToCloud,
+} from './firebase.js';
 
 function showToast(message) {
   const container = document.getElementById('toastContainer');
@@ -67,6 +87,24 @@ export function initApp() {
   let lastTriggerEl = null;
   let activeModalId = null;
 
+  const cloudAdapter = {
+    adminEmail: ADMIN_EMAIL,
+    getCurrentUser: () => auth.currentUser,
+    isAdmin: () => isPortfolioAdmin(auth.currentUser),
+    isEmbedded: isEmbeddedWebview,
+    signIn: signInWithGoogle,
+    signOut: signOutUser,
+    ensureSeeded: () => ensureCloudSeeded(store),
+    saveProfile: saveProfileToCloud,
+    saveProject: saveProjectToCloud,
+    deleteProject: deleteProjectFromCloud,
+    saveArticle: saveArticleToCloud,
+    deleteArticle: deleteArticleFromCloud,
+    syncAll: syncAllDefaultsToCloud,
+    saveMessage: saveContactMessageToCloud,
+    deleteMessage: deleteContactMessageFromCloud,
+  };
+
   function closeAllModals(restoreFocus = true) {
     for (const id of ['caseStudyModal', 'articleModal', 'commandPaletteModal', 'studioModal']) {
       const el = document.getElementById(id);
@@ -100,11 +138,16 @@ export function initApp() {
     replaceRoute({ track: store.getState().filters.track });
   }
 
-  const authorStudio = createAuthorStudio(store, showToast, () => {
-    closeAllModals(true);
-    syncRouteAfterModalClose();
-    updateDocumentTitle(null, 'home');
-  });
+  const authorStudio = createAuthorStudio(
+    store,
+    showToast,
+    () => {
+      closeAllModals(true);
+      syncRouteAfterModalClose();
+      updateDocumentTitle(null, 'home');
+    },
+    cloudAdapter
+  );
 
   function openCaseStudy(slug, { syncUrl = true } = {}) {
     const project = store.getProjectBySlug(slug);
@@ -184,7 +227,38 @@ export function initApp() {
   store.subscribe(renderAllSections);
 
   initHeader(store);
-  initContactSection(store, showToast);
+  initContactSection(store, showToast, cloudAdapter);
+
+  // Live Firestore public sync + admin inbox subscription
+  subscribePublicPortfolio({
+    onProfile: (data, active) => {
+      if (active && data) store.hydrateCloudProfile(data);
+    },
+    onProjects: (list, active) => {
+      if (active) store.hydrateCloudProjects(list);
+    },
+    onArticles: (list, active) => {
+      if (active) store.hydrateCloudArticles(list);
+    },
+  });
+
+  let unsubAdminMessages = null;
+  subscribeAuth((user) => {
+    unsubAdminMessages?.();
+    unsubAdminMessages = null;
+    if (isPortfolioAdmin(user)) {
+      ensureCloudSeeded(store).catch(() => {});
+      unsubAdminMessages = subscribeAdminMessages((messages) => {
+        store.hydrateCloudMessages(messages);
+        if (activeModalId === 'studioModal') {
+          authorStudio.render(document.getElementById('studioPanel'));
+        }
+      });
+    }
+    if (activeModalId === 'studioModal') {
+      authorStudio.render(document.getElementById('studioPanel'));
+    }
+  });
 
   // Delegated click handler (supports both HTMLElement and inline SVGElement targets)
   document.addEventListener('click', async (e) => {

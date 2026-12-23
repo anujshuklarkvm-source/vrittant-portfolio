@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import esbuild from 'esbuild';
 import { DEFAULT_PROFILE } from '../src/data/profile.js';
 import { DEFAULT_PROJECTS } from '../src/data/projects.js';
 import { escapeHtml } from '../src/utils/sanitize.js';
@@ -461,9 +462,17 @@ function main() {
   const cssContent = fs.readFileSync(path.join(SRC_DIR, 'styles', 'main.css'), 'utf8');
   fs.writeFileSync(path.join(ASSETS_DIR, 'styles.css'), cssContent, 'utf8');
 
-  // 2. JS bundle asset
-  const jsBundle = buildJsBundle(path.join(SRC_DIR, 'main.js'));
-  fs.writeFileSync(path.join(ASSETS_DIR, 'app.js'), jsBundle, 'utf8');
+  // 2. JS bundle asset (compiled via esbuild including Firebase Web SDK)
+  esbuild.buildSync({
+    entryPoints: [path.join(SRC_DIR, 'main.js')],
+    bundle: true,
+    format: 'iife',
+    platform: 'browser',
+    target: ['es2020'],
+    minify: true,
+    legalComments: 'none',
+    outfile: path.join(ASSETS_DIR, 'app.js'),
+  });
 
   // 3. index.html & synchronized Vrittant_Portfolio.html
   const templateHtml = fs.readFileSync(path.join(SRC_DIR, 'template.html'), 'utf8');

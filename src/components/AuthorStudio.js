@@ -5,62 +5,123 @@ import { copyTextToClipboard } from '../utils/share.js';
 import { HARDENED_BACKEND_SNIPPET } from '../state/store.js';
 
 const ALLOWED_AVATAR_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
-const MAX_AVATAR_BYTES = 512 * 1024;
+const MAX_AVATAR_INPUT_BYTES = 8 * 1024 * 1024;
+const MAX_AVATAR_DATA_URI_CHARS = 380000;
 
-export function createAuthorStudio(store, showToast, onClose) {
-  let unlocked = false;
+async function compressAvatarFile(file) {
+  if (file.type === 'image/gif' && file.size <= 280 * 1024) {
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.addEventListener('load', () => resolve(typeof reader.result === 'string' ? reader.result : ''));
+      reader.addEventListener('error', () => reject(new Error('Failed to read image file.')));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  return await new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.addEventListener('load', () => {
+      try {
+        const maxDim = 480;
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        const width = Math.max(1, Math.round((img.width || maxDim) * scale));
+        const height = Math.max(1, Math.round((img.height || maxDim) * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Canvas context unavailable.'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        let dataUri = canvas.toDataURL('image/webp', 0.85);
+        if (!dataUri.startsWith('data:image/webp') || dataUri.length > MAX_AVATAR_DATA_URI_CHARS) {
+          dataUri = canvas.toDataURL('image/jpeg', 0.82);
+        }
+        URL.revokeObjectURL(objectUrl);
+        resolve(dataUri);
+      } catch (err) {
+        URL.revokeObjectURL(objectUrl);
+        reject(err);
+      }
+    });
+    img.addEventListener('error', () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Unsupported or corrupted image file.'));
+    });
+    img.src = objectUrl;
+  });
+}
+
+export function createAuthorStudio(store, showToast, onClose, cloud = null) {
   let activeTab = 'profile'; // 'profile' | 'content' | 'backup'
   let editingProjectSlug = '';
   let pendingDeleteProjectSlug = '';
   let editingArticleSlug = '';
   let pendingDeleteArticleSlug = '';
   let pendingResetConfirm = false;
+  let authErrorMessage = '';
+  let authPopupFallbackUrl = '';
+  let isSigningIn = false;
+
+  function getAuthUser() {
+    return cloud?.getCurrentUser?.() || null;
+  }
+
+  function isAdminAuthorized() {
+    return Boolean(cloud?.isAdmin?.());
+  }
 
   function renderLocked(panel) {
+    const user = getAuthUser();
+    const adminEmail = cloud?.adminEmail || 'anujshuklarkvm@gmail.com';
+    const embedded = Boolean(cloud?.isEmbedded?.());
+    const fallbackHref = authPopupFallbackUrl || (typeof window !== 'undefined' ? window.location.href : '');
+
+    let statusHtml = '';
+    if (user && !isAdminAuthorized()) {
+      statusHtml = `
+        <div class="card" style="padding:1rem;margin-bottom:1rem">
+          <p class="timeline-desc" style="margin:0 0 0.75rem 0">
+            Signed in as <strong>${escapeHtml(user.email || user.displayName || 'Unknown account')}</strong>.
+            Only the portfolio owner (<strong>${escapeHtml(adminEmail)}</strong>) can publish live CMS changes.
+          </p>
+          <button type="button" class="btn btn-sm" data-action="studio-sign-out">Sign Out &amp; Switch Account</button>
+        </div>
+      `;
+    }
+
     panel.innerHTML = `
       <div class="modal-header">
-        <h2 id="studioTitle" class="section-title">Author Studio</h2>
+        <div>
+          <h2 id="studioTitle" class="section-title">Author Studio</h2>
+          <p class="section-subtitle">Sign in with Google to publish live portfolio, avatar, case study, and blog updates.</p>
+        </div>
         <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">
           ${svgIcon('x', { size: 18 })}
         </button>
       </div>
       <div class="modal-body">
-        <p class="timeline-desc">Local browser authoring studio (persists edits and drafts to localStorage).</p>
-        <form id="studioUnlockForm" class="form-grid" novalidate>
-          <div class="field-group">
-            <label for="studioPasscodeInput" class="field-label">Studio Passcode</label>
-            <input
-              id="studioPasscodeInput"
-              name="passcode"
-              type="password"
-              class="field-input"
-              required
-              placeholder="Enter studio passcode"
-              autocomplete="current-password"
-            />
-          </div>
-          <p id="studioAuthError" class="field-error" role="alert" hidden></p>
-          <div>
-            <button type="submit" class="btn btn-primary">${svgIcon('unlock', { size: 16 })} Unlock Studio</button>
-          </div>
-        </form>
+        ${statusHtml}
+        <p class="timeline-desc">
+          Changes published here sync directly to Cloud Firestore so every visitor sees updates immediately without redeploying.
+        </p>
+        ${authErrorMessage ? `<p id="studioAuthError" class="field-error" role="alert">${escapeHtml(authErrorMessage)}</p>` : '<p id="studioAuthError" class="field-error" role="alert" hidden></p>'}
+        <div class="hero-cta-row" style="margin-top:0.75rem">
+          <button type="button" id="studioGoogleSignInBtn" class="btn btn-primary" data-action="studio-google-signin"${isSigningIn ? ' disabled' : ''}>
+            ${svgIcon('unlock', { size: 16 })} ${isSigningIn ? 'Signing in...' : 'Sign in with Google'}
+          </button>
+          ${
+            (embedded || authPopupFallbackUrl) && fallbackHref
+              ? `<a class="btn btn-sm" href="${escapeHtml(fallbackHref)}" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>`
+              : ''
+          }
+        </div>
       </div>
     `;
-
-    const form = document.getElementById('studioUnlockForm');
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const input = document.getElementById('studioPasscodeInput');
-      const errEl = document.getElementById('studioAuthError');
-      const valid = await store.verifyStudioPasscode(input?.value || '');
-      if (valid) {
-        unlocked = true;
-        render(panel, '#studioTabProfile');
-      } else if (errEl) {
-        errEl.textContent = 'Invalid passcode.';
-        errEl.hidden = false;
-      }
-    });
   }
 
   function renderProfileTab(profile) {
@@ -103,8 +164,8 @@ export function createAuthorStudio(store, showToast, onClose) {
           </div>
 
           <div class="field-group">
-            <label for="studioAvatarInput" class="field-label">Avatar Image URL (https:// or safe data:image)</label>
-            <input id="studioAvatarInput" name="avatar" type="url" class="field-input" placeholder="https://... or leave blank for monogram SVG" value="${escapeHtml(profile.avatar)}" />
+            <label for="studioAvatarInput" class="field-label">Avatar Image URL (https:// or compressed image)</label>
+            <input id="studioAvatarInput" name="avatar" type="url" class="field-input" placeholder="https://... or upload photo below" value="${escapeHtml(profile.avatar)}" />
           </div>
 
           <div class="field-group">
@@ -114,7 +175,7 @@ export function createAuthorStudio(store, showToast, onClose) {
 
           <p id="studioProfileError" class="field-error" role="alert" hidden></p>
           <div class="hero-cta-row" style="margin-top:0">
-            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+            <button type="submit" class="btn btn-primary btn-sm">Publish Profile Live</button>
           </div>
         </form>
 
@@ -122,24 +183,11 @@ export function createAuthorStudio(store, showToast, onClose) {
 
         <div class="form-grid">
           <div class="field-group">
-            <label for="studioAvatarFileInput" class="field-label">Upload Avatar Image (PNG, JPEG, WebP, GIF &le; 512 KB)</label>
+            <label for="studioAvatarFileInput" class="field-label">Upload Profile Photo (PNG, JPEG, WebP, GIF &mdash; auto-optimized for live sync)</label>
             <input id="studioAvatarFileInput" type="file" class="field-input" accept="image/png,image/jpeg,image/webp,image/gif" />
             <p id="studioAvatarUploadError" class="field-error" role="alert" hidden></p>
           </div>
         </div>
-
-        <div class="studio-divider"></div>
-
-        <form id="studioPasscodeForm" class="form-grid" novalidate>
-          <div class="field-group">
-            <label for="studioNewPasscodeInput" class="field-label">Update Studio Passcode (min 4 chars)</label>
-            <div class="studio-inline-row">
-              <input id="studioNewPasscodeInput" name="newPasscode" type="password" class="field-input" minlength="4" placeholder="Enter new passcode" autocomplete="new-password" />
-              <button type="submit" class="btn btn-sm">Update Passcode</button>
-            </div>
-          </div>
-          <p id="studioPasscodeError" class="field-error" role="alert" hidden></p>
-        </form>
       </div>
     `;
   }
@@ -199,7 +247,7 @@ export function createAuthorStudio(store, showToast, onClose) {
 
           <p id="studioProjectError" class="field-error" role="alert" hidden></p>
           <div class="hero-cta-row" style="margin-top:0">
-            <button type="submit" class="btn btn-primary btn-sm">${editingProj ? 'Save Project Changes' : 'Add Project'}</button>
+            <button type="submit" class="btn btn-primary btn-sm">${editingProj ? 'Publish Project Changes' : 'Publish New Project'}</button>
             ${
               editingProj
                 ? `<button type="button" class="btn btn-sm" data-action="studio-cancel-edit-project">Cancel Edit</button>`
@@ -263,7 +311,7 @@ export function createAuthorStudio(store, showToast, onClose) {
           </div>
           <p id="studioArticleError" class="field-error" role="alert" hidden></p>
           <div class="hero-cta-row" style="margin-top:0">
-            <button type="submit" class="btn btn-primary btn-sm">${editingPost ? 'Save Article Changes' : 'Add Article'}</button>
+            <button type="submit" class="btn btn-primary btn-sm">${editingPost ? 'Publish Article Changes' : 'Publish New Article'}</button>
             ${
               editingPost
                 ? `<button type="button" class="btn btn-sm" data-action="studio-cancel-edit-article">Cancel Edit</button>`
@@ -320,7 +368,7 @@ export function createAuthorStudio(store, showToast, onClose) {
         <div class="studio-divider"></div>
 
         <div class="field-group">
-          <label for="studioImportFileInput" class="field-label">Import Portfolio Backup (.json)</label>
+          <label for="studioImportFileInput" class="field-label">Import Portfolio Backup (.json) &amp; Sync Live</label>
           <input id="studioImportFileInput" type="file" class="field-input" accept="application/json,.json" />
           <p id="studioImportError" class="field-error" role="alert" hidden></p>
         </div>
@@ -345,13 +393,13 @@ export function createAuthorStudio(store, showToast, onClose) {
             <h3 style="margin:0">Messages Inbox (${messages.length})</h3>
             ${
               messages.length > 0
-                ? `<button type="button" class="btn btn-sm" data-action="studio-clear-messages">Clear Inbox</button>`
+                ? `<button type="button" class="btn btn-sm" data-action="studio-clear-messages">Clear Local Inbox</button>`
                 : ''
             }
           </div>
           ${
             messages.length === 0
-              ? '<p class="timeline-desc">No visitor messages stored locally yet.</p>'
+              ? '<p class="timeline-desc">No visitor messages in inbox yet.</p>'
               : messages
                   .map(
                     (m) => `
@@ -374,8 +422,198 @@ export function createAuthorStudio(store, showToast, onClose) {
     `;
   }
 
+  function wireLockedEvents(panel) {
+    if (panel.dataset.studioWired) return;
+    panel.dataset.studioWired = 'true';
+    wireSharedPanelClicks(panel);
+  }
+
+  async function handleGoogleSignIn(panel) {
+    if (isSigningIn || !cloud?.signIn) return;
+    isSigningIn = true;
+    authErrorMessage = '';
+    authPopupFallbackUrl = '';
+    render(panel, '#studioGoogleSignInBtn');
+
+    const res = await cloud.signIn();
+    isSigningIn = false;
+
+    if (res.redirected) return;
+    if (res.ok) {
+      if (cloud.isAdmin()) {
+        try {
+          await cloud.ensureSeeded?.();
+          showToast('Signed in! Live Cloud CMS active.');
+        } catch (err) {
+          authErrorMessage = err instanceof Error ? err.message : 'Cloud sync initialization failed.';
+        }
+      } else {
+        showToast('Signed in (read-only account).');
+      }
+      render(panel);
+      return;
+    }
+
+    const code = res.code || '';
+    if (
+      code === 'auth/popup-blocked' ||
+      code === 'auth/popup-closed-by-user' ||
+      code === 'auth/cancelled-popup-request' ||
+      code === 'auth/unauthorized-domain'
+    ) {
+      authPopupFallbackUrl = typeof window !== 'undefined' ? window.location.href : '';
+      authErrorMessage =
+        code === 'auth/unauthorized-domain'
+          ? 'This domain is authorizing Google Sign-In (may take up to 60s). Try again or open directly in browser.'
+          : 'Sign-in popup did not complete. Click Sign in with Google again or use Open in Browser to Sign In.';
+    } else {
+      authErrorMessage = res.message || 'Google Sign-In failed.';
+    }
+    render(panel, '#studioGoogleSignInBtn');
+  }
+
+  function wireSharedPanelClicks(panel) {
+    panel.addEventListener('click', async (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const actionEl = target.closest('[data-action]');
+      if (!actionEl) return;
+      const action = actionEl.getAttribute('data-action');
+      const slug = actionEl.getAttribute('data-slug') || '';
+
+      if (action === 'close-modal') {
+        onClose();
+      } else if (action === 'studio-google-signin') {
+        await handleGoogleSignIn(panel);
+      } else if (action === 'studio-sign-out' || action === 'lock-studio') {
+        await cloud?.signOut?.();
+        editingProjectSlug = '';
+        pendingDeleteProjectSlug = '';
+        editingArticleSlug = '';
+        pendingDeleteArticleSlug = '';
+        pendingResetConfirm = false;
+        authErrorMessage = '';
+        showToast('Signed out of Author Studio.');
+        render(panel, '#studioGoogleSignInBtn');
+      } else if (action === 'studio-edit-project') {
+        editingProjectSlug = slug;
+        pendingDeleteProjectSlug = '';
+        render(panel, '#studioProjTitle');
+      } else if (action === 'studio-cancel-edit-project') {
+        editingProjectSlug = '';
+        render(panel, '#studioProjTitle');
+      } else if (action === 'studio-delete-project') {
+        pendingDeleteProjectSlug = slug;
+        render(panel, '[data-action="studio-cancel-delete-project"]');
+      } else if (action === 'studio-cancel-delete-project') {
+        const prevSlug = pendingDeleteProjectSlug;
+        pendingDeleteProjectSlug = '';
+        render(
+          panel,
+          prevSlug ? `[data-action="studio-delete-project"][data-slug="${prevSlug}"]` : '#studioTabContent'
+        );
+      } else if (action === 'studio-confirm-delete-project') {
+        const res = store.deleteProject(slug);
+        pendingDeleteProjectSlug = '';
+        if (editingProjectSlug === slug) editingProjectSlug = '';
+        if (res.ok) {
+          try {
+            await cloud?.deleteProject?.(slug);
+            showToast('Case study deleted from Cloud.');
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : 'Deleted locally; cloud delete failed.');
+          }
+        }
+        render(panel, '#studioProjTitle');
+      } else if (action === 'studio-edit-article') {
+        editingArticleSlug = slug;
+        pendingDeleteArticleSlug = '';
+        render(panel, '#studioPostTitle');
+      } else if (action === 'studio-cancel-edit-article') {
+        editingArticleSlug = '';
+        render(panel, '#studioPostTitle');
+      } else if (action === 'studio-delete-article') {
+        pendingDeleteArticleSlug = slug;
+        render(panel, '[data-action="studio-cancel-delete-article"]');
+      } else if (action === 'studio-cancel-delete-article') {
+        const prevSlug = pendingDeleteArticleSlug;
+        pendingDeleteArticleSlug = '';
+        render(
+          panel,
+          prevSlug ? `[data-action="studio-delete-article"][data-slug="${prevSlug}"]` : '#studioTabContent'
+        );
+      } else if (action === 'studio-confirm-delete-article') {
+        const res = store.deleteArticle(slug);
+        pendingDeleteArticleSlug = '';
+        if (editingArticleSlug === slug) editingArticleSlug = '';
+        if (res.ok) {
+          try {
+            await cloud?.deleteArticle?.(slug);
+            showToast('Article deleted from Cloud.');
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : 'Deleted locally; cloud delete failed.');
+          }
+        }
+        render(panel, '#studioPostTitle');
+      } else if (action === 'export-json') {
+        const json = store.exportPortfolioJson();
+        const copied = await copyTextToClipboard(json);
+        try {
+          const blob = new Blob([json], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'vrittant-portfolio-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        } catch {
+          // Clipboard copy still succeeds in headless/restricted contexts
+        }
+        showToast(copied ? 'Portfolio JSON exported and copied.' : 'Portfolio JSON exported.');
+      } else if (action === 'copy-backend-snippet') {
+        const ok = await copyTextToClipboard(HARDENED_BACKEND_SNIPPET);
+        showToast(ok ? 'Hardened Express/Nodemailer snippet copied.' : 'Copy failed.');
+      } else if (action === 'studio-request-reset') {
+        pendingResetConfirm = true;
+        render(panel, '[data-action="studio-cancel-reset"]');
+      } else if (action === 'studio-cancel-reset') {
+        pendingResetConfirm = false;
+        render(panel, '[data-action="studio-request-reset"]');
+      } else if (action === 'studio-confirm-reset') {
+        store.resetToDefaults();
+        pendingResetConfirm = false;
+        editingProjectSlug = '';
+        editingArticleSlug = '';
+        try {
+          await cloud?.syncAll?.(store.getState());
+          showToast('Defaults published live to Cloud.');
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'Reset locally; cloud sync failed.');
+        }
+        render(panel, '[data-action="studio-request-reset"]');
+      } else if (action === 'studio-delete-message') {
+        const id = actionEl.getAttribute('data-id') || '';
+        if (store.deleteMessage(id).ok) {
+          try {
+            await cloud?.deleteMessage?.(id);
+          } catch {
+            // Keep UI responsive if offline
+          }
+          showToast('Message removed.');
+          render(panel, '#studioTabBackup');
+        }
+      } else if (action === 'studio-clear-messages') {
+        if (store.clearMessages().ok) {
+          showToast('Local inbox cleared.');
+          render(panel, '#studioTabBackup');
+        }
+      }
+    });
+  }
+
   function wireUnlockedEvents(panel) {
-    // Tab switching
     const tabs = Array.from(panel.querySelectorAll('[role="tab"]'));
     tabs.forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => {
@@ -394,7 +632,7 @@ export function createAuthorStudio(store, showToast, onClose) {
     });
 
     // Profile form
-    document.getElementById('studioProfileForm')?.addEventListener('submit', (e) => {
+    document.getElementById('studioProfileForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.currentTarget;
       const errEl = document.getElementById('studioProfileError');
@@ -438,16 +676,27 @@ export function createAuthorStudio(store, showToast, onClose) {
         avatar: rawAvatar,
         bio: String(data.get('bio') || ''),
       });
-      if (res.ok) {
-        showToast('Profile updated.');
-      } else if (errEl) {
-        errEl.textContent = res.error || 'Failed to update profile.';
-        errEl.hidden = false;
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error || 'Failed to update profile.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      try {
+        await cloud?.saveProfile?.(res.profile);
+        showToast('Profile published live to Cloud.');
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err instanceof Error ? err.message : 'Cloud publish failed.';
+          errEl.hidden = false;
+        }
       }
     });
 
-    // Avatar file upload validation (MIME + <= 512KB)
-    document.getElementById('studioAvatarFileInput')?.addEventListener('change', (e) => {
+    // Avatar file upload with automatic compression for Firestore document size limits
+    document.getElementById('studioAvatarFileInput')?.addEventListener('change', async (e) => {
       const input = e.currentTarget;
       const errEl = document.getElementById('studioAvatarUploadError');
       const file = input.files?.[0];
@@ -461,22 +710,21 @@ export function createAuthorStudio(store, showToast, onClose) {
         input.value = '';
         return;
       }
-      if (file.size > MAX_AVATAR_BYTES) {
+      if (file.size > MAX_AVATAR_INPUT_BYTES) {
         if (errEl) {
-          errEl.textContent = 'Image exceeds 512 KB limit. Choose a smaller file.';
+          errEl.textContent = 'Image exceeds 8 MB limit. Choose a smaller photo.';
           errEl.hidden = false;
         }
         input.value = '';
         return;
       }
 
-      const reader = new FileReader();
-      reader.addEventListener('load', () => {
-        const result = typeof reader.result === 'string' ? reader.result : '';
-        const safeDataUri = sanitizeUrl(result, { allowDataImage: true });
-        if (!safeDataUri) {
+      try {
+        const compressed = await compressAvatarFile(file);
+        const safeDataUri = sanitizeUrl(compressed, { allowDataImage: true });
+        if (!safeDataUri || safeDataUri.length > MAX_AVATAR_DATA_URI_CHARS) {
           if (errEl) {
-            errEl.textContent = 'Unsupported image encoding.';
+            errEl.textContent = 'Could not compress photo under Firestore limit. Try a smaller image or URL.';
             errEl.hidden = false;
           }
           return;
@@ -484,33 +732,20 @@ export function createAuthorStudio(store, showToast, onClose) {
         if (errEl) errEl.hidden = true;
         const res = store.updateProfile({ avatar: safeDataUri });
         if (res.ok) {
-          showToast('Avatar image updated.');
+          await cloud?.saveProfile?.(res.profile);
+          showToast('Profile photo published live to Cloud.');
           render(panel, '#studioAvatarFileInput');
         }
-      });
-      reader.readAsDataURL(file);
-    });
-
-    // Change passcode
-    document.getElementById('studioPasscodeForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const input = document.getElementById('studioNewPasscodeInput');
-      const errEl = document.getElementById('studioPasscodeError');
-      const res = await store.updateStudioPasscode(input?.value || '');
-      if (!res.ok) {
+      } catch (err) {
         if (errEl) {
-          errEl.textContent = res.error || 'Unable to update passcode.';
+          errEl.textContent = err instanceof Error ? err.message : 'Unsupported image encoding.';
           errEl.hidden = false;
         }
-        return;
       }
-      if (errEl) errEl.hidden = true;
-      if (input) input.value = '';
-      showToast('Studio passcode updated.');
     });
 
     // Project Add / Edit form
-    document.getElementById('studioProjectForm')?.addEventListener('submit', (e) => {
+    document.getElementById('studioProjectForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.currentTarget;
       const errEl = document.getElementById('studioProjectError');
@@ -573,13 +808,22 @@ export function createAuthorStudio(store, showToast, onClose) {
         return;
       }
 
-      editingProjectSlug = '';
-      showToast(existing ? 'Case study updated.' : 'New case study added.');
-      render(panel, '#studioProjTitle');
+      try {
+        const idx = store.getState().projects.findIndex((p) => p.slug === res.project.slug);
+        await cloud?.saveProject?.(res.project, idx >= 0 ? idx : 0);
+        editingProjectSlug = '';
+        showToast(existing ? 'Case study published live.' : 'New case study published live.');
+        render(panel, '#studioProjTitle');
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err instanceof Error ? err.message : 'Cloud publish failed.';
+          errEl.hidden = false;
+        }
+      }
     });
 
     // Article Add / Edit form
-    document.getElementById('studioArticleForm')?.addEventListener('submit', (e) => {
+    document.getElementById('studioArticleForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.currentTarget;
       const errEl = document.getElementById('studioArticleError');
@@ -610,12 +854,21 @@ export function createAuthorStudio(store, showToast, onClose) {
         return;
       }
 
-      editingArticleSlug = '';
-      showToast(existing ? 'Article updated.' : 'New article added.');
-      render(panel, '#studioPostTitle');
+      try {
+        const idx = store.getState().articles.findIndex((a) => a.slug === res.article.slug);
+        await cloud?.saveArticle?.(res.article, idx >= 0 ? idx : 0);
+        editingArticleSlug = '';
+        showToast(existing ? 'Article published live.' : 'New article published live.');
+        render(panel, '#studioPostTitle');
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err instanceof Error ? err.message : 'Cloud publish failed.';
+          errEl.hidden = false;
+        }
+      }
     });
 
-    // JSON Import
+    // JSON Import + sync to cloud
     document.getElementById('studioImportFileInput')?.addEventListener('change', (e) => {
       const input = e.currentTarget;
       const errEl = document.getElementById('studioImportError');
@@ -623,7 +876,7 @@ export function createAuthorStudio(store, showToast, onClose) {
       if (!file) return;
 
       const reader = new FileReader();
-      reader.addEventListener('load', () => {
+      reader.addEventListener('load', async () => {
         const text = typeof reader.result === 'string' ? reader.result : '';
         const res = store.importPortfolioJson(text);
         if (!res.ok) {
@@ -635,7 +888,12 @@ export function createAuthorStudio(store, showToast, onClose) {
           return;
         }
         if (errEl) errEl.hidden = true;
-        showToast('Portfolio JSON imported.');
+        try {
+          await cloud?.syncAll?.(store.getState());
+          showToast('Portfolio JSON imported and published live.');
+        } catch (err) {
+          showToast(err instanceof Error ? err.message : 'Imported locally; cloud sync failed.');
+        }
         render(panel, '#studioImportFileInput');
       });
       reader.readAsText(file);
@@ -659,119 +917,9 @@ export function createAuthorStudio(store, showToast, onClose) {
       render(panel, '#studioApiUrlInput');
     });
 
-    // Delegated button actions inside Studio panel (attach once per panel)
     if (!panel.dataset.studioWired) {
       panel.dataset.studioWired = 'true';
-      panel.addEventListener('click', async (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-        const actionEl = target.closest('[data-action]');
-        if (!actionEl) return;
-        const action = actionEl.getAttribute('data-action');
-        const slug = actionEl.getAttribute('data-slug') || '';
-
-        if (action === 'close-modal') {
-          onClose();
-        } else if (action === 'lock-studio') {
-          unlocked = false;
-          editingProjectSlug = '';
-          pendingDeleteProjectSlug = '';
-          editingArticleSlug = '';
-          pendingDeleteArticleSlug = '';
-          pendingResetConfirm = false;
-          render(panel, '#studioPasscodeInput');
-        } else if (action === 'studio-edit-project') {
-          editingProjectSlug = slug;
-          pendingDeleteProjectSlug = '';
-          render(panel, '#studioProjTitle');
-        } else if (action === 'studio-cancel-edit-project') {
-          editingProjectSlug = '';
-          render(panel, '#studioProjTitle');
-        } else if (action === 'studio-delete-project') {
-          pendingDeleteProjectSlug = slug;
-          render(panel, '[data-action="studio-cancel-delete-project"]');
-        } else if (action === 'studio-cancel-delete-project') {
-          const prevSlug = pendingDeleteProjectSlug;
-          pendingDeleteProjectSlug = '';
-          render(
-            panel,
-            prevSlug ? `[data-action="studio-delete-project"][data-slug="${prevSlug}"]` : '#studioTabContent'
-          );
-        } else if (action === 'studio-confirm-delete-project') {
-          const res = store.deleteProject(slug);
-          pendingDeleteProjectSlug = '';
-          if (editingProjectSlug === slug) editingProjectSlug = '';
-          if (res.ok) showToast('Case study deleted.');
-          render(panel, '#studioProjTitle');
-        } else if (action === 'studio-edit-article') {
-          editingArticleSlug = slug;
-          pendingDeleteArticleSlug = '';
-          render(panel, '#studioPostTitle');
-        } else if (action === 'studio-cancel-edit-article') {
-          editingArticleSlug = '';
-          render(panel, '#studioPostTitle');
-        } else if (action === 'studio-delete-article') {
-          pendingDeleteArticleSlug = slug;
-          render(panel, '[data-action="studio-cancel-delete-article"]');
-        } else if (action === 'studio-cancel-delete-article') {
-          const prevSlug = pendingDeleteArticleSlug;
-          pendingDeleteArticleSlug = '';
-          render(
-            panel,
-            prevSlug ? `[data-action="studio-delete-article"][data-slug="${prevSlug}"]` : '#studioTabContent'
-          );
-        } else if (action === 'studio-confirm-delete-article') {
-          const res = store.deleteArticle(slug);
-          pendingDeleteArticleSlug = '';
-          if (editingArticleSlug === slug) editingArticleSlug = '';
-          if (res.ok) showToast('Article deleted.');
-          render(panel, '#studioPostTitle');
-        } else if (action === 'export-json') {
-          const json = store.exportPortfolioJson();
-          const copied = await copyTextToClipboard(json);
-          try {
-            const blob = new Blob([json], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'vrittant-portfolio-backup.json';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-          } catch {
-            // Clipboard copy still succeeds in headless/restricted contexts
-          }
-          showToast(copied ? 'Portfolio JSON exported and copied.' : 'Portfolio JSON exported.');
-        } else if (action === 'copy-backend-snippet') {
-          const ok = await copyTextToClipboard(HARDENED_BACKEND_SNIPPET);
-          showToast(ok ? 'Hardened Express/Nodemailer snippet copied.' : 'Copy failed.');
-        } else if (action === 'studio-request-reset') {
-          pendingResetConfirm = true;
-          render(panel, '[data-action="studio-cancel-reset"]');
-        } else if (action === 'studio-cancel-reset') {
-          pendingResetConfirm = false;
-          render(panel, '[data-action="studio-request-reset"]');
-        } else if (action === 'studio-confirm-reset') {
-          store.resetToDefaults();
-          pendingResetConfirm = false;
-          editingProjectSlug = '';
-          editingArticleSlug = '';
-          showToast('Portfolio reset to verified defaults.');
-          render(panel, '[data-action="studio-request-reset"]');
-        } else if (action === 'studio-delete-message') {
-          const id = actionEl.getAttribute('data-id') || '';
-          if (store.deleteMessage(id).ok) {
-            showToast('Message removed.');
-            render(panel, '#studioTabBackup');
-          }
-        } else if (action === 'studio-clear-messages') {
-          if (store.clearMessages().ok) {
-            showToast('Inbox cleared.');
-            render(panel, '#studioTabBackup');
-          }
-        }
-      });
+      wireSharedPanelClicks(panel);
     }
   }
 
@@ -782,8 +930,8 @@ export function createAuthorStudio(store, showToast, onClose) {
     const candidates = [];
     if (focusSelector) candidates.push(panel.querySelector(focusSelector));
     if (fallbackId) candidates.push(document.getElementById(fallbackId));
-    if (!unlocked) {
-      candidates.push(document.getElementById('studioPasscodeInput'));
+    if (!isAdminAuthorized()) {
+      candidates.push(document.getElementById('studioGoogleSignInBtn'));
     } else {
       candidates.push(panel.querySelector('[role="tab"][aria-selected="true"]'));
     }
@@ -806,21 +954,23 @@ export function createAuthorStudio(store, showToast, onClose) {
         ? document.activeElement.id
         : '';
 
-    if (!unlocked) {
+    if (!isAdminAuthorized()) {
       renderLocked(panel);
+      wireLockedEvents(panel);
       restoreStudioFocus(panel, focusSelector, prevFocusId);
       return;
     }
 
     const state = store.getState();
+    const user = getAuthUser();
     panel.innerHTML = `
       <div class="modal-header">
         <div>
-          <h2 id="studioTitle" class="section-title">Author Studio (Unlocked)</h2>
-          <p class="section-subtitle">Local Browser Studio &mdash; edits persist in your browser's localStorage.</p>
+          <h2 id="studioTitle" class="section-title">Author Studio (Live Cloud CMS)</h2>
+          <p class="section-subtitle">Signed in as ${escapeHtml(user?.email || '')} &mdash; edits publish live to Firestore.</p>
         </div>
         <div class="studio-item-actions">
-          <button type="button" class="btn btn-sm" data-action="lock-studio">${svgIcon('lock', { size: 14 })} Lock Studio</button>
+          <button type="button" class="btn btn-sm" data-action="studio-sign-out">${svgIcon('lock', { size: 14 })} Sign Out</button>
           <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">
             ${svgIcon('x', { size: 18 })}
           </button>
@@ -869,9 +1019,9 @@ export function createAuthorStudio(store, showToast, onClose) {
 
   return {
     render,
-    isUnlocked: () => unlocked,
-    lock: () => {
-      unlocked = false;
+    isUnlocked: isAdminAuthorized,
+    lock: async () => {
+      await cloud?.signOut?.();
     },
   };
 }

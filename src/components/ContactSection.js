@@ -52,7 +52,7 @@ export function syncMailtoFallback(store) {
   }
 }
 
-export function initContactSection(store, showToast) {
+export function initContactSection(store, showToast, cloud = null) {
   const contactForm = document.getElementById('contactForm');
   syncMailtoFallback(store);
 
@@ -83,6 +83,16 @@ export function initContactSection(store, showToast) {
     const saved = store.addMessage({ name, email, subject, message });
     const { backendApiUrl } = store.getState();
 
+    let deliveredCloud = false;
+    if (saved.ok && cloud?.saveMessage) {
+      try {
+        const cloudRes = await cloud.saveMessage(saved.message);
+        deliveredCloud = Boolean(cloudRes?.ok);
+      } catch {
+        deliveredCloud = false;
+      }
+    }
+
     if (backendApiUrl) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
@@ -99,8 +109,10 @@ export function initContactSection(store, showToast) {
       } finally {
         clearTimeout(timer);
       }
+    } else if (deliveredCloud) {
+      showToast('Message delivered to Cloud Inbox!');
     } else if (saved.ok) {
-      showToast('Message saved! You can also use Open in Email App.');
+      showToast('Message saved! Use Open in Email App to send directly.');
     }
 
     contactForm.reset();

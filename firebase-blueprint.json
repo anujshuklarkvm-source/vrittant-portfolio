@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "PortfolioProfile": {
+      "title": "PortfolioProfile",
+      "description": "Public Full-Stack & ML Engineering profile document for Vrittant portfolio",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "initials": { "type": "string", "maxLength": 8 },
+        "monogram": { "type": "string", "maxLength": 8 },
+        "role": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "availability": { "type": "string", "maxLength": 200 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "github": { "type": "string", "maxLength": 2048 },
+        "linkedin": { "type": "string", "maxLength": 2048 },
+        "avatar": { "type": "string", "maxLength": 450000 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "extendedBio": { "type": "string", "maxLength": 4000 },
+        "skillsByCategory": { "type": "array", "maxItems": 15 },
+        "education": { "type": "array", "maxItems": 10 },
+        "leadership": { "type": "array", "maxItems": 20 },
+        "certifications": { "type": "array", "maxItems": 20 },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "ownerUid": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "role", "email", "bio", "ownerUid", "updatedAt"]
+    },
+    "ProjectCaseStudy": {
+      "title": "ProjectCaseStudy",
+      "description": "Shareable engineering project and interactive case study",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "track": { "type": "string", "enum": ["full-stack", "ml-ai", "mlops-data", "backend"] },
+        "tags": { "type": "array", "maxItems": 30 },
+        "date": { "type": "string", "maxLength": 40 },
+        "readingTime": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "techStack": { "type": "array", "maxItems": 30 },
+        "githubUrl": { "type": "string", "maxLength": 2048 },
+        "liveUrl": { "type": "string", "maxLength": 2048 },
+        "bannerTheme": { "type": "string", "maxLength": 40 },
+        "architecture": { "type": "object" },
+        "caseStudy": { "type": "object" },
+        "relatedPosts": { "type": "array", "maxItems": 20 },
+        "order": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "slug", "title", "track", "summary", "ownerUid", "updatedAt"]
+    },
+    "BlogArticle": {
+      "title": "BlogArticle",
+      "description": "Technical blog article linked to engineering case studies",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "track": { "type": "string", "enum": ["full-stack", "ml-ai", "mlops-data", "backend"] },
+        "tags": { "type": "array", "maxItems": 25 },
+        "date": { "type": "string", "maxLength": 40 },
+        "readingTime": { "type": "string", "maxLength": 40 },
+        "relatedProjectSlug": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "sections": { "type": "array", "maxItems": 25 },
+        "order": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "slug", "title", "track", "summary", "ownerUid", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact inquiry sent to the portfolio owner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 4000 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "email", "subject", "message", "senderUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/portfolio_profile/{profileId}": {
+      "schema": "PortfolioProfile",
+      "description": "Publicly readable portfolio profile (singleton doc id 'main'), writable only by portfolio admin"
+    },
+    "/projects/{projectSlug}": {
+      "schema": "ProjectCaseStudy",
+      "description": "Publicly readable project case studies, writable only by portfolio admin"
+    },
+    "/articles/{articleSlug}": {
+      "schema": "BlogArticle",
+      "description": "Publicly readable technical blog articles, writable only by portfolio admin"
+    },
+    "/contact_messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Authenticated contact messages created by signed-in visitors and readable/deletable only by portfolio admin"
+    }
+  }
+}

@@ -44,7 +44,7 @@ export function renderCaseStudyReader(panel, project, store) {
 
     <div class="modal-body">
       <div class="share-toolbar no-print" role="group" aria-label="Share and export case study">
-        <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">${svgIcon('link', { size: 14 })} Copy Share Link</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">${svgIcon('link', { size: 14 })} Copy share link</button>
         <button type="button" class="btn btn-sm" data-action="native-share" data-slug="${escapeHtml(project.slug)}">${svgIcon('share', { size: 14 })} Share</button>
         <a href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
         <a href="${escapeHtml(social.x)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">X</a>
@@ -55,24 +55,24 @@ export function renderCaseStudyReader(panel, project, store) {
       </div>
 
       <section>
-        <h3>1. Problem Statement</h3>
+        <h3>1. Problem statement</h3>
         <p>${escapeHtml(cs.problem || project.summary)}</p>
       </section>
 
       ${renderArchitectureSvg(project)}
 
       <section>
-        <h3>2. Architecture &amp; Engineering Approach</h3>
+        <h3>2. Architecture &amp; engineering approach</h3>
         <p>${escapeHtml(cs.approach || '')}</p>
       </section>
 
       ${
         Array.isArray(cs.decisions) && cs.decisions.length > 0
           ? `<section>
-              <h3>3. Key Engineering Decisions (Why X over Y)</h3>
+              <h3>3. Key engineering decisions (why X over Y)</h3>
               <div class="table-wrap">
                 <table class="decision-table">
-                  <thead><tr><th>Decision</th><th>Chosen Approach</th><th>Alternative Rejected</th></tr></thead>
+                  <thead><tr><th>Decision</th><th>Chosen approach</th><th>Alternative rejected</th></tr></thead>
                   <tbody>
                     ${cs.decisions
                       .map(
@@ -90,22 +90,22 @@ export function renderCaseStudyReader(panel, project, store) {
       ${
         cs.challenges
           ? `<section>
-              <h3>4. Challenges &amp; Trade-offs</h3>
+              <h3>4. Challenges &amp; trade-offs</h3>
               <p>${escapeHtml(cs.challenges)}</p>
             </section>`
           : ''
       }
 
       <section>
-        <h3>5. Verified Outcomes &amp; Honest Limitations</h3>
+        <h3>5. Verified outcomes &amp; scope</h3>
         <p>${escapeHtml(cs.outcomes || '')}</p>
-        ${cs.limitations ? `<p class="timeline-desc"><strong>Scope &amp; Limitations:</strong> ${escapeHtml(cs.limitations)}</p>` : ''}
+        ${cs.limitations ? `<p class="timeline-desc"><strong>Scope &amp; limitations:</strong> ${escapeHtml(cs.limitations)}</p>` : ''}
       </section>
 
       ${
         relatedArticles.length > 0
           ? `<section class="related-chronicles no-print">
-              <h3>Related Vrittant Chronicles</h3>
+              <h3>Related technical notes</h3>
               <div class="hero-cta-row" style="margin-top:0.5rem">
                 ${relatedArticles
                   .map(
@@ -126,12 +126,12 @@ export function renderCaseStudyReader(panel, project, store) {
       <div class="case-study-links">
         ${
           safeGithub
-            ? `<a href="${escapeHtml(safeGithub)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('github', { size: 15 })} View Repository</a>`
-            : `<span class="timeline-desc">Repository link pending (configurable in Author Studio)</span>`
+            ? `<a href="${escapeHtml(safeGithub)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('github', { size: 15 })} View repository</a>`
+            : `<span class="timeline-desc">Repository link pending (configurable in Author studio)</span>`
         }
         ${
           safeLive
-            ? `<a href="${escapeHtml(safeLive)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('externalLink', { size: 15 })} Live Demo</a>`
+            ? `<a href="${escapeHtml(safeLive)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('externalLink', { size: 15 })} Live demo</a>`
             : ''
         }
       </div>
@@ -139,10 +139,10 @@ export function renderCaseStudyReader(panel, project, store) {
         prevProject && nextProject
           ? `<div class="case-study-nav no-print">
               <button type="button" class="btn btn-sm" data-action="prev-project" data-slug="${escapeHtml(prevProject.slug)}">
-                ${svgIcon('chevronLeft', { size: 14 })} Previous Case Study
+                ${svgIcon('chevronLeft', { size: 14 })} Previous case study
               </button>
               <button type="button" class="btn btn-sm" data-action="next-project" data-slug="${escapeHtml(nextProject.slug)}">
-                Next Case Study ${svgIcon('chevronRight', { size: 14 })}
+                Next case study ${svgIcon('chevronRight', { size: 14 })}
               </button>
             </div>`
           : ''

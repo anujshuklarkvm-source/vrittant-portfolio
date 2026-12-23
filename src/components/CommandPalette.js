@@ -7,14 +7,14 @@ export function renderCommandPalette(panel, store) {
 
   panel.innerHTML = `
     <div class="modal-header">
-      <h2 id="commandPaletteTitle" class="section-title">Command Palette</h2>
+      <h2 id="commandPaletteTitle" class="section-title">Command palette</h2>
       <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close command palette">
         ${svgIcon('x', { size: 18 })}
       </button>
     </div>
     <div class="modal-body">
       <div class="field-group">
-        <label for="paletteSearchInput" class="field-label">Jump to a Case Study, Technical Chronicle, Skill, or Action</label>
+        <label for="paletteSearchInput" class="field-label">Jump to a case study, technical note, skill, or action</label>
         <input
           id="paletteSearchInput"
           type="search"
@@ -80,10 +80,10 @@ export function renderCommandPalette(panel, store) {
       : [];
 
     const quickActions = [
-      { label: 'Toggle Color Theme (Light / Dark)', action: 'toggle-theme-palette', badge: 'Action' },
-      { label: 'Copy Portfolio Link', action: 'copy-portfolio-link', badge: 'Action' },
-      { label: 'Jump to Contact Section', action: 'jump-contact', badge: 'Section' },
-      { label: 'Open Author Studio', action: 'open-studio', badge: 'Studio' },
+      { label: 'Toggle color theme (light / dark)', action: 'toggle-theme-palette', badge: 'Action' },
+      { label: 'Copy portfolio link', action: 'copy-portfolio-link', badge: 'Action' },
+      { label: 'Jump to contact section', action: 'jump-contact', badge: 'Section' },
+      { label: 'Open author studio', action: 'open-studio', badge: 'Studio' },
     ].filter((act) => !q || act.label.toLowerCase().includes(q));
 
     const itemsHtml = [
@@ -91,20 +91,20 @@ export function renderCommandPalette(panel, store) {
         (p) =>
           `<button type="button" role="option" class="btn palette-item" data-action="open-project" data-slug="${escapeHtml(p.slug)}">
             <span>${escapeHtml(p.title)}</span>
-            <span class="badge badge-track">Case Study</span>
+            <span class="badge badge-track">Case study</span>
           </button>`
       ),
       ...postMatches.slice(0, 4).map(
         (a) =>
           `<button type="button" role="option" class="btn palette-item" data-action="open-article" data-slug="${escapeHtml(a.slug)}">
             <span>${escapeHtml(a.title)}</span>
-            <span class="badge badge-article">Tech Note</span>
+            <span class="badge badge-article">Tech note</span>
           </button>`
       ),
       ...skillMatches.map(
         (skill) =>
           `<button type="button" role="option" class="btn palette-item" data-action="palette-filter-tag" data-tag="${escapeHtml(skill)}">
-            <span>Filter by Skill: ${escapeHtml(skill)}</span>
+            <span>Filter by skill: ${escapeHtml(skill)}</span>
             <span class="badge badge-tech">Skill</span>
           </button>`
       ),

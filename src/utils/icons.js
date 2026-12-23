@@ -74,17 +74,10 @@ export function renderMonogramAvatarSvg(options = {}) {
   const safeMonogram = escapeHtml(monogram);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(size)}" height="${Number(size)}" viewBox="0 0 96 96" class="${escapeHtml(className)}" role="img" aria-label="${safeInitials} monogram avatar">
-  <defs>
-    <linearGradient id="vrittantAvatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E3A8A"/>
-      <stop offset="55%" stop-color="#1D4ED8"/>
-      <stop offset="100%" stop-color="#0F766E"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="22" fill="url(#vrittantAvatarGrad)"/>
-  <circle cx="76" cy="20" r="9" fill="#F59E0B" fill-opacity="0.9"/>
-  <text x="48" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="1">${safeInitials}</text>
-  <text x="48" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#DBEAFE">${safeMonogram}</text>
+  <rect width="96" height="96" rx="14" fill="#1B4D89"/>
+  <rect x="4" y="4" width="88" height="88" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="48" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" fill="#FFFFFF" letter-spacing="1">${safeInitials}</text>
+  <text x="48" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#DBEAFE">${safeMonogram}</text>
 </svg>`;
 }
 

@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vrittant (वृत्तान्त) — Anuj Shukla | Full-Stack &amp; ML Engineer</title>
-  <meta name="description" content="Anuj Shukla — Full-Stack &amp; Machine Learning Engineer. Explore production-style web systems, ML/AI architectures, interactive case studies, and engineering chronicles on Vrittant." />
+  <title>Vrittant (वृत्तान्त) | Anuj Shukla, Full-Stack &amp; ML Engineer</title>
+  <meta name="description" content="Anuj Shukla, Full-Stack &amp; Machine Learning Engineer. Production web systems, ML/AI architectures, interactive case studies, and engineering notes on Vrittant." />
   <link rel="canonical" href="https://vrittant.portfolio/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='800' fill='%23FFFFFF'%3E%E0%A4%B5%E0%A5%83%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231B4D89'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='700' fill='%23FFFFFF'%3E%E0%A4%B5%E0%A5%83%3C/text%3E%3C/svg%3E" />
 
   <!-- OpenGraph & Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vrittant (वृत्तान्त)" />
-  <meta property="og:title" content="Vrittant (वृत्तान्त) — Anuj Shukla | Full-Stack &amp; ML Engineer" />
-  <meta property="og:description" content="Full-Stack &amp; Machine Learning Engineering portfolio and technical chronicle featuring 11 project case studies and engineering articles." />
+  <meta property="og:title" content="Vrittant (वृत्तान्त) | Anuj Shukla, Full-Stack &amp; ML Engineer" />
+  <meta property="og:description" content="Full-Stack &amp; Machine Learning Engineering portfolio featuring 11 project case studies and technical notes." />
   <meta property="og:url" content="https://vrittant.portfolio/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vrittant (वृत्तान्त) — Anuj Shukla | Full-Stack &amp; ML Engineer" />
-  <meta name="twitter:description" content="Full-Stack &amp; Machine Learning Engineering portfolio and technical chronicle featuring 11 project case studies and engineering articles." />
+  <meta name="twitter:title" content="Vrittant (वृत्तान्त) | Anuj Shukla, Full-Stack &amp; ML Engineer" />
+  <meta name="twitter:description" content="Full-Stack &amp; Machine Learning Engineering portfolio featuring 11 project case studies and technical notes." />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -104,55 +104,55 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Shastrarth — AI Interviewer",
+        "name": "Shastrarth: AI Interviewer",
         "url": "https://vrittant.portfolio/projects/shastrarth/"
       },
       {
         "@type": "ListItem",
         "position": 4,
-        "name": "TruDuty — AI-Powered HRMS",
+        "name": "TruDuty: AI-Powered HRMS",
         "url": "https://vrittant.portfolio/projects/truduty/"
       },
       {
         "@type": "ListItem",
         "position": 5,
-        "name": "Ayur-Ganit — Healthcare ML (Readmission Risk)",
+        "name": "Ayur-Ganit: Healthcare ML (Readmission Risk)",
         "url": "https://vrittant.portfolio/projects/ayur-ganit/"
       },
       {
         "@type": "ListItem",
         "position": 6,
-        "name": "Purvabhas — Demand Forecasting & Inventory Optimization",
+        "name": "Purvabhas: Demand Forecasting & Inventory Optimization",
         "url": "https://vrittant.portfolio/projects/purvabhas/"
       },
       {
         "@type": "ListItem",
         "position": 7,
-        "name": "Chhal-Bhedak — Fraud & Anomaly Detection",
+        "name": "Chhal-Bhedak: Fraud & Anomaly Detection",
         "url": "https://vrittant.portfolio/projects/chhal-bhedak/"
       },
       {
         "@type": "ListItem",
         "position": 8,
-        "name": "Samdarshi — Predictive Maintenance System",
+        "name": "Samdarshi: Predictive Maintenance System",
         "url": "https://vrittant.portfolio/projects/samdarshi/"
       },
       {
         "@type": "ListItem",
         "position": 9,
-        "name": "Artha-Niti — Algorithmic Trading Backtester",
+        "name": "Artha-Niti: Algorithmic Trading Backtester",
         "url": "https://vrittant.portfolio/projects/artha-niti/"
       },
       {
         "@type": "ListItem",
         "position": 10,
-        "name": "Sanyojak — MLOps & Data Drift Detection",
+        "name": "Sanyojak: MLOps & Data Drift Detection",
         "url": "https://vrittant.portfolio/projects/sanyojak/"
       },
       {
         "@type": "ListItem",
         "position": 11,
-        "name": "Bhaav-Darshi — Sentiment Analysis (NLP)",
+        "name": "Bhaav-Darshi: Sentiment Analysis (NLP)",
         "url": "https://vrittant.portfolio/projects/bhaav-darshi/"
       }
     ]
@@ -160,13 +160,12 @@
 ]
   </script>
 
-  <!-- FOUC-free Theme Initialization -->
+  <!-- Light-first Theme Initialization (dark only when explicitly toggled) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('vrittant_theme_v2');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
+        if (saved === 'dark') {
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
@@ -181,18 +180,18 @@
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="./index.html" class="brand-link" aria-label="Vrittant Home">
+        <a href="./index.html" class="brand-link" aria-label="Vrittant home">
           <span class="brand-mark" aria-hidden="true">वृ</span>
           <span class="brand-title">
             <span>Vrittant <span lang="sa">(वृत्तान्त)</span></span>
-            <span class="brand-subtitle">Full-Stack &amp; ML Chronicle</span>
+            <span class="brand-subtitle">Full-stack &amp; ML chronicle</span>
           </span>
         </a>
 
         <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="#chronicles">Case Studies</a>
-          <a href="#stack">Tech Matrix</a>
-          <a href="#journey">Journey</a>
+          <a href="#chronicles">Case studies</a>
+          <a href="#stack">Tech stack</a>
+          <a href="#journey">Background</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -229,95 +228,105 @@
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content">
     <section id="heroSection" class="hero-section" aria-labelledby="heroHeading">
-      <div id="heroContent" class="card hero-card"></div>
+      <div class="container">
+        <div id="heroContent" class="hero-split"></div>
+      </div>
     </section>
 
-    <section id="chronicles" class="section-block" aria-labelledby="chroniclesHeading">
-      <div class="section-header">
-        <div>
-          <h2 id="chroniclesHeading" class="section-title">Engineering Chronicles &amp; Case Studies</h2>
-          <p class="section-subtitle">Verified Full-Stack &amp; ML systems paired with architectural breakdowns and shareable briefs.</p>
+    <section id="chronicles" class="section-block section-surface" aria-labelledby="chroniclesHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="chroniclesHeading" class="section-title">Selected work &amp; engineering notes</h2>
+            <p class="section-subtitle">Full-stack and machine learning systems documented with architecture diagrams and shareable briefs.</p>
+          </div>
+          <div id="contentTypeSwitch" class="segmented-control" role="group" aria-label="Content type filter"></div>
         </div>
-        <div id="contentTypeSwitch" class="segmented-control" role="group" aria-label="Content type filter"></div>
-      </div>
 
-      <div class="filter-bar">
-        <nav aria-label="Project tracks" data-testid="track-filters" id="trackFilterBar" class="track-pills"></nav>
-        <div id="activeTagIndicator" aria-live="polite"></div>
-      </div>
+        <div class="filter-bar">
+          <nav aria-label="Project tracks" data-testid="track-filters" id="trackFilterBar" class="track-pills"></nav>
+          <div id="activeTagIndicator" aria-live="polite"></div>
+        </div>
 
-      <div id="chronicleFeed" class="chronicle-grid" aria-live="polite"></div>
+        <div id="chronicleFeed" class="chronicle-grid" aria-live="polite"></div>
 
-      <div id="emptyFeedState" class="card empty-state" hidden>
-        <h3>No matching case studies or chronicles</h3>
-        <p class="section-subtitle">Try clearing your search query or switching back to All Chronicles.</p>
-        <button type="button" class="btn btn-primary" data-action="reset-filters">Reset Search &amp; Filters</button>
+        <div id="emptyFeedState" class="card empty-state" hidden>
+          <h3>No matching case studies or notes</h3>
+          <p class="section-subtitle">Clear your search query or switch back to All chronicles.</p>
+          <button type="button" class="btn btn-primary" data-action="reset-filters">Reset search &amp; filters</button>
+        </div>
       </div>
     </section>
 
     <section id="stack" class="section-block" aria-labelledby="stackHeading">
-      <div class="section-header">
-        <div>
-          <h2 id="stackHeading" class="section-title">Interactive Tech Matrix</h2>
-          <p class="section-subtitle">Click any skill pill to filter matching case studies and technical articles.</p>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="stackHeading" class="section-title">Technical stack</h2>
+            <p class="section-subtitle">Select any technology below to filter matching case studies and technical notes.</p>
+          </div>
         </div>
+        <div id="techMatrix" data-testid="tech-matrix" class="stack-table"></div>
       </div>
-      <div id="techMatrix" data-testid="tech-matrix" class="matrix-grid"></div>
     </section>
 
-    <section id="journey" class="section-block" aria-labelledby="journeyHeading">
-      <div class="section-header">
-        <div>
-          <h2 id="journeyHeading" class="section-title">Education, Leadership &amp; Training</h2>
-          <p class="section-subtitle">Academic progression, competition leadership, and technical foundations.</p>
+    <section id="journey" class="section-block section-surface" aria-labelledby="journeyHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="journeyHeading" class="section-title">Education &amp; leadership</h2>
+            <p class="section-subtitle">Academic degrees, competition leadership, and technical workshops.</p>
+          </div>
         </div>
+        <div id="journeyGrid" class="ledger-grid"></div>
       </div>
-      <div id="journeyGrid" class="timeline-grid"></div>
     </section>
 
     <section id="contact" class="section-block" aria-labelledby="contactHeading">
-      <div class="section-header">
-        <div>
-          <h2 id="contactHeading" class="section-title">Connect &amp; Collaborations</h2>
-          <p class="section-subtitle">Open to Full-Stack &amp; ML Engineering internships, entry-level roles, and technical collaborations.</p>
-        </div>
-      </div>
-
-      <div class="contact-grid">
-        <aside id="contactDetailsCard" class="card contact-card" aria-label="Direct contact details"></aside>
-
-        <div class="card contact-card">
-          <div class="preset-row" aria-label="Role inquiry presets">
-            <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="Full-Stack Engineering Role Inquiry">Full-Stack Role</button>
-            <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="ML / AI Engineering Role Inquiry">ML / AI Engineering</button>
-            <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="Engineering Collaboration on Vrittant">Project Collaboration</button>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="contactHeading" class="section-title">Get in touch</h2>
+            <p class="section-subtitle">Available for full-stack and ML engineering internships, entry-level roles, and technical collaborations.</p>
           </div>
+        </div>
 
-          <form id="contactForm" class="form-grid" novalidate>
-            <div class="field-group">
-              <label for="contactName" class="field-label">Your Name</label>
-              <input id="contactName" name="name" type="text" class="field-input" required placeholder="Recruiter or collaborator name" />
+        <div class="contact-grid">
+          <aside id="contactDetailsCard" class="contact-sidebar" aria-label="Direct contact details"></aside>
+
+          <div class="card contact-card">
+            <div class="preset-row" aria-label="Role inquiry presets">
+              <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="Full-Stack Engineering Role Inquiry">Full-stack role</button>
+              <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="ML / AI Engineering Role Inquiry">ML / AI role</button>
+              <button type="button" class="btn btn-sm" data-action="contact-preset" data-subject="Engineering Collaboration on Vrittant">Project collaboration</button>
             </div>
-            <div class="field-group">
-              <label for="contactEmail" class="field-label">Email Address</label>
-              <input id="contactEmail" name="email" type="email" class="field-input" required placeholder="you@company.com" />
-            </div>
-            <div class="field-group">
-              <label for="contactSubject" class="field-label">Subject</label>
-              <input id="contactSubject" name="subject" type="text" class="field-input" required placeholder="Role, team, or project topic" />
-            </div>
-            <div class="field-group">
-              <label for="contactMessage" class="field-label">Message</label>
-              <textarea id="contactMessage" name="message" rows="4" class="field-input field-textarea" required placeholder="Share role details, timeline, or engineering context..."></textarea>
-            </div>
-            <p id="contactFormError" class="field-error" role="alert" hidden></p>
-            <div class="hero-cta-row">
-              <button type="submit" id="contactSubmitBtn" class="btn btn-primary">Send Message</button>
-              <a id="mailtoFallbackBtn" class="btn" href="mailto:anujshukla1235@gmail.com?subject=Portfolio%20Inquiry">Open in Email App</a>
-            </div>
-          </form>
+
+            <form id="contactForm" class="form-grid" novalidate>
+              <div class="field-group">
+                <label for="contactName" class="field-label">Your name</label>
+                <input id="contactName" name="name" type="text" class="field-input" required placeholder="Recruiter or collaborator name" />
+              </div>
+              <div class="field-group">
+                <label for="contactEmail" class="field-label">Email address</label>
+                <input id="contactEmail" name="email" type="email" class="field-input" required placeholder="you@company.com" />
+              </div>
+              <div class="field-group">
+                <label for="contactSubject" class="field-label">Subject</label>
+                <input id="contactSubject" name="subject" type="text" class="field-input" required placeholder="Role, team, or project topic" />
+              </div>
+              <div class="field-group">
+                <label for="contactMessage" class="field-label">Message</label>
+                <textarea id="contactMessage" name="message" rows="4" class="field-input field-textarea" required placeholder="Share role details, timeline, or engineering context..."></textarea>
+              </div>
+              <p id="contactFormError" class="field-error" role="alert" hidden></p>
+              <div class="hero-cta-row">
+                <button type="submit" id="contactSubmitBtn" class="btn btn-primary">Send message</button>
+                <a id="mailtoFallbackBtn" class="btn" href="mailto:anujshukla1235@gmail.com?subject=Portfolio%20Inquiry">Open in email app</a>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -331,7 +340,7 @@
         <span lang="sa">कर्मण्येवाधिकारस्ते</span>
       </div>
       <div>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="open-studio" aria-label="Open Author Studio">Author Studio</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="open-studio" aria-label="Open Author Studio">Author studio</button>
       </div>
     </div>
   </footer>

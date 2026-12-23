@@ -8,19 +8,19 @@ export function renderContactSidebar(card, state) {
   const { profile, backendApiUrl } = state;
 
   card.innerHTML = `
-    <h3>Direct Engineering Contact</h3>
+    <h3>Direct contact</h3>
     <p class="section-subtitle">${escapeHtml(profile.availability)}</p>
     <div class="contact-details-list">
       <div class="meta-inline">${svgIcon('mapPin', { size: 16 })} <span>${escapeHtml(profile.location)}</span></div>
       <div class="meta-inline">${svgIcon('mail', { size: 16 })} <a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a></div>
       <div class="meta-inline">${svgIcon('phone', { size: 16 })} <span>${escapeHtml(profile.phone)}</span></div>
       <div class="hero-cta-row" style="margin-top:0.5rem">
-        <button type="button" class="btn btn-sm" data-action="copy-email">${svgIcon('copy', { size: 14 })} Copy Email</button>
+        <button type="button" class="btn btn-sm" data-action="copy-email">${svgIcon('copy', { size: 14 })} Copy email</button>
       </div>
       <p class="timeline-desc">${
         backendApiUrl
-          ? 'Direct delivery endpoint connected + local message backup enabled.'
-          : 'Messages are saved locally with instant email-app fallback.'
+          ? 'Direct delivery webhook connected with local message backup.'
+          : 'Messages save locally and sync to cloud inbox when signed in, with email app fallback.'
       }</p>
     </div>
   `;

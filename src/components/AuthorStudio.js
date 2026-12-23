@@ -183,7 +183,7 @@ export function createAuthorStudio(store, showToast, onClose, cloud = null) {
 
         <div class="form-grid">
           <div class="field-group">
-            <label for="studioAvatarFileInput" class="field-label">Upload Profile Photo (PNG, JPEG, WebP, GIF &mdash; auto-optimized for live sync)</label>
+            <label for="studioAvatarFileInput" class="field-label">Upload profile photo (PNG, JPEG, WebP, GIF, auto-optimized for live sync)</label>
             <input id="studioAvatarFileInput" type="file" class="field-input" accept="image/png,image/jpeg,image/webp,image/gif" />
             <p id="studioAvatarUploadError" class="field-error" role="alert" hidden></p>
           </div>
@@ -406,7 +406,7 @@ export function createAuthorStudio(store, showToast, onClose, cloud = null) {
                     <div class="card studio-message-card">
                       <div class="studio-list-item">
                         <div>
-                          <strong>${escapeHtml(m.subject)}</strong> &mdash; ${escapeHtml(m.name)} (&lt;${escapeHtml(m.email)}&gt;)
+                          <strong>${escapeHtml(m.subject)}</strong> · ${escapeHtml(m.name)} (&lt;${escapeHtml(m.email)}&gt;)
                         </div>
                         <button type="button" class="btn btn-sm" data-action="studio-delete-message" data-id="${escapeHtml(m.id)}">
                           ${svgIcon('trash', { size: 14 })} Delete
@@ -966,8 +966,8 @@ export function createAuthorStudio(store, showToast, onClose, cloud = null) {
     panel.innerHTML = `
       <div class="modal-header">
         <div>
-          <h2 id="studioTitle" class="section-title">Author Studio (Live Cloud CMS)</h2>
-          <p class="section-subtitle">Signed in as ${escapeHtml(user?.email || '')} &mdash; edits publish live to Firestore.</p>
+          <h2 id="studioTitle" class="section-title">Author studio (live cloud CMS)</h2>
+          <p class="section-subtitle">Signed in as ${escapeHtml(user?.email || '')}. Edits publish live to Firestore.</p>
         </div>
         <div class="studio-item-actions">
           <button type="button" class="btn btn-sm" data-action="studio-sign-out">${svgIcon('lock', { size: 14 })} Sign Out</button>

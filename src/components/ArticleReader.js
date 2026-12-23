@@ -14,7 +14,7 @@ export function renderArticleReader(panel, post, store) {
     <div class="modal-header">
       <div>
         <div class="card-meta-top" style="justify-content:flex-start">
-          <span class="badge badge-article">${svgIcon('book', { size: 12 })} Technical Chronicle</span>
+          <span class="badge badge-article">${svgIcon('book', { size: 12 })} Technical note</span>
           <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
         </div>
         <h2 id="articleTitle" class="section-title" style="margin-top:0.4rem">${escapeHtml(post.title)}</h2>
@@ -28,7 +28,7 @@ export function renderArticleReader(panel, post, store) {
     <div class="modal-body">
       <div class="share-toolbar no-print">
         <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">
-          ${svgIcon('link', { size: 14 })} Copy Article Link
+          ${svgIcon('link', { size: 14 })} Copy article link
         </button>
         <button type="button" class="btn btn-sm" data-action="share-article" data-slug="${escapeHtml(post.slug)}">
           ${svgIcon('share', { size: 14 })} Share
@@ -36,7 +36,7 @@ export function renderArticleReader(panel, post, store) {
         ${
           relatedProj
             ? `<button type="button" class="btn btn-sm" data-action="open-project" data-slug="${escapeHtml(relatedProj.slug)}">
-                ${svgIcon('layers', { size: 14 })} Open Case Study: ${escapeHtml(relatedProj.title)}
+                ${svgIcon('layers', { size: 14 })} Open case study: ${escapeHtml(relatedProj.title)}
               </button>`
             : ''
         }

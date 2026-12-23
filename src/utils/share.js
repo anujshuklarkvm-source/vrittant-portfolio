@@ -125,7 +125,7 @@ export function buildSocialShareUrls({ title, summary = '', url }) {
   const safeUrl = resolveSafeShareUrl(url);
   const headline = trimNonEmpty(title) || 'Vrittant Engineering Case Study';
   const snippet = trimNonEmpty(summary);
-  const shareText = snippet ? `${headline} — ${snippet}` : headline;
+  const shareText = snippet ? `${headline}: ${snippet}` : headline;
 
   return {
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(safeUrl)}`,

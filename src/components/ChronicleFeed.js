@@ -3,10 +3,10 @@ import { escapeHtml } from '../utils/sanitize.js';
 import { svgIcon } from '../utils/icons.js';
 
 export const TRACK_LABELS = {
-  'full-stack': 'Full-Stack',
+  'full-stack': 'Full-stack',
   'ml-ai': 'ML & AI',
   'mlops-data': 'Data & MLOps',
-  backend: 'Backend Systems',
+  backend: 'Backend systems',
 };
 
 export function renderFilterControls(store) {
@@ -18,7 +18,7 @@ export function renderFilterControls(store) {
   if (trackBar) {
     const pills = [
       ...TRACK_METADATA,
-      { id: 'blog', label: 'Tech Notes' },
+      { id: 'blog', label: 'Tech notes' },
     ];
     trackBar.innerHTML = pills
       .map(
@@ -38,8 +38,8 @@ export function renderFilterControls(store) {
   if (typeSwitch) {
     const types = [
       { id: 'all', label: 'All' },
-      { id: 'projects', label: 'Case Studies' },
-      { id: 'articles', label: 'Tech Notes' },
+      { id: 'projects', label: 'Case studies' },
+      { id: 'articles', label: 'Tech notes' },
     ];
     typeSwitch.innerHTML = types
       .map(
@@ -84,7 +84,8 @@ export function renderFeed(feedEl, emptyEl, store) {
 
   emptyEl.hidden = !hasExplicitEmptyProjects;
 
-  const projectCards = projects.map((proj) => {
+  const projectCards = projects.map((proj, idx) => {
+    const isLead = idx === 0 && projects.length > 1;
     const bookmarked = store.isBookmarked(proj.slug);
     const trackLabel = TRACK_LABELS[proj.track] || proj.track;
     const stackHtml = (proj.techStack || [])
@@ -95,43 +96,64 @@ export function renderFeed(feedEl, emptyEl, store) {
       )
       .join('');
 
+    const nodesPreview = isLead
+      ? `<div class="lead-arch-aside" aria-label="Architecture summary">
+          <div class="lead-arch-title">Pipeline flow</div>
+          <ol class="lead-arch-steps">
+            ${(proj.architecture?.nodes || [])
+              .slice(0, 4)
+              .map(
+                (node, nIdx) => `
+                <li>
+                  <span class="preview-flow-index">0${nIdx + 1}</span>
+                  <span>${escapeHtml(node.label)}</span>
+                </li>`
+              )
+              .join('')}
+          </ol>
+        </div>`
+      : '';
+
     return `
-      <article class="card chronicle-card" data-project-slug="${escapeHtml(proj.slug)}">
-        <div>
-          <div class="card-meta-top">
-            <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
-            <span class="card-meta-date">${escapeHtml(proj.readingTime)} &middot; ${escapeHtml(proj.date)}</span>
-          </div>
-          <h3>
-            <button type="button" class="card-title-btn" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
-              ${escapeHtml(proj.title)}
-            </button>
-          </h3>
-          <p class="card-summary">${escapeHtml(proj.summary)}</p>
-        </div>
-        <div>
-          <div class="tech-row">${stackHtml}</div>
-          <div class="card-actions">
-            <div class="card-actions-primary">
-              <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
-                Read Case Study ${svgIcon('arrowRight', { size: 14 })}
+      <article class="card chronicle-card${isLead ? ' chronicle-card-lead' : ''}" data-project-slug="${escapeHtml(proj.slug)}">
+        <div class="${isLead ? 'lead-card-main' : ''}">
+          <div>
+            <div class="card-meta-top">
+              <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
+              <span class="card-meta-date">${escapeHtml(proj.readingTime)} &middot; ${escapeHtml(proj.date)}</span>
+            </div>
+            <h3>
+              <button type="button" class="card-title-btn" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
+                ${escapeHtml(proj.title)}
               </button>
-              <button type="button" class="btn btn-sm" data-action="share-project" data-slug="${escapeHtml(proj.slug)}">
-                ${svgIcon('share', { size: 14 })} Share
+            </h3>
+            <p class="card-summary">${escapeHtml(proj.summary)}</p>
+          </div>
+          <div>
+            <div class="tech-row">${stackHtml}</div>
+            <div class="card-actions">
+              <div class="card-actions-primary">
+                <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
+                  Read case study ${svgIcon('arrowRight', { size: 14 })}
+                </button>
+                <button type="button" class="btn btn-sm" data-action="share-project" data-slug="${escapeHtml(proj.slug)}">
+                  ${svgIcon('share', { size: 14 })} Share
+                </button>
+              </div>
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                data-action="toggle-bookmark"
+                data-slug="${escapeHtml(proj.slug)}"
+                aria-pressed="${String(bookmarked)}"
+                aria-label="Bookmark ${escapeHtml(proj.title)}"
+              >
+                ${svgIcon('bookmark', { size: 15 })} ${bookmarked ? 'Saved' : 'Save'}
               </button>
             </div>
-            <button
-              type="button"
-              class="btn btn-ghost btn-sm"
-              data-action="toggle-bookmark"
-              data-slug="${escapeHtml(proj.slug)}"
-              aria-pressed="${String(bookmarked)}"
-              aria-label="Bookmark ${escapeHtml(proj.title)}"
-            >
-              ${svgIcon('bookmark', { size: 15 })} ${bookmarked ? 'Saved' : 'Save'}
-            </button>
           </div>
         </div>
+        ${nodesPreview}
       </article>`;
   });
 
@@ -145,10 +167,10 @@ export function renderFeed(feedEl, emptyEl, store) {
       .join('');
 
     return `
-      <article class="card chronicle-card" data-post-slug="${escapeHtml(post.slug)}">
+      <article class="card chronicle-card chronicle-card-note" data-post-slug="${escapeHtml(post.slug)}">
         <div>
           <div class="card-meta-top">
-            <span class="badge badge-article">${svgIcon('book', { size: 12 })} Tech Note</span>
+            <span class="badge badge-article">${svgIcon('book', { size: 12 })} Tech note</span>
             <span class="card-meta-date">${escapeHtml(post.readingTime)} &middot; ${escapeHtml(post.date)}</span>
           </div>
           <h3>
@@ -162,7 +184,7 @@ export function renderFeed(feedEl, emptyEl, store) {
           <div class="tech-row">${tagHtml}</div>
           <div class="card-actions">
             <button type="button" class="btn btn-sm" data-action="open-article" data-slug="${escapeHtml(post.slug)}">
-              Read Article ${svgIcon('arrowRight', { size: 14 })}
+              Read article ${svgIcon('arrowRight', { size: 14 })}
             </button>
             <button type="button" class="btn btn-sm" data-action="share-article" data-slug="${escapeHtml(post.slug)}">
               ${svgIcon('share', { size: 14 })} Share

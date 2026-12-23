@@ -117,7 +117,7 @@ export function renderArchitectureSvg(project, selectedNodeId = '') {
   return `
     <div class="arch-diagram">
       <div class="arch-diagram-header">
-        <h3>System Architecture Flow</h3>
+        <h3>System architecture flow</h3>
         <span class="arch-hint">Click or press Enter on any component to inspect its role</span>
       </div>
       <div class="arch-svg-wrap">

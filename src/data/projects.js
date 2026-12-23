@@ -4,11 +4,11 @@
  */
 
 export const TRACK_METADATA = [
-  { id: 'all', label: 'All Chronicles' },
-  { id: 'full-stack', label: 'Full-Stack' },
+  { id: 'all', label: 'All chronicles' },
+  { id: 'full-stack', label: 'Full-stack' },
   { id: 'ml-ai', label: 'ML & AI' },
   { id: 'mlops-data', label: 'Data & MLOps' },
-  { id: 'backend', label: 'Backend Systems' },
+  { id: 'backend', label: 'Backend systems' },
 ];
 
 export const DEFAULT_PROJECTS = [
@@ -162,7 +162,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_shastrarth',
     slug: 'shastrarth',
-    title: 'Shastrarth — AI Interviewer',
+    title: 'Shastrarth: AI Interviewer',
     track: 'ml-ai',
     tags: ['ML & AI', 'Google Gemini API', 'FastAPI', 'SlowAPI', 'Tenacity'],
     date: '2026',
@@ -235,7 +235,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_truduty',
     slug: 'truduty',
-    title: 'TruDuty — AI-Powered HRMS',
+    title: 'TruDuty: AI-Powered HRMS',
     track: 'full-stack',
     tags: ['Full-Stack', 'Computer Vision', 'FastAPI', 'Scikit-learn'],
     date: '2026',
@@ -308,7 +308,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_ayur_ganit',
     slug: 'ayur-ganit',
-    title: 'Ayur-Ganit — Healthcare ML (Readmission Risk)',
+    title: 'Ayur-Ganit: Healthcare ML (Readmission Risk)',
     track: 'ml-ai',
     tags: ['ML & AI', 'XGBoost', 'SHAP', 'Explainable AI', 'FastAPI'],
     date: '2026',
@@ -381,7 +381,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_purvabhas',
     slug: 'purvabhas',
-    title: 'Purvabhas — Demand Forecasting & Inventory Optimization',
+    title: 'Purvabhas: Demand Forecasting & Inventory Optimization',
     track: 'mlops-data',
     tags: ['Time-Series', 'XGBoost', 'FastAPI', 'Inventory Analytics'],
     date: '2026',
@@ -454,7 +454,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_chhal_bhedak',
     slug: 'chhal-bhedak',
-    title: 'Chhal-Bhedak — Fraud & Anomaly Detection',
+    title: 'Chhal-Bhedak: Fraud & Anomaly Detection',
     track: 'backend',
     tags: ['Backend Systems', 'AsyncIO', 'FastAPI', 'Anomaly Detection'],
     date: '2026',
@@ -527,7 +527,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_samdarshi',
     slug: 'samdarshi',
-    title: 'Samdarshi — Predictive Maintenance System',
+    title: 'Samdarshi: Predictive Maintenance System',
     track: 'mlops-data',
     tags: ['LightGBM', 'IoT Telemetry', 'FastAPI', 'Predictive ML'],
     date: '2026',
@@ -600,7 +600,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_artha_niti',
     slug: 'artha-niti',
-    title: 'Artha-Niti — Algorithmic Trading Backtester',
+    title: 'Artha-Niti: Algorithmic Trading Backtester',
     track: 'mlops-data',
     tags: ['Quantitative Analytics', 'Pandas', 'NumPy', 'FastAPI'],
     date: '2026',
@@ -673,7 +673,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_sanyojak',
     slug: 'sanyojak',
-    title: 'Sanyojak — MLOps & Data Drift Detection',
+    title: 'Sanyojak: MLOps & Data Drift Detection',
     track: 'mlops-data',
     tags: ['MLOps', 'KS Test', 'PSI', 'FastAPI', 'Data Quality'],
     date: '2026',
@@ -746,7 +746,7 @@ export const DEFAULT_PROJECTS = [
   {
     id: 'proj_bhaav_darshi',
     slug: 'bhaav-darshi',
-    title: 'Bhaav-Darshi — Sentiment Analysis (NLP)',
+    title: 'Bhaav-Darshi: Sentiment Analysis (NLP)',
     track: 'ml-ai',
     tags: ['NLP', 'Transformers', 'FastAPI', 'Sentiment Analysis'],
     date: '2026',

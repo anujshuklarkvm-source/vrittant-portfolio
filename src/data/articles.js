@@ -18,11 +18,11 @@ export const DEFAULT_ARTICLES = [
     sections: [
       {
         heading: 'Why Ground-Truth Metrics Arrive Too Late',
-        body: 'In production ML pipelines, labeled outcomes often arrive days or weeks after an inference call—or never arrive for rejected transactions. Waiting for delayed accuracy drops hides upstream schema shifts, broken ETL joins, or seasonal covariate drift. Auditing incoming feature distributions directly against saved training baselines provides an immediate early-warning signal.',
+        body: 'In production ML pipelines, labeled outcomes often arrive days or weeks after an inference call, or never arrive for rejected transactions. Waiting for delayed accuracy drops hides upstream schema shifts, broken ETL joins, or seasonal covariate drift. Auditing incoming feature distributions directly against saved training baselines provides an immediate early-warning signal.',
       },
       {
         heading: 'Pairing Kolmogorov-Smirnov (KS) with Population Stability Index (PSI)',
-        body: 'The two-sample KS test compares empirical cumulative distribution functions without fixed binning, making it sensitive to shape shifts in continuous features. PSI complements KS by binning both baseline and live slices into quantiles and measuring log-odds shift magnitude—which remains easy to track across monitoring windows once zero-count bins are smoothed.',
+        body: 'The two-sample KS test compares empirical cumulative distribution functions without fixed binning, making it sensitive to shape shifts in continuous features. PSI complements KS by binning both baseline and live slices into quantiles and measuring log-odds shift magnitude, which remains easy to track across monitoring windows once zero-count bins are smoothed.',
         code: {
           lang: 'python',
           content: `import numpy as np
@@ -104,7 +104,7 @@ WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);`,
       },
       {
         heading: 'Layered Protection: SlowAPI + Tenacity Backoff',
-        body: 'SlowAPI caps per-client request frequency at the FastAPI route boundary, while Tenacity wraps only transient upstream errors with exponential backoff and random jitter—avoiding retry storms when upstream providers recover.',
+        body: 'SlowAPI caps per-client request frequency at the FastAPI route boundary, while Tenacity wraps only transient upstream errors with exponential backoff and random jitter to avoid retry storms when upstream providers recover.',
         code: {
           lang: 'python',
           content: `from fastapi import FastAPI, Request
@@ -154,7 +154,7 @@ async def interview_turn(request: Request, payload: dict):
       },
       {
         heading: 'Serving Local SHAP Attributions Beside Predictions',
-        body: 'Unlike global feature importance—which averages across an entire training set—SHAP TreeExplainer computes exact additive contributions for each individual patient record. Ayur-Ganit bundles the top positive and negative risk drivers directly into the FastAPI prediction payload.',
+        body: 'Unlike global feature importance, which averages across an entire training set, SHAP TreeExplainer computes exact additive contributions for each individual patient record. Ayur-Ganit bundles the top positive and negative risk drivers directly into the FastAPI prediction payload.',
         code: {
           lang: 'python',
           content: `import shap

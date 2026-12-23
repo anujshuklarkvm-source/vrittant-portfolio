@@ -1,6 +1,6 @@
 import { slugify, trimNonEmpty } from '../utils/sanitize.js';
 
-export const DEFAULT_TITLE = 'Vrittant (वृत्तान्त) — Anuj Shukla | Full-Stack & ML Engineer';
+export const DEFAULT_TITLE = 'Vrittant (वृत्तान्त) | Anuj Shukla, Full-Stack & ML Engineer';
 
 const VALID_TRACKS = new Set(['all', 'full-stack', 'ml-ai', 'mlops-data', 'backend', 'blog']);
 
@@ -156,8 +156,8 @@ export function replaceRoute(route = {}) {
 export function updateDocumentTitle(item, kind = 'home') {
   if (typeof globalThis.document === 'undefined') return;
   if (item && item.title) {
-    const suffix = kind === 'post' ? 'Chronicle' : 'Case Study';
-    globalThis.document.title = `${item.title} — ${suffix} | Vrittant (Anuj Shukla)`;
+    const suffix = kind === 'post' ? 'Technical note' : 'Case study';
+    globalThis.document.title = `${item.title} (${suffix}) | Vrittant`;
     return;
   }
   globalThis.document.title = DEFAULT_TITLE;

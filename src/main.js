@@ -86,6 +86,7 @@ export function initApp() {
   const store = createStore();
   let lastTriggerEl = null;
   let activeModalId = null;
+  let selectedHeroPreviewSlug = '';
 
   const cloudAdapter = {
     adminEmail: ADMIN_EMAIL,
@@ -190,7 +191,7 @@ export function initApp() {
 
   function renderAllSections() {
     const state = store.getState();
-    renderHero(document.getElementById('heroContent'), state);
+    renderHero(document.getElementById('heroContent'), state, selectedHeroPreviewSlug);
     renderFilterControls(store);
     renderFeed(
       document.getElementById('chronicleFeed'),
@@ -400,6 +401,9 @@ export function initApp() {
     } else if (action === 'jump-contact') {
       closeAllModals(false);
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (action === 'select-hero-preview') {
+      selectedHeroPreviewSlug = actionEl.getAttribute('data-slug') || '';
+      renderHero(document.getElementById('heroContent'), store.getState(), selectedHeroPreviewSlug);
     } else if (action === 'open-studio') {
       if (!activeModalId && actionEl instanceof HTMLElement) lastTriggerEl = actionEl;
       openStudioModal();

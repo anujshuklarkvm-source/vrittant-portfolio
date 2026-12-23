@@ -199,7 +199,9 @@
         <div class="header-actions">
           <div class="search-box search-box-desktop">
             <label for="navSearchInput" class="sr-only">Search projects, articles, and stack</label>
-            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="search-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
             <input id="navSearchInput" type="search" class="search-input" placeholder="Search case studies..." autocomplete="off" />
             <button type="button" class="search-clear-btn" data-action="clear-search" aria-label="Clear search" hidden>&times;</button>
           </div>
@@ -209,14 +211,18 @@
           </button>
 
           <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="Toggle color theme" aria-pressed="false">
-            <span id="themeToggleIcon" aria-hidden="true">☾</span>
+            <span id="themeToggleIcon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z"/></svg>
+            </span>
           </button>
         </div>
       </div>
 
       <div class="search-box search-box-mobile">
         <label for="mobileSearchInput" class="sr-only">Search projects, articles, and stack</label>
-        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span class="search-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
         <input id="mobileSearchInput" type="search" class="search-input" placeholder="Search case studies, stack, or notes..." autocomplete="off" />
         <button type="button" class="search-clear-btn" data-action="clear-search" aria-label="Clear search" hidden>&times;</button>
       </div>
@@ -258,7 +264,7 @@
           <p class="section-subtitle">Click any skill pill to filter matching case studies and technical articles.</p>
         </div>
       </div>
-      <div id="techMatrixGrid" class="matrix-grid"></div>
+      <div id="techMatrix" data-testid="tech-matrix" class="matrix-grid"></div>
     </section>
 
     <section id="journey" class="section-block" aria-labelledby="journeyHeading">
@@ -306,10 +312,10 @@
               <label for="contactMessage" class="field-label">Message</label>
               <textarea id="contactMessage" name="message" rows="4" class="field-input field-textarea" required placeholder="Share role details, timeline, or engineering context..."></textarea>
             </div>
-            <p id="contactFormError" class="field-error" hidden></p>
+            <p id="contactFormError" class="field-error" role="alert" hidden></p>
             <div class="hero-cta-row">
               <button type="submit" id="contactSubmitBtn" class="btn btn-primary">Send Message</button>
-              <button type="button" id="mailtoFallbackBtn" class="btn">Open in Email App</button>
+              <a id="mailtoFallbackBtn" class="btn" href="mailto:anujshukla1235@gmail.com?subject=Portfolio%20Inquiry">Open in Email App</a>
             </div>
           </form>
         </div>

@@ -4,6 +4,48 @@ export const DEFAULT_TITLE = 'Vrittant (वृत्तान्त) — Anuj Sh
 
 const VALID_TRACKS = new Set(['all', 'full-stack', 'ml-ai', 'mlops-data', 'backend', 'blog']);
 
+let lastLocationSnapshot = null;
+
+function snapshotLocation(loc) {
+  return {
+    pathname: String(loc?.pathname || '/'),
+    search: String(loc?.search || ''),
+    hash: String(loc?.hash || ''),
+  };
+}
+
+function parseSnapshotFromUrl(rawUrl) {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl, 'http://localhost');
+    return {
+      pathname: parsed.pathname || '/',
+      search: parsed.search || '',
+      hash: parsed.hash || '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function isRouteHash(hash) {
+  const clean = String(hash || '').replace(/^#/, '');
+  if (!clean) return false;
+  if (clean === 'studio') return true;
+  if (clean.startsWith('project/') && Boolean(slugify(clean.slice('project/'.length)))) return true;
+  if (clean.startsWith('post/') && Boolean(slugify(clean.slice('post/'.length)))) return true;
+  if (clean.startsWith('track/')) {
+    const hashTrack = trimNonEmpty(clean.slice('track/'.length)).toLowerCase();
+    return VALID_TRACKS.has(hashTrack);
+  }
+  return false;
+}
+
+export function isInPageAnchorHash(hash) {
+  const clean = String(hash || '').replace(/^#/, '');
+  return Boolean(clean) && !isRouteHash(clean);
+}
+
 /**
  * Parses query params (?project=, ?post=, ?track=, ?studio=1) and hash routes (#project/, #post/).
  * @param {{ search?: string, hash?: string }} [locationLike]
@@ -66,6 +108,7 @@ function updateBrowserUrl(queryString, hashFallback, { replace = false } = {}) {
     if (protocol !== 'file:' && globalThis.window.history) {
       const fn = replace ? 'replaceState' : 'pushState';
       globalThis.window.history[fn]({ url: targetUrl }, '', targetUrl);
+      lastLocationSnapshot = snapshotLocation(globalThis.window.location);
       return;
     }
   } catch {
@@ -73,6 +116,7 @@ function updateBrowserUrl(queryString, hashFallback, { replace = false } = {}) {
   }
 
   globalThis.window.location.hash = hashFallback;
+  lastLocationSnapshot = snapshotLocation(globalThis.window.location);
 }
 
 export function navigateToProject(slug, options = {}) {
@@ -100,6 +144,15 @@ export function clearRoute(options = {}) {
   updateBrowserUrl('', '', options);
 }
 
+export function replaceRoute(route = {}) {
+  const track = trimNonEmpty(route.track || '').toLowerCase();
+  if (track && track !== 'all' && VALID_TRACKS.has(track)) {
+    navigateToTrack(track, { replace: true });
+    return;
+  }
+  clearRoute({ replace: true });
+}
+
 export function updateDocumentTitle(item, kind = 'home') {
   if (typeof globalThis.document === 'undefined') return;
   if (item && item.title) {
@@ -110,20 +163,40 @@ export function updateDocumentTitle(item, kind = 'home') {
   globalThis.document.title = DEFAULT_TITLE;
 }
 
-export function initRouter(onRouteChange) {
-  if (typeof globalThis.window === 'undefined' || typeof onRouteChange !== 'function') {
+export function initRouter(onRouteChange, win = globalThis.window) {
+  if (typeof win === 'undefined' || !win || typeof onRouteChange !== 'function') {
     return () => {};
   }
 
-  const handler = () => {
-    onRouteChange(parseRoute(globalThis.window.location));
+  lastLocationSnapshot = snapshotLocation(win.location);
+
+  const handler = (event) => {
+    const current = snapshotLocation(win.location);
+    const prev =
+      (event?.type === 'hashchange' ? parseSnapshotFromUrl(event.oldURL) : null) ||
+      lastLocationSnapshot ||
+      current;
+
+    lastLocationSnapshot = current;
+
+    const sameBase = prev.pathname === current.pathname && prev.search === current.search;
+    if (sameBase && !isRouteHash(prev.hash)) {
+      if (isInPageAnchorHash(current.hash)) {
+        return;
+      }
+      if (event?.type === 'hashchange' && !isRouteHash(current.hash)) {
+        return;
+      }
+    }
+
+    onRouteChange(parseRoute(win.location));
   };
 
-  globalThis.window.addEventListener('popstate', handler);
-  globalThis.window.addEventListener('hashchange', handler);
+  win.addEventListener('popstate', handler);
+  win.addEventListener('hashchange', handler);
 
   return () => {
-    globalThis.window.removeEventListener('popstate', handler);
-    globalThis.window.removeEventListener('hashchange', handler);
+    win.removeEventListener('popstate', handler);
+    win.removeEventListener('hashchange', handler);
   };
 }

@@ -35,6 +35,27 @@ test('buildSocialShareUrls builds LinkedIn, X, WhatsApp, and Email intents', () 
   assert.match(urls.email, /^mailto:\?subject=/);
 });
 
+test('BUG-M1-03: buildSocialShareUrls rejects dangerous schemes and preserves file:// URLs', () => {
+  const xssUrls = buildSocialShareUrls({
+    title: 'Test',
+    url: 'javascript:alert(1)',
+  });
+  assert.equal(xssUrls.linkedin.includes('javascript'), false);
+  assert.match(xssUrls.linkedin, /https%3A%2F%2Fvrittant\.portfolio%2F/);
+
+  const vbUrls = buildSocialShareUrls({
+    title: 'Test',
+    url: 'vbscript:msgbox(1)',
+  });
+  assert.equal(vbUrls.x.includes('vbscript'), false);
+
+  const fileUrls = buildSocialShareUrls({
+    title: 'Local',
+    url: 'file:///home/user/portfolio/index.html?project=ayur-ganit',
+  });
+  assert.match(fileUrls.linkedin, /file%3A%2F%2F%2F/);
+});
+
 test('projectToMarkdown outputs structured Markdown brief for a case study', () => {
   const md = projectToMarkdown(DEFAULT_PROJECTS[0], 'https://vrittant.dev/?project=placement-management-portal');
   assert.match(md, /^# Placement Management Portal/m);

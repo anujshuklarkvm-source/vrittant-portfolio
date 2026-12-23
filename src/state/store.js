@@ -123,6 +123,23 @@ function resolveStorage(storage) {
   return createMemoryStorage();
 }
 
+function safeRead(storage, key) {
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeRemove(storage, key) {
+  try {
+    storage.removeItem(key);
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Unable to remove from browser storage.' };
+  }
+}
+
 function safeWrite(storage, key, value) {
   try {
     storage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
@@ -135,9 +152,90 @@ function safeWrite(storage, key, value) {
   }
 }
 
+const TRACK_ALIASES = {
+  'full-stack': 'full-stack',
+  fullstack: 'full-stack',
+  'full stack': 'full-stack',
+  'ml-ai': 'ml-ai',
+  'ml & ai': 'ml-ai',
+  'ml/ai': 'ml-ai',
+  'ai/ml': 'ml-ai',
+  'mlops-data': 'mlops-data',
+  'data & mlops': 'mlops-data',
+  'data-mlops': 'mlops-data',
+  mlops: 'mlops-data',
+  backend: 'backend',
+  'backend systems': 'backend',
+  'backend-systems': 'backend',
+};
+
+export function normalizeTrack(rawTrack, fallback = 'full-stack') {
+  const key = trimNonEmpty(rawTrack).toLowerCase();
+  return TRACK_ALIASES[key] || fallback;
+}
+
 export function normalizeProfile(raw) {
   const base = clone(DEFAULT_PROFILE);
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+
+  const normalizedSkills = Array.isArray(raw.skillsByCategory)
+    ? raw.skillsByCategory
+        .filter((grp) => grp && typeof grp === 'object' && !Array.isArray(grp) && trimNonEmpty(grp.group))
+        .map((grp, i) => ({
+          id: trimNonEmpty(grp.id) || `group_${i}`,
+          group: trimNonEmpty(grp.group),
+          items: Array.isArray(grp.items)
+            ? grp.items.map((item) => trimNonEmpty(item)).filter(Boolean)
+            : [],
+        }))
+    : [];
+
+  const normalizedEducation = Array.isArray(raw.education)
+    ? raw.education
+        .filter((edu) => edu && typeof edu === 'object' && !Array.isArray(edu))
+        .map((edu) => {
+          const degree = trimNonEmpty(edu.degree);
+          const institution = trimNonEmpty(edu.institution);
+          if (!degree && !institution) return null;
+          return {
+            degree: degree || 'Degree',
+            institution: institution || '',
+            period: trimNonEmpty(edu.period) || '',
+            score: trimNonEmpty(edu.score) || '',
+            details: trimNonEmpty(edu.details) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
+
+  const normalizedLeadership = Array.isArray(raw.leadership)
+    ? raw.leadership
+        .filter((item) => item && typeof item === 'object' && !Array.isArray(item))
+        .map((item) => {
+          const title = trimNonEmpty(item.title);
+          if (!title) return null;
+          return {
+            title,
+            period: trimNonEmpty(item.period) || '',
+            summary: trimNonEmpty(item.summary) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
+
+  const normalizedCerts = Array.isArray(raw.certifications)
+    ? raw.certifications
+        .filter((cert) => cert && typeof cert === 'object' && !Array.isArray(cert))
+        .map((cert) => {
+          const title = trimNonEmpty(cert.title);
+          if (!title) return null;
+          return {
+            title,
+            issuer: trimNonEmpty(cert.issuer) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
 
   return {
     ...base,
@@ -154,24 +252,10 @@ export function normalizeProfile(raw) {
     avatar: sanitizeUrl(raw.avatar, { allowDataImage: true }),
     bio: trimNonEmpty(raw.bio) || base.bio,
     extendedBio: trimNonEmpty(raw.extendedBio) || base.extendedBio,
-    skillsByCategory:
-      Array.isArray(raw.skillsByCategory) && raw.skillsByCategory.length > 0
-        ? raw.skillsByCategory
-            .filter((grp) => grp && typeof grp === 'object' && trimNonEmpty(grp.group))
-            .map((grp, i) => ({
-              id: trimNonEmpty(grp.id) || `group_${i}`,
-              group: trimNonEmpty(grp.group),
-              items: Array.isArray(grp.items)
-                ? grp.items.map((item) => trimNonEmpty(item)).filter(Boolean)
-                : [],
-            }))
-        : base.skillsByCategory,
-    education: Array.isArray(raw.education) && raw.education.length > 0 ? raw.education : base.education,
-    leadership: Array.isArray(raw.leadership) && raw.leadership.length > 0 ? raw.leadership : base.leadership,
-    certifications:
-      Array.isArray(raw.certifications) && raw.certifications.length > 0
-        ? raw.certifications
-        : base.certifications,
+    skillsByCategory: normalizedSkills.length > 0 ? normalizedSkills : base.skillsByCategory,
+    education: normalizedEducation.length > 0 ? normalizedEducation : base.education,
+    leadership: normalizedLeadership.length > 0 ? normalizedLeadership : base.leadership,
+    certifications: normalizedCerts.length > 0 ? normalizedCerts : base.certifications,
   };
 }
 
@@ -188,9 +272,7 @@ export function normalizeProject(raw, index = 0) {
     id: trimNonEmpty(raw.id) || `proj_${slug}`,
     slug,
     title,
-    track: ['full-stack', 'ml-ai', 'mlops-data', 'backend'].includes(raw.track)
-      ? raw.track
-      : 'full-stack',
+    track: normalizeTrack(raw.track, 'full-stack'),
     tags: Array.isArray(raw.tags)
       ? raw.tags.map((t) => trimNonEmpty(t)).filter(Boolean)
       : [],
@@ -250,9 +332,7 @@ export function normalizeArticle(raw, index = 0) {
     id: trimNonEmpty(raw.id) || `post_${slug}`,
     slug,
     title,
-    track: ['full-stack', 'ml-ai', 'mlops-data', 'backend'].includes(raw.track)
-      ? raw.track
-      : 'ml-ai',
+    track: normalizeTrack(raw.track, 'ml-ai'),
     tags: Array.isArray(raw.tags)
       ? raw.tags.map((t) => trimNonEmpty(t)).filter(Boolean)
       : [],
@@ -302,43 +382,52 @@ export function createStore(providedStorage) {
   const listeners = new Set();
 
   function loadProjects() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.PROJECTS), null);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.PROJECTS), null);
+    if (!Array.isArray(parsed)) {
       return clone(DEFAULT_PROJECTS);
+    }
+    if (parsed.length === 0) {
+      return [];
     }
     const normalized = parsed.map((item, idx) => normalizeProject(item, idx)).filter(Boolean);
     return normalized.length > 0 ? normalized : clone(DEFAULT_PROJECTS);
   }
 
   function loadArticles() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.ARTICLES), null);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.ARTICLES), null);
+    if (!Array.isArray(parsed)) {
       return clone(DEFAULT_ARTICLES);
+    }
+    if (parsed.length === 0) {
+      return [];
     }
     const normalized = parsed.map((item, idx) => normalizeArticle(item, idx)).filter(Boolean);
     return normalized.length > 0 ? normalized : clone(DEFAULT_ARTICLES);
   }
 
   function loadMessages() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.MESSAGES), []);
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.MESSAGES), []);
     if (!Array.isArray(parsed)) return [];
     return parsed.map(normalizeMessage).filter(Boolean);
   }
 
   function loadBookmarks() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.BOOKMARKS), []);
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.BOOKMARKS), []);
     if (!Array.isArray(parsed)) return [];
-    return parsed.map((s) => slugify(s)).filter(Boolean);
+    return parsed
+      .filter((s) => typeof s === 'string')
+      .map((s) => slugify(s))
+      .filter(Boolean);
   }
 
   const state = {
-    profile: normalizeProfile(safeJsonParse(storage.getItem(STORAGE_KEYS.PROFILE), null)),
+    profile: normalizeProfile(safeJsonParse(safeRead(storage, STORAGE_KEYS.PROFILE), null)),
     projects: loadProjects(),
     articles: loadArticles(),
     messages: loadMessages(),
     bookmarks: loadBookmarks(),
-    backendApiUrl: sanitizeUrl(storage.getItem(STORAGE_KEYS.API_URL) || ''),
-    studioHash: trimNonEmpty(storage.getItem(STORAGE_KEYS.STUDIO_HASH)) || DEFAULT_STUDIO_HASH,
+    backendApiUrl: sanitizeUrl(safeRead(storage, STORAGE_KEYS.API_URL) || ''),
+    studioHash: trimNonEmpty(safeRead(storage, STORAGE_KEYS.STUDIO_HASH)) || DEFAULT_STUDIO_HASH,
     filters: {
       track: 'all',
       contentType: 'all', // 'all' | 'projects' | 'articles'
@@ -397,10 +486,11 @@ export function createStore(providedStorage) {
     setTrack(track) {
       const validTracks = ['all', 'full-stack', 'ml-ai', 'mlops-data', 'backend', 'blog'];
       const nextTrack = validTracks.includes(track) ? track : 'all';
+      const prevTrack = state.filters.track;
       state.filters.track = nextTrack;
       if (nextTrack === 'blog') {
         state.filters.contentType = 'articles';
-      } else if (state.filters.contentType === 'articles' && nextTrack !== 'all') {
+      } else if (prevTrack === 'blog' || state.filters.contentType === 'articles') {
         state.filters.contentType = 'all';
       }
       notify();
@@ -610,7 +700,7 @@ export function createStore(providedStorage) {
     setBackendApiUrl(rawUrl) {
       const trimmed = trimNonEmpty(rawUrl);
       if (!trimmed) {
-        storage.removeItem(STORAGE_KEYS.API_URL);
+        safeRemove(storage, STORAGE_KEYS.API_URL);
         state.backendApiUrl = '';
         notify();
         return { ok: true, url: '' };
@@ -691,10 +781,10 @@ export function createStore(providedStorage) {
     },
 
     resetToDefaults() {
-      storage.removeItem(STORAGE_KEYS.PROFILE);
-      storage.removeItem(STORAGE_KEYS.PROJECTS);
-      storage.removeItem(STORAGE_KEYS.ARTICLES);
-      storage.removeItem(STORAGE_KEYS.BOOKMARKS);
+      safeRemove(storage, STORAGE_KEYS.PROFILE);
+      safeRemove(storage, STORAGE_KEYS.PROJECTS);
+      safeRemove(storage, STORAGE_KEYS.ARTICLES);
+      safeRemove(storage, STORAGE_KEYS.BOOKMARKS);
       state.profile = clone(DEFAULT_PROFILE);
       state.projects = clone(DEFAULT_PROJECTS);
       state.articles = clone(DEFAULT_ARTICLES);

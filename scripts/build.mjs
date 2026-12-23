@@ -367,7 +367,7 @@ function buildRootJsonLd() {
     })),
   };
 
-  return JSON.stringify([person, itemList], null, 2);
+  return JSON.stringify([person, itemList], null, 2).replace(/</g, '\\u003c');
 }
 
 function buildProjectLandingPage(project) {
@@ -391,7 +391,7 @@ function buildProjectLandingPage(project) {
     },
     null,
     2
-  );
+  ).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
 <html lang="en">

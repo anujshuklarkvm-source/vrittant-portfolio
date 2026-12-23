@@ -104,8 +104,25 @@ export async function nativeShare(payload) {
  * @param {{ title: string, summary?: string, url: string }} options
  * @returns {{ linkedin: string, x: string, whatsapp: string, email: string }}
  */
+function resolveSafeShareUrl(url) {
+  const sanitized = sanitizeUrl(url, { allowRelative: false });
+  if (sanitized) return sanitized;
+  const trimmed = trimNonEmpty(url);
+  if (trimmed && !/[\u0000-\u001F\u007F]/.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'file:') {
+        return parsed.href;
+      }
+    } catch {
+      // Fall through to canonical default
+    }
+  }
+  return 'https://vrittant.portfolio/';
+}
+
 export function buildSocialShareUrls({ title, summary = '', url }) {
-  const safeUrl = sanitizeUrl(url, { allowRelative: false }) || String(url || '');
+  const safeUrl = resolveSafeShareUrl(url);
   const headline = trimNonEmpty(title) || 'Vrittant Engineering Case Study';
   const snippet = trimNonEmpty(summary);
   const shareText = snippet ? `${headline} — ${snippet}` : headline;

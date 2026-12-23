@@ -2,6 +2,141 @@
 (function () {
   'use strict';
   var __modules = {
+  'src/data/profile.js': function(__exports, __require) {
+/**
+ * Verified Full-Stack & Machine Learning Engineering profile for Anuj Shukla.
+ * Grounded strictly in uploaded resumes with Full-Stack & ML Engineering positioning.
+ */
+
+const DEFAULT_PROFILE = {
+  name: 'Anuj Shukla',
+  initials: 'AS',
+  monogram: 'वृ',
+  role: 'Full-Stack & Machine Learning Engineer',
+  location: 'Gwalior, Madhya Pradesh, India',
+  availability: 'Open to Full-Stack & ML Engineering Internships / Entry-Level Roles',
+  email: 'anujshukla1235@gmail.com',
+  phone: '+91 9691968242',
+  github: '',
+  linkedin: '',
+  avatar: '',
+  bio: 'MCA (Data Science) candidate at ITM University, Gwalior building production-style Full-Stack web applications and end-to-end Machine Learning systems. Focused on Python, FastAPI, Next.js, PostgreSQL, XGBoost/LightGBM, explainable AI (SHAP), Kafka streaming, and MLOps drift monitoring.',
+  extendedBio:
+    'I am an MCA (Data Science) student at ITM University, Gwalior (2025–2027) and a BCA graduate from Jiwaji University (2021–2024), specializing in Full-Stack Engineering and Machine Learning Engineering. My work bridges backend API architecture, multi-tenant data engineering, and applied ML—ranging from Next.js + FastAPI + PostgreSQL web platforms and Kafka-backed B2B analytics engines to explainable healthcare models (XGBoost + SHAP), time-series forecasting, asynchronous anomaly detection, resilient Gemini LLM pipelines, and KS/PSI drift monitoring. Beyond code, I have led cross-functional teams as Team Leader at the IIT Bombay Eureka! Business Model Competition and across regional hackathons.',
+  skillsByCategory: [
+    {
+      id: 'fullstack',
+      group: 'Full-Stack & Web',
+      items: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Node.js',
+        'Django',
+        'FastAPI',
+        'REST APIs',
+        'SQLAlchemy ORM',
+      ],
+    },
+    {
+      id: 'ml-ai',
+      group: 'ML & AI',
+      items: [
+        'Python',
+        'Scikit-learn',
+        'XGBoost',
+        'LightGBM',
+        'Transformers',
+        'SHAP',
+        'Google Gemini API',
+        'Time-Series Forecasting',
+        'NLP',
+        'Deep Learning',
+        'Facial Recognition',
+      ],
+    },
+    {
+      id: 'data-mlops',
+      group: 'Data & MLOps',
+      items: [
+        'PostgreSQL',
+        'SQL',
+        'SQLite',
+        'Apache Kafka',
+        'Docker',
+        'Streamlit',
+        'Pandas',
+        'NumPy',
+        'KS Test',
+        'PSI Drift Detection',
+        'AsyncIO',
+      ],
+    },
+    {
+      id: 'testing-tooling',
+      group: 'Testing & Tooling',
+      items: [
+        'Git',
+        'GitHub',
+        'GitHub Actions',
+        'pytest',
+        'SlowAPI',
+        'Tenacity',
+        'SDLC / STLC',
+        'Test Automation',
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: 'MCA (Data Science)',
+      institution: 'ITM University, Gwalior',
+      period: '2025 – 2027',
+      score: 'CGPA: 6.30 / 10.0',
+      details:
+        'Coursework and applied builds spanning Full-Stack Systems, Machine Learning, Data Pipelines, and MLOps.',
+    },
+    {
+      degree: 'BCA (Bachelor of Computer Applications)',
+      institution: 'Jiwaji University, Gwalior',
+      period: '2021 – 2024',
+      score: '64%',
+      details:
+        'Foundations in Software Engineering, Relational DBMS, Data Structures & Algorithms, and Web Development.',
+    },
+  ],
+  leadership: [
+    {
+      title: 'Team Leader — Eureka! Business Model Competition, IIT Bombay',
+      period: 'Competition Lead',
+      summary:
+        'Managed team workflows, business strategy, strategy documentation, and stakeholder communication.',
+    },
+    {
+      title: 'Team Leader — Regional Hackathons (2025 & 2026)',
+      period: '2025 – 2026',
+      summary:
+        'Planned tasks and led cross-functional development under tight time constraints; cleared the internal round in 2026.',
+    },
+  ],
+  certifications: [
+    {
+      title: 'Machine Learning Workshop',
+      issuer: 'ITM University, Gwalior',
+    },
+    {
+      title: 'Introduction to Data Science',
+      issuer: '365 Data Science',
+    },
+    {
+      title: 'Mathematics',
+      issuer: '365 Data Science',
+    },
+  ],
+};
+
+__exports.DEFAULT_PROFILE = DEFAULT_PROFILE;
+  },
   'src/data/projects.js': function(__exports, __require) {
 /**
  * 11 verified Full-Stack, Machine Learning, Data & MLOps, and Backend Systems projects
@@ -826,141 +961,6 @@ const DEFAULT_PROJECTS = [
 __exports.TRACK_METADATA = TRACK_METADATA;
 __exports.DEFAULT_PROJECTS = DEFAULT_PROJECTS;
   },
-  'src/data/profile.js': function(__exports, __require) {
-/**
- * Verified Full-Stack & Machine Learning Engineering profile for Anuj Shukla.
- * Grounded strictly in uploaded resumes with Full-Stack & ML Engineering positioning.
- */
-
-const DEFAULT_PROFILE = {
-  name: 'Anuj Shukla',
-  initials: 'AS',
-  monogram: 'वृ',
-  role: 'Full-Stack & Machine Learning Engineer',
-  location: 'Gwalior, Madhya Pradesh, India',
-  availability: 'Open to Full-Stack & ML Engineering Internships / Entry-Level Roles',
-  email: 'anujshukla1235@gmail.com',
-  phone: '+91 9691968242',
-  github: '',
-  linkedin: '',
-  avatar: '',
-  bio: 'MCA (Data Science) candidate at ITM University, Gwalior building production-style Full-Stack web applications and end-to-end Machine Learning systems. Focused on Python, FastAPI, Next.js, PostgreSQL, XGBoost/LightGBM, explainable AI (SHAP), Kafka streaming, and MLOps drift monitoring.',
-  extendedBio:
-    'I am an MCA (Data Science) student at ITM University, Gwalior (2025–2027) and a BCA graduate from Jiwaji University (2021–2024), specializing in Full-Stack Engineering and Machine Learning Engineering. My work bridges backend API architecture, multi-tenant data engineering, and applied ML—ranging from Next.js + FastAPI + PostgreSQL web platforms and Kafka-backed B2B analytics engines to explainable healthcare models (XGBoost + SHAP), time-series forecasting, asynchronous anomaly detection, resilient Gemini LLM pipelines, and KS/PSI drift monitoring. Beyond code, I have led cross-functional teams as Team Leader at the IIT Bombay Eureka! Business Model Competition and across regional hackathons.',
-  skillsByCategory: [
-    {
-      id: 'fullstack',
-      group: 'Full-Stack & Web',
-      items: [
-        'Next.js',
-        'React',
-        'TypeScript',
-        'Node.js',
-        'Django',
-        'FastAPI',
-        'REST APIs',
-        'SQLAlchemy ORM',
-      ],
-    },
-    {
-      id: 'ml-ai',
-      group: 'ML & AI',
-      items: [
-        'Python',
-        'Scikit-learn',
-        'XGBoost',
-        'LightGBM',
-        'Transformers',
-        'SHAP',
-        'Google Gemini API',
-        'Time-Series Forecasting',
-        'NLP',
-        'Deep Learning',
-        'Facial Recognition',
-      ],
-    },
-    {
-      id: 'data-mlops',
-      group: 'Data & MLOps',
-      items: [
-        'PostgreSQL',
-        'SQL',
-        'SQLite',
-        'Apache Kafka',
-        'Docker',
-        'Streamlit',
-        'Pandas',
-        'NumPy',
-        'KS Test',
-        'PSI Drift Detection',
-        'AsyncIO',
-      ],
-    },
-    {
-      id: 'testing-tooling',
-      group: 'Testing & Tooling',
-      items: [
-        'Git',
-        'GitHub',
-        'GitHub Actions',
-        'pytest',
-        'SlowAPI',
-        'Tenacity',
-        'SDLC / STLC',
-        'Test Automation',
-      ],
-    },
-  ],
-  education: [
-    {
-      degree: 'MCA (Data Science)',
-      institution: 'ITM University, Gwalior',
-      period: '2025 – 2027',
-      score: 'CGPA: 6.30 / 10.0',
-      details:
-        'Coursework and applied builds spanning Full-Stack Systems, Machine Learning, Data Pipelines, and MLOps.',
-    },
-    {
-      degree: 'BCA (Bachelor of Computer Applications)',
-      institution: 'Jiwaji University, Gwalior',
-      period: '2021 – 2024',
-      score: '64%',
-      details:
-        'Foundations in Software Engineering, Relational DBMS, Data Structures & Algorithms, and Web Development.',
-    },
-  ],
-  leadership: [
-    {
-      title: 'Team Leader — Eureka! Business Model Competition, IIT Bombay',
-      period: 'Competition Lead',
-      summary:
-        'Managed team workflows, business strategy, strategy documentation, and stakeholder communication.',
-    },
-    {
-      title: 'Team Leader — Regional Hackathons (2025 & 2026)',
-      period: '2025 – 2026',
-      summary:
-        'Planned tasks and led cross-functional development under tight time constraints; cleared the internal round in 2026.',
-    },
-  ],
-  certifications: [
-    {
-      title: 'Machine Learning Workshop',
-      issuer: 'ITM University, Gwalior',
-    },
-    {
-      title: 'Introduction to Data Science',
-      issuer: '365 Data Science',
-    },
-    {
-      title: 'Mathematics',
-      issuer: '365 Data Science',
-    },
-  ],
-};
-
-__exports.DEFAULT_PROFILE = DEFAULT_PROFILE;
-  },
   'src/data/articles.js': function(__exports, __require) {
 /**
  * 5 grounded Vrittant technical blog articles linked bidirectionally to verified projects.
@@ -1548,6 +1548,23 @@ function resolveStorage(storage) {
   return createMemoryStorage();
 }
 
+function safeRead(storage, key) {
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeRemove(storage, key) {
+  try {
+    storage.removeItem(key);
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Unable to remove from browser storage.' };
+  }
+}
+
 function safeWrite(storage, key, value) {
   try {
     storage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
@@ -1560,9 +1577,90 @@ function safeWrite(storage, key, value) {
   }
 }
 
+const TRACK_ALIASES = {
+  'full-stack': 'full-stack',
+  fullstack: 'full-stack',
+  'full stack': 'full-stack',
+  'ml-ai': 'ml-ai',
+  'ml & ai': 'ml-ai',
+  'ml/ai': 'ml-ai',
+  'ai/ml': 'ml-ai',
+  'mlops-data': 'mlops-data',
+  'data & mlops': 'mlops-data',
+  'data-mlops': 'mlops-data',
+  mlops: 'mlops-data',
+  backend: 'backend',
+  'backend systems': 'backend',
+  'backend-systems': 'backend',
+};
+
+function normalizeTrack(rawTrack, fallback = 'full-stack') {
+  const key = trimNonEmpty(rawTrack).toLowerCase();
+  return TRACK_ALIASES[key] || fallback;
+}
+
 function normalizeProfile(raw) {
   const base = clone(DEFAULT_PROFILE);
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+
+  const normalizedSkills = Array.isArray(raw.skillsByCategory)
+    ? raw.skillsByCategory
+        .filter((grp) => grp && typeof grp === 'object' && !Array.isArray(grp) && trimNonEmpty(grp.group))
+        .map((grp, i) => ({
+          id: trimNonEmpty(grp.id) || `group_${i}`,
+          group: trimNonEmpty(grp.group),
+          items: Array.isArray(grp.items)
+            ? grp.items.map((item) => trimNonEmpty(item)).filter(Boolean)
+            : [],
+        }))
+    : [];
+
+  const normalizedEducation = Array.isArray(raw.education)
+    ? raw.education
+        .filter((edu) => edu && typeof edu === 'object' && !Array.isArray(edu))
+        .map((edu) => {
+          const degree = trimNonEmpty(edu.degree);
+          const institution = trimNonEmpty(edu.institution);
+          if (!degree && !institution) return null;
+          return {
+            degree: degree || 'Degree',
+            institution: institution || '',
+            period: trimNonEmpty(edu.period) || '',
+            score: trimNonEmpty(edu.score) || '',
+            details: trimNonEmpty(edu.details) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
+
+  const normalizedLeadership = Array.isArray(raw.leadership)
+    ? raw.leadership
+        .filter((item) => item && typeof item === 'object' && !Array.isArray(item))
+        .map((item) => {
+          const title = trimNonEmpty(item.title);
+          if (!title) return null;
+          return {
+            title,
+            period: trimNonEmpty(item.period) || '',
+            summary: trimNonEmpty(item.summary) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
+
+  const normalizedCerts = Array.isArray(raw.certifications)
+    ? raw.certifications
+        .filter((cert) => cert && typeof cert === 'object' && !Array.isArray(cert))
+        .map((cert) => {
+          const title = trimNonEmpty(cert.title);
+          if (!title) return null;
+          return {
+            title,
+            issuer: trimNonEmpty(cert.issuer) || '',
+          };
+        })
+        .filter(Boolean)
+    : [];
 
   return {
     ...base,
@@ -1579,24 +1677,10 @@ function normalizeProfile(raw) {
     avatar: sanitizeUrl(raw.avatar, { allowDataImage: true }),
     bio: trimNonEmpty(raw.bio) || base.bio,
     extendedBio: trimNonEmpty(raw.extendedBio) || base.extendedBio,
-    skillsByCategory:
-      Array.isArray(raw.skillsByCategory) && raw.skillsByCategory.length > 0
-        ? raw.skillsByCategory
-            .filter((grp) => grp && typeof grp === 'object' && trimNonEmpty(grp.group))
-            .map((grp, i) => ({
-              id: trimNonEmpty(grp.id) || `group_${i}`,
-              group: trimNonEmpty(grp.group),
-              items: Array.isArray(grp.items)
-                ? grp.items.map((item) => trimNonEmpty(item)).filter(Boolean)
-                : [],
-            }))
-        : base.skillsByCategory,
-    education: Array.isArray(raw.education) && raw.education.length > 0 ? raw.education : base.education,
-    leadership: Array.isArray(raw.leadership) && raw.leadership.length > 0 ? raw.leadership : base.leadership,
-    certifications:
-      Array.isArray(raw.certifications) && raw.certifications.length > 0
-        ? raw.certifications
-        : base.certifications,
+    skillsByCategory: normalizedSkills.length > 0 ? normalizedSkills : base.skillsByCategory,
+    education: normalizedEducation.length > 0 ? normalizedEducation : base.education,
+    leadership: normalizedLeadership.length > 0 ? normalizedLeadership : base.leadership,
+    certifications: normalizedCerts.length > 0 ? normalizedCerts : base.certifications,
   };
 }
 
@@ -1613,9 +1697,7 @@ function normalizeProject(raw, index = 0) {
     id: trimNonEmpty(raw.id) || `proj_${slug}`,
     slug,
     title,
-    track: ['full-stack', 'ml-ai', 'mlops-data', 'backend'].includes(raw.track)
-      ? raw.track
-      : 'full-stack',
+    track: normalizeTrack(raw.track, 'full-stack'),
     tags: Array.isArray(raw.tags)
       ? raw.tags.map((t) => trimNonEmpty(t)).filter(Boolean)
       : [],
@@ -1675,9 +1757,7 @@ function normalizeArticle(raw, index = 0) {
     id: trimNonEmpty(raw.id) || `post_${slug}`,
     slug,
     title,
-    track: ['full-stack', 'ml-ai', 'mlops-data', 'backend'].includes(raw.track)
-      ? raw.track
-      : 'ml-ai',
+    track: normalizeTrack(raw.track, 'ml-ai'),
     tags: Array.isArray(raw.tags)
       ? raw.tags.map((t) => trimNonEmpty(t)).filter(Boolean)
       : [],
@@ -1727,43 +1807,52 @@ function createStore(providedStorage) {
   const listeners = new Set();
 
   function loadProjects() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.PROJECTS), null);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.PROJECTS), null);
+    if (!Array.isArray(parsed)) {
       return clone(DEFAULT_PROJECTS);
+    }
+    if (parsed.length === 0) {
+      return [];
     }
     const normalized = parsed.map((item, idx) => normalizeProject(item, idx)).filter(Boolean);
     return normalized.length > 0 ? normalized : clone(DEFAULT_PROJECTS);
   }
 
   function loadArticles() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.ARTICLES), null);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.ARTICLES), null);
+    if (!Array.isArray(parsed)) {
       return clone(DEFAULT_ARTICLES);
+    }
+    if (parsed.length === 0) {
+      return [];
     }
     const normalized = parsed.map((item, idx) => normalizeArticle(item, idx)).filter(Boolean);
     return normalized.length > 0 ? normalized : clone(DEFAULT_ARTICLES);
   }
 
   function loadMessages() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.MESSAGES), []);
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.MESSAGES), []);
     if (!Array.isArray(parsed)) return [];
     return parsed.map(normalizeMessage).filter(Boolean);
   }
 
   function loadBookmarks() {
-    const parsed = safeJsonParse(storage.getItem(STORAGE_KEYS.BOOKMARKS), []);
+    const parsed = safeJsonParse(safeRead(storage, STORAGE_KEYS.BOOKMARKS), []);
     if (!Array.isArray(parsed)) return [];
-    return parsed.map((s) => slugify(s)).filter(Boolean);
+    return parsed
+      .filter((s) => typeof s === 'string')
+      .map((s) => slugify(s))
+      .filter(Boolean);
   }
 
   const state = {
-    profile: normalizeProfile(safeJsonParse(storage.getItem(STORAGE_KEYS.PROFILE), null)),
+    profile: normalizeProfile(safeJsonParse(safeRead(storage, STORAGE_KEYS.PROFILE), null)),
     projects: loadProjects(),
     articles: loadArticles(),
     messages: loadMessages(),
     bookmarks: loadBookmarks(),
-    backendApiUrl: sanitizeUrl(storage.getItem(STORAGE_KEYS.API_URL) || ''),
-    studioHash: trimNonEmpty(storage.getItem(STORAGE_KEYS.STUDIO_HASH)) || DEFAULT_STUDIO_HASH,
+    backendApiUrl: sanitizeUrl(safeRead(storage, STORAGE_KEYS.API_URL) || ''),
+    studioHash: trimNonEmpty(safeRead(storage, STORAGE_KEYS.STUDIO_HASH)) || DEFAULT_STUDIO_HASH,
     filters: {
       track: 'all',
       contentType: 'all', // 'all' | 'projects' | 'articles'
@@ -1822,10 +1911,11 @@ function createStore(providedStorage) {
     setTrack(track) {
       const validTracks = ['all', 'full-stack', 'ml-ai', 'mlops-data', 'backend', 'blog'];
       const nextTrack = validTracks.includes(track) ? track : 'all';
+      const prevTrack = state.filters.track;
       state.filters.track = nextTrack;
       if (nextTrack === 'blog') {
         state.filters.contentType = 'articles';
-      } else if (state.filters.contentType === 'articles' && nextTrack !== 'all') {
+      } else if (prevTrack === 'blog' || state.filters.contentType === 'articles') {
         state.filters.contentType = 'all';
       }
       notify();
@@ -2035,7 +2125,7 @@ function createStore(providedStorage) {
     setBackendApiUrl(rawUrl) {
       const trimmed = trimNonEmpty(rawUrl);
       if (!trimmed) {
-        storage.removeItem(STORAGE_KEYS.API_URL);
+        safeRemove(storage, STORAGE_KEYS.API_URL);
         state.backendApiUrl = '';
         notify();
         return { ok: true, url: '' };
@@ -2116,10 +2206,10 @@ function createStore(providedStorage) {
     },
 
     resetToDefaults() {
-      storage.removeItem(STORAGE_KEYS.PROFILE);
-      storage.removeItem(STORAGE_KEYS.PROJECTS);
-      storage.removeItem(STORAGE_KEYS.ARTICLES);
-      storage.removeItem(STORAGE_KEYS.BOOKMARKS);
+      safeRemove(storage, STORAGE_KEYS.PROFILE);
+      safeRemove(storage, STORAGE_KEYS.PROJECTS);
+      safeRemove(storage, STORAGE_KEYS.ARTICLES);
+      safeRemove(storage, STORAGE_KEYS.BOOKMARKS);
       state.profile = clone(DEFAULT_PROFILE);
       state.projects = clone(DEFAULT_PROJECTS);
       state.articles = clone(DEFAULT_ARTICLES);
@@ -2134,6 +2224,7 @@ __exports.STORAGE_KEYS = STORAGE_KEYS;
 __exports.DEFAULT_STUDIO_HASH = DEFAULT_STUDIO_HASH;
 __exports.HARDENED_BACKEND_SNIPPET = HARDENED_BACKEND_SNIPPET;
 __exports.safeJsonParse = safeJsonParse;
+__exports.normalizeTrack = normalizeTrack;
 __exports.normalizeProfile = normalizeProfile;
 __exports.normalizeProject = normalizeProject;
 __exports.normalizeArticle = normalizeArticle;
@@ -2145,6 +2236,48 @@ const { slugify, trimNonEmpty } = __require('src/utils/sanitize.js');
 const DEFAULT_TITLE = 'Vrittant (वृत्तान्त) — Anuj Shukla | Full-Stack & ML Engineer';
 
 const VALID_TRACKS = new Set(['all', 'full-stack', 'ml-ai', 'mlops-data', 'backend', 'blog']);
+
+let lastLocationSnapshot = null;
+
+function snapshotLocation(loc) {
+  return {
+    pathname: String(loc?.pathname || '/'),
+    search: String(loc?.search || ''),
+    hash: String(loc?.hash || ''),
+  };
+}
+
+function parseSnapshotFromUrl(rawUrl) {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl, 'http://localhost');
+    return {
+      pathname: parsed.pathname || '/',
+      search: parsed.search || '',
+      hash: parsed.hash || '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function isRouteHash(hash) {
+  const clean = String(hash || '').replace(/^#/, '');
+  if (!clean) return false;
+  if (clean === 'studio') return true;
+  if (clean.startsWith('project/') && Boolean(slugify(clean.slice('project/'.length)))) return true;
+  if (clean.startsWith('post/') && Boolean(slugify(clean.slice('post/'.length)))) return true;
+  if (clean.startsWith('track/')) {
+    const hashTrack = trimNonEmpty(clean.slice('track/'.length)).toLowerCase();
+    return VALID_TRACKS.has(hashTrack);
+  }
+  return false;
+}
+
+function isInPageAnchorHash(hash) {
+  const clean = String(hash || '').replace(/^#/, '');
+  return Boolean(clean) && !isRouteHash(clean);
+}
 
 /**
  * Parses query params (?project=, ?post=, ?track=, ?studio=1) and hash routes (#project/, #post/).
@@ -2208,6 +2341,7 @@ function updateBrowserUrl(queryString, hashFallback, { replace = false } = {}) {
     if (protocol !== 'file:' && globalThis.window.history) {
       const fn = replace ? 'replaceState' : 'pushState';
       globalThis.window.history[fn]({ url: targetUrl }, '', targetUrl);
+      lastLocationSnapshot = snapshotLocation(globalThis.window.location);
       return;
     }
   } catch {
@@ -2215,6 +2349,7 @@ function updateBrowserUrl(queryString, hashFallback, { replace = false } = {}) {
   }
 
   globalThis.window.location.hash = hashFallback;
+  lastLocationSnapshot = snapshotLocation(globalThis.window.location);
 }
 
 function navigateToProject(slug, options = {}) {
@@ -2242,6 +2377,15 @@ function clearRoute(options = {}) {
   updateBrowserUrl('', '', options);
 }
 
+function replaceRoute(route = {}) {
+  const track = trimNonEmpty(route.track || '').toLowerCase();
+  if (track && track !== 'all' && VALID_TRACKS.has(track)) {
+    navigateToTrack(track, { replace: true });
+    return;
+  }
+  clearRoute({ replace: true });
+}
+
 function updateDocumentTitle(item, kind = 'home') {
   if (typeof globalThis.document === 'undefined') return;
   if (item && item.title) {
@@ -2252,148 +2396,55 @@ function updateDocumentTitle(item, kind = 'home') {
   globalThis.document.title = DEFAULT_TITLE;
 }
 
-function initRouter(onRouteChange) {
-  if (typeof globalThis.window === 'undefined' || typeof onRouteChange !== 'function') {
+function initRouter(onRouteChange, win = globalThis.window) {
+  if (typeof win === 'undefined' || !win || typeof onRouteChange !== 'function') {
     return () => {};
   }
 
-  const handler = () => {
-    onRouteChange(parseRoute(globalThis.window.location));
+  lastLocationSnapshot = snapshotLocation(win.location);
+
+  const handler = (event) => {
+    const current = snapshotLocation(win.location);
+    const prev =
+      (event?.type === 'hashchange' ? parseSnapshotFromUrl(event.oldURL) : null) ||
+      lastLocationSnapshot ||
+      current;
+
+    lastLocationSnapshot = current;
+
+    const sameBase = prev.pathname === current.pathname && prev.search === current.search;
+    if (sameBase && !isRouteHash(prev.hash)) {
+      if (isInPageAnchorHash(current.hash)) {
+        return;
+      }
+      if (event?.type === 'hashchange' && !isRouteHash(current.hash)) {
+        return;
+      }
+    }
+
+    onRouteChange(parseRoute(win.location));
   };
 
-  globalThis.window.addEventListener('popstate', handler);
-  globalThis.window.addEventListener('hashchange', handler);
+  win.addEventListener('popstate', handler);
+  win.addEventListener('hashchange', handler);
 
   return () => {
-    globalThis.window.removeEventListener('popstate', handler);
-    globalThis.window.removeEventListener('hashchange', handler);
+    win.removeEventListener('popstate', handler);
+    win.removeEventListener('hashchange', handler);
   };
 }
 
 __exports.DEFAULT_TITLE = DEFAULT_TITLE;
+__exports.isRouteHash = isRouteHash;
+__exports.isInPageAnchorHash = isInPageAnchorHash;
 __exports.parseRoute = parseRoute;
 __exports.navigateToProject = navigateToProject;
 __exports.navigateToPost = navigateToPost;
 __exports.navigateToTrack = navigateToTrack;
 __exports.clearRoute = clearRoute;
+__exports.replaceRoute = replaceRoute;
 __exports.updateDocumentTitle = updateDocumentTitle;
 __exports.initRouter = initRouter;
-  },
-  'src/utils/icons.js': function(__exports, __require) {
-const { escapeHtml, sanitizeUrl } = __require('src/utils/sanitize.js');
-
-const ICON_PATHS = {
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-  moon: '<path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z"/>',
-  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
-  link: '<path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-  code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
-  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
-  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
-  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>',
-  terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
-  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
-  graduationCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
-  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
-  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
-  mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/>',
-  github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-  externalLink: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-  printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
-  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
-  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
-  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-  unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
-  trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
-  x: '<path d="M18 6 6 18M6 6l12 12"/>',
-  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
-  chevronRight: '<path d="m9 18 6-6-6-6"/>',
-  arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/>',
-  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
-  command: '<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>',
-  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
-  alertCircle: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
-};
-
-/**
- * Renders an inline SVG icon with zero external font dependencies.
- * @param {string} name
- * @param {{ size?: number, className?: string, label?: string }} [options]
- * @returns {string}
- */
-function svgIcon(name, options = {}) {
-  const { size = 18, className = '', label = '' } = options;
-  const path = ICON_PATHS[name] || ICON_PATHS.code;
-  const a11y = label
-    ? `role="img" aria-label="${escapeHtml(label)}"`
-    : 'aria-hidden="true"';
-  const cls = className ? ` class="${escapeHtml(className)}"` : '';
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(size)}" height="${Number(size)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${cls} ${a11y}>${path}</svg>`;
-}
-
-/**
- * Renders the crisp inline SVG monogram avatar ("AS" / "वृ") with zero external URLs.
- * @param {{ initials?: string, monogram?: string, size?: number, className?: string }} [options]
- * @returns {string}
- */
-function renderMonogramAvatarSvg(options = {}) {
-  const {
-    initials = 'AS',
-    monogram = 'वृ',
-    size = 88,
-    className = 'avatar-svg',
-  } = options;
-  const safeInitials = escapeHtml(initials);
-  const safeMonogram = escapeHtml(monogram);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(size)}" height="${Number(size)}" viewBox="0 0 96 96" class="${escapeHtml(className)}" role="img" aria-label="${safeInitials} monogram avatar">
-  <defs>
-    <linearGradient id="vrittantAvatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E3A8A"/>
-      <stop offset="55%" stop-color="#1D4ED8"/>
-      <stop offset="100%" stop-color="#0F766E"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="22" fill="url(#vrittantAvatarGrad)"/>
-  <circle cx="76" cy="20" r="9" fill="#F59E0B" fill-opacity="0.9"/>
-  <text x="48" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="1">${safeInitials}</text>
-  <text x="48" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#DBEAFE">${safeMonogram}</text>
-</svg>`;
-}
-
-/**
- * Renders either a validated custom avatar image or the offline inline SVG monogram.
- * @param {{ name?: string, initials?: string, monogram?: string, avatar?: string }} profile
- * @param {{ size?: number, className?: string }} [options]
- * @returns {string}
- */
-function renderAvatarHtml(profile = {}, options = {}) {
-  const { size = 88, className = 'avatar-img' } = options;
-  const safeUrl = sanitizeUrl(profile.avatar, { allowDataImage: true });
-  if (safeUrl) {
-    const alt = escapeHtml(profile.name || 'Anuj Shukla');
-    return `<img src="${escapeHtml(safeUrl)}" alt="${alt}" width="${Number(size)}" height="${Number(size)}" class="${escapeHtml(className)}" />`;
-  }
-  return renderMonogramAvatarSvg({
-    initials: profile.initials || 'AS',
-    monogram: profile.monogram || 'वृ',
-    size,
-    className,
-  });
-}
-
-__exports.svgIcon = svgIcon;
-__exports.renderMonogramAvatarSvg = renderMonogramAvatarSvg;
-__exports.renderAvatarHtml = renderAvatarHtml;
   },
   'src/utils/share.js': function(__exports, __require) {
 const { sanitizeUrl, trimNonEmpty } = __require('src/utils/sanitize.js');
@@ -2502,8 +2553,25 @@ async function nativeShare(payload) {
  * @param {{ title: string, summary?: string, url: string }} options
  * @returns {{ linkedin: string, x: string, whatsapp: string, email: string }}
  */
+function resolveSafeShareUrl(url) {
+  const sanitized = sanitizeUrl(url, { allowRelative: false });
+  if (sanitized) return sanitized;
+  const trimmed = trimNonEmpty(url);
+  if (trimmed && !/[\u0000-\u001F\u007F]/.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'file:') {
+        return parsed.href;
+      }
+    } catch {
+      // Fall through to canonical default
+    }
+  }
+  return 'https://vrittant.portfolio/';
+}
+
 function buildSocialShareUrls({ title, summary = '', url }) {
-  const safeUrl = sanitizeUrl(url, { allowRelative: false }) || String(url || '');
+  const safeUrl = resolveSafeShareUrl(url);
   const headline = trimNonEmpty(title) || 'Vrittant Engineering Case Study';
   const snippet = trimNonEmpty(summary);
   const shareText = snippet ? `${headline} — ${snippet}` : headline;
@@ -2563,740 +2631,159 @@ __exports.nativeShare = nativeShare;
 __exports.buildSocialShareUrls = buildSocialShareUrls;
 __exports.projectToMarkdown = projectToMarkdown;
   },
-  'src/main.js': function(__exports, __require) {
-const { TRACK_METADATA } = __require('src/data/projects.js');
-const { HARDENED_BACKEND_SNIPPET, createStore } = __require('src/state/store.js');
-const {
-  clearRoute,
-  initRouter,
-  navigateToPost,
-  navigateToProject,
-  navigateToTrack,
-  parseRoute,
-  updateDocumentTitle,
-} = __require('src/state/router.js');
-const { escapeHtml, sanitizeUrl, trimNonEmpty } = __require('src/utils/sanitize.js');
-const { renderAvatarHtml, svgIcon } = __require('src/utils/icons.js');
-const {
-  buildShareUrl,
-  buildSocialShareUrls,
-  copyTextToClipboard,
-  nativeShare,
-  projectToMarkdown,
-} = __require('src/utils/share.js');
+  'src/utils/icons.js': function(__exports, __require) {
+const { escapeHtml, sanitizeUrl } = __require('src/utils/sanitize.js');
 
-const TRACK_LABELS = {
-  'full-stack': 'Full-Stack',
-  'ml-ai': 'ML & AI',
-  'mlops-data': 'Data & MLOps',
-  backend: 'Backend Systems',
+const ICON_PATHS = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>',
+  terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  graduationCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/>',
+  github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+  externalLink: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+  chevronRight: '<path d="m9 18 6-6-6-6"/>',
+  arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/>',
+  filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+  command: '<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  alertCircle: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
 };
 
-const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+/**
+ * Renders an inline SVG icon with zero external font dependencies.
+ * @param {string} name
+ * @param {{ size?: number, className?: string, label?: string }} [options]
+ * @returns {string}
+ */
+function svgIcon(name, options = {}) {
+  const { size = 18, className = '', label = '' } = options;
+  const path = Object.hasOwn(ICON_PATHS, name) ? ICON_PATHS[name] : ICON_PATHS.code;
+  const a11y = label
+    ? `role="img" aria-label="${escapeHtml(label)}"`
+    : 'aria-hidden="true"';
+  const cls = className ? ` class="${escapeHtml(className)}"` : '';
 
-function showToast(message) {
-  const container = document.getElementById('toastContainer');
-  if (!container) return;
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = message;
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.remove();
-  }, 3000);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(size)}" height="${Number(size)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${cls} ${a11y}>${path}</svg>`;
 }
 
-function getFocusableElements(root) {
-  if (!root) return [];
-  return Array.from(
-    root.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )
-  ).filter((el) => !el.hasAttribute('hidden') && el.offsetParent !== null);
+/**
+ * Renders the crisp inline SVG monogram avatar ("AS" / "वृ") with zero external URLs.
+ * @param {{ initials?: string, monogram?: string, size?: number, className?: string }} [options]
+ * @returns {string}
+ */
+function renderMonogramAvatarSvg(options = {}) {
+  const {
+    initials = 'AS',
+    monogram = 'वृ',
+    size = 88,
+    className = 'avatar-svg',
+  } = options;
+  const safeInitials = escapeHtml(initials);
+  const safeMonogram = escapeHtml(monogram);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Number(size)}" height="${Number(size)}" viewBox="0 0 96 96" class="${escapeHtml(className)}" role="img" aria-label="${safeInitials} monogram avatar">
+  <defs>
+    <linearGradient id="vrittantAvatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#vrittantAvatarGrad)"/>
+  <circle cx="76" cy="20" r="9" fill="#F59E0B" fill-opacity="0.9"/>
+  <text x="48" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" letter-spacing="1">${safeInitials}</text>
+  <text x="48" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#DBEAFE">${safeMonogram}</text>
+</svg>`;
 }
 
-function initApp() {
-  const store = createStore();
-  let lastTriggerEl = null;
-  let activeModalId = null;
-  let activeArchNodeId = null;
-  let studioUnlocked = false;
-
-  function syncThemeButton() {
-    const btn = document.getElementById('themeToggleBtn');
-    const icon = document.getElementById('themeToggleIcon');
-    const isDark = document.documentElement.classList.contains('dark');
-    if (btn) btn.setAttribute('aria-pressed', String(isDark));
-    if (icon) icon.innerHTML = svgIcon(isDark ? 'sun' : 'moon', { size: 18 });
+/**
+ * Renders either a validated custom avatar image or the offline inline SVG monogram.
+ * @param {{ name?: string, initials?: string, monogram?: string, avatar?: string }} profile
+ * @param {{ size?: number, className?: string }} [options]
+ * @returns {string}
+ */
+function renderAvatarHtml(profile = {}, options = {}) {
+  const { size = 88, className = 'avatar-img' } = options;
+  const safeUrl = sanitizeUrl(profile.avatar, { allowDataImage: true });
+  if (safeUrl) {
+    const alt = escapeHtml(profile.name || 'Anuj Shukla');
+    return `<img src="${escapeHtml(safeUrl)}" alt="${alt}" width="${Number(size)}" height="${Number(size)}" class="${escapeHtml(className)}" />`;
   }
-
-  function toggleTheme() {
-    const nextDark = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', nextDark);
-    try {
-      localStorage.setItem('vrittant_theme_v2', nextDark ? 'dark' : 'light');
-    } catch {
-      // Ignore storage failures
-    }
-    syncThemeButton();
-  }
-
-  function renderHero() {
-    const host = document.getElementById('heroContent');
-    if (!host) return;
-    const { profile, projects, articles } = store.getState();
-    const safeGithub = sanitizeUrl(profile.github);
-    const safeLinkedin = sanitizeUrl(profile.linkedin);
-
-    host.innerHTML = `
-      <div class="hero-identity">
-        <div class="avatar-frame">${renderAvatarHtml(profile, { size: 88 })}</div>
-        <div>
-          <h1 id="heroHeading" class="hero-title">${escapeHtml(profile.name)}</h1>
-          <p class="hero-role">${escapeHtml(profile.role)}</p>
-          <p class="hero-bio">${escapeHtml(profile.bio)}</p>
-          <div class="hero-meta-row">
-            <span class="meta-inline">${svgIcon('mapPin', { size: 16 })} <span>${escapeHtml(profile.location)}</span></span>
-            <span class="meta-inline">${svgIcon('mail', { size: 16 })} <a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a></span>
-            <span class="meta-inline">${svgIcon('briefcase', { size: 16 })} <span>${escapeHtml(profile.availability)}</span></span>
-          </div>
-          <div class="hero-cta-row">
-            <a href="#chronicles" class="btn btn-primary">${svgIcon('layers', { size: 16 })} View Case Studies</a>
-            <a href="#contact" class="btn">${svgIcon('mail', { size: 16 })} Hire / Contact</a>
-            <button type="button" class="btn" data-action="copy-portfolio-link">${svgIcon('link', { size: 16 })} Copy Portfolio Link</button>
-            ${safeGithub ? `<a href="${escapeHtml(safeGithub)}" target="_blank" rel="noopener noreferrer" class="btn">${svgIcon('github', { size: 16 })} GitHub</a>` : ''}
-            ${safeLinkedin ? `<a href="${escapeHtml(safeLinkedin)}" target="_blank" rel="noopener noreferrer" class="btn">${svgIcon('externalLink', { size: 16 })} LinkedIn</a>` : ''}
-          </div>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-tile">
-          <span class="stat-value" id="statProjectCount">${projects.length}</span>
-          <span class="stat-label">Engineering Case Studies</span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value" id="statArticleCount">${articles.length}</span>
-          <span class="stat-label">Technical Chronicles</span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-value">4</span>
-          <span class="stat-label">Core Engineering Tracks</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderFilterControls() {
-    const { filters } = store.getState();
-    const trackBar = document.getElementById('trackFilterBar');
-    if (trackBar) {
-      const pills = [
-        ...TRACK_METADATA,
-        { id: 'blog', label: 'Tech Notes' },
-      ];
-      trackBar.innerHTML = pills
-        .map(
-          (pill) => `
-          <button
-            type="button"
-            class="pill-btn"
-            data-action="select-track"
-            data-track="${escapeHtml(pill.id)}"
-            aria-pressed="${String(filters.track === pill.id)}"
-          >${escapeHtml(pill.label)}</button>`
-        )
-        .join('');
-    }
-
-    const typeSwitch = document.getElementById('contentTypeSwitch');
-    if (typeSwitch) {
-      const types = [
-        { id: 'all', label: 'All' },
-        { id: 'projects', label: 'Case Studies' },
-        { id: 'articles', label: 'Tech Notes' },
-      ];
-      typeSwitch.innerHTML = types
-        .map(
-          (item) => `
-          <button
-            type="button"
-            class="segmented-btn"
-            data-action="select-content-type"
-            data-content-type="${escapeHtml(item.id)}"
-            aria-pressed="${String(filters.contentType === item.id)}"
-          >${escapeHtml(item.label)}</button>`
-        )
-        .join('');
-    }
-
-    const tagIndicator = document.getElementById('activeTagIndicator');
-    if (tagIndicator) {
-      tagIndicator.innerHTML = filters.activeTag
-        ? `<button type="button" class="badge badge-tech" data-action="clear-tag">Tag: ${escapeHtml(filters.activeTag)} &times;</button>`
-        : '';
-    }
-  }
-
-  function renderFeed() {
-    const feed = document.getElementById('chronicleFeed');
-    const emptyState = document.getElementById('emptyFeedState');
-    if (!feed || !emptyState) return;
-
-    const projects = store.getFilteredProjects();
-    const articles = store.getFilteredArticles();
-
-    if (projects.length === 0 && articles.length === 0) {
-      feed.innerHTML = '';
-      emptyState.hidden = false;
-      return;
-    }
-
-    emptyState.hidden = true;
-
-    const projectCards = projects.map((proj) => {
-      const bookmarked = store.isBookmarked(proj.slug);
-      const trackLabel = TRACK_LABELS[proj.track] || proj.track;
-      const stackHtml = (proj.techStack || [])
-        .slice(0, 5)
-        .map(
-          (tech) =>
-            `<button type="button" class="badge badge-tech" data-action="filter-tag" data-tag="${escapeHtml(tech)}">${escapeHtml(tech)}</button>`
-        )
-        .join('');
-
-      return `
-        <article class="card chronicle-card" data-project-slug="${escapeHtml(proj.slug)}">
-          <div>
-            <div class="card-meta-top">
-              <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
-              <span>${escapeHtml(proj.readingTime)} &middot; ${escapeHtml(proj.date)}</span>
-            </div>
-            <h3>
-              <button type="button" class="card-title-btn" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
-                ${escapeHtml(proj.title)}
-              </button>
-            </h3>
-            <p class="card-summary">${escapeHtml(proj.summary)}</p>
-          </div>
-          <div>
-            <div class="tech-row">${stackHtml}</div>
-            <div class="card-actions">
-              <div class="hero-cta-row" style="margin-top:0">
-                <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
-                  Read Case Study ${svgIcon('arrowRight', { size: 14 })}
-                </button>
-                <button type="button" class="btn btn-sm" data-action="share-project" data-slug="${escapeHtml(proj.slug)}">
-                  ${svgIcon('share', { size: 14 })} Share
-                </button>
-              </div>
-              <button
-                type="button"
-                class="btn btn-ghost btn-sm"
-                data-action="toggle-bookmark"
-                data-slug="${escapeHtml(proj.slug)}"
-                aria-pressed="${String(bookmarked)}"
-                aria-label="Bookmark ${escapeHtml(proj.title)}"
-              >
-                ${svgIcon('bookmark', { size: 15 })} ${bookmarked ? 'Saved' : 'Save'}
-              </button>
-            </div>
-          </div>
-        </article>`;
-    });
-
-    const articleCards = articles.map((post) => {
-      const tagHtml = (post.tags || [])
-        .slice(0, 4)
-        .map(
-          (tag) =>
-            `<button type="button" class="badge badge-tech" data-action="filter-tag" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
-        )
-        .join('');
-
-      return `
-        <article class="card chronicle-card" data-post-slug="${escapeHtml(post.slug)}">
-          <div>
-            <div class="card-meta-top">
-              <span class="badge badge-article">${svgIcon('book', { size: 12 })} Tech Note</span>
-              <span>${escapeHtml(post.readingTime)} &middot; ${escapeHtml(post.date)}</span>
-            </div>
-            <h3>
-              <button type="button" class="card-title-btn" data-action="open-article" data-slug="${escapeHtml(post.slug)}">
-                ${escapeHtml(post.title)}
-              </button>
-            </h3>
-            <p class="card-summary">${escapeHtml(post.summary)}</p>
-          </div>
-          <div>
-            <div class="tech-row">${tagHtml}</div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-sm" data-action="open-article" data-slug="${escapeHtml(post.slug)}">
-                Read Article ${svgIcon('arrowRight', { size: 14 })}
-              </button>
-              <button type="button" class="btn btn-sm" data-action="share-article" data-slug="${escapeHtml(post.slug)}">
-                ${svgIcon('share', { size: 14 })} Share
-              </button>
-            </div>
-          </div>
-        </article>`;
-    });
-
-    feed.innerHTML = [...projectCards, ...articleCards].join('');
-  }
-
-  function renderTechMatrix() {
-    const grid = document.getElementById('techMatrixGrid');
-    if (!grid) return;
-    const { profile } = store.getState();
-
-    grid.innerHTML = (profile.skillsByCategory || [])
-      .map(
-        (cat) => `
-        <div class="card matrix-card">
-          <h3>${escapeHtml(cat.group)}</h3>
-          <div class="tech-row">
-            ${(cat.items || [])
-              .map(
-                (skill) =>
-                  `<button type="button" class="badge badge-tech" data-action="filter-tag" data-tag="${escapeHtml(skill)}">${escapeHtml(skill)}</button>`
-              )
-              .join('')}
-          </div>
-        </div>`
-      )
-      .join('');
-  }
-
-  function renderJourney() {
-    const grid = document.getElementById('journeyGrid');
-    if (!grid) return;
-    const { profile } = store.getState();
-
-    grid.innerHTML = `
-      <div class="card timeline-card">
-        <h3>${svgIcon('graduationCap', { size: 18 })} Education</h3>
-        <ul class="timeline-list">
-          ${(profile.education || [])
-            .map(
-              (edu) => `
-              <li class="timeline-item">
-                <h4>${escapeHtml(edu.degree)}</h4>
-                <p class="timeline-meta">${escapeHtml(edu.institution)} &middot; ${escapeHtml(edu.period)} &middot; ${escapeHtml(edu.score)}</p>
-                <p class="timeline-desc">${escapeHtml(edu.details)}</p>
-              </li>`
-            )
-            .join('')}
-        </ul>
-      </div>
-      <div class="card timeline-card">
-        <h3>${svgIcon('award', { size: 18 })} Leadership &amp; Training</h3>
-        <ul class="timeline-list">
-          ${(profile.leadership || [])
-            .map(
-              (item) => `
-              <li class="timeline-item">
-                <h4>${escapeHtml(item.title)}</h4>
-                <p class="timeline-meta">${escapeHtml(item.period)}</p>
-                <p class="timeline-desc">${escapeHtml(item.summary)}</p>
-              </li>`
-            )
-            .join('')}
-          ${(profile.certifications || [])
-            .map(
-              (cert) => `
-              <li class="timeline-item">
-                <h4>${escapeHtml(cert.title)}</h4>
-                <p class="timeline-meta">${escapeHtml(cert.issuer)}</p>
-              </li>`
-            )
-            .join('')}
-        </ul>
-      </div>
-    `;
-  }
-
-  function renderContactSidebar() {
-    const card = document.getElementById('contactDetailsCard');
-    if (!card) return;
-    const { profile, backendApiUrl } = store.getState();
-
-    card.innerHTML = `
-      <h3>Direct Engineering Contact</h3>
-      <p class="section-subtitle">${escapeHtml(profile.availability)}</p>
-      <div class="modal-body">
-        <div class="meta-inline">${svgIcon('mapPin', { size: 16 })} <span>${escapeHtml(profile.location)}</span></div>
-        <div class="meta-inline">${svgIcon('mail', { size: 16 })} <a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a></div>
-        <div class="meta-inline">${svgIcon('phone', { size: 16 })} <span>${escapeHtml(profile.phone)}</span></div>
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-sm" data-action="copy-email">${svgIcon('copy', { size: 14 })} Copy Email</button>
-        </div>
-        <p class="timeline-desc">${
-          backendApiUrl
-            ? 'Direct delivery endpoint connected + local message backup enabled.'
-            : 'Messages are saved locally with instant email-app fallback.'
-        }</p>
-      </div>
-    `;
-  }
-
-  function closeAllModals(restoreFocus = true) {
-    for (const id of ['caseStudyModal', 'articleModal', 'commandPaletteModal', 'studioModal']) {
-      const el = document.getElementById(id);
-      if (el) el.hidden = true;
-    }
-    document.body.classList.remove('modal-open');
-    activeModalId = null;
-    if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-      lastTriggerEl = null;
-    }
-  }
-
-  function openModal(modalId) {
-    if (!lastTriggerEl && document.activeElement instanceof HTMLElement) {
-      lastTriggerEl = document.activeElement;
-    }
-    closeAllModals(false);
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    activeModalId = modalId;
-    const focusables = getFocusableElements(modal);
-    if (focusables.length > 0) {
-      focusables[0].focus();
-    }
-  }
-
-  function openCaseStudy(slug, { syncUrl = true } = {}) {
-    const project = store.getProjectBySlug(slug);
-    if (!project) return;
-    const panel = document.getElementById('caseStudyPanel');
-    if (!panel) return;
-
-    const shareUrl = buildShareUrl({ type: 'project', slug: project.slug });
-    const social = buildSocialShareUrls({
-      title: project.title,
-      summary: project.summary,
-      url: shareUrl,
-    });
-    const nodes = project.architecture?.nodes || [];
-    activeArchNodeId = nodes[0]?.id || null;
-    const selectedNode = nodes[0] || null;
-    const cs = project.caseStudy || {};
-
-    panel.innerHTML = `
-      <div class="modal-header">
-        <div>
-          <span class="badge badge-track">${escapeHtml(TRACK_LABELS[project.track] || project.track)}</span>
-          <h2 id="caseStudyTitle" class="section-title" style="margin-top:0.4rem">${escapeHtml(project.title)}</h2>
-          <p class="section-subtitle">${escapeHtml(project.readingTime)} &middot; ${escapeHtml(project.date)}</p>
-        </div>
-        <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close case study">
-          ${svgIcon('x', { size: 18 })}
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="hero-cta-row" style="margin-top:0">
-          <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">${svgIcon('link', { size: 14 })} Copy Share Link</button>
-          <button type="button" class="btn btn-sm" data-action="native-share" data-slug="${escapeHtml(project.slug)}">${svgIcon('share', { size: 14 })} Share</button>
-          <a href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
-          <a href="${escapeHtml(social.x)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">X</a>
-          <a href="${escapeHtml(social.whatsapp)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp</a>
-          <button type="button" class="btn btn-sm" data-action="copy-markdown" data-slug="${escapeHtml(project.slug)}">${svgIcon('copy', { size: 14 })} Copy Markdown</button>
-          <button type="button" class="btn btn-sm" data-action="print-case-study">${svgIcon('printer', { size: 14 })} Print PDF</button>
-        </div>
-
-        <div>
-          <h3>Problem Statement</h3>
-          <p>${escapeHtml(cs.problem)}</p>
-        </div>
-
-        ${
-          nodes.length > 0
-            ? `<div class="arch-diagram">
-                <h3>System Architecture Flow</h3>
-                <div class="arch-nodes-row">
-                  ${nodes
-                    .map(
-                      (node, idx) => `
-                      <button
-                        type="button"
-                        class="arch-node-btn"
-                        data-action="select-arch-node"
-                        data-project="${escapeHtml(project.slug)}"
-                        data-node="${escapeHtml(node.id)}"
-                        aria-pressed="${String(idx === 0)}"
-                      >
-                        <span class="arch-node-protocol">${escapeHtml(node.protocol)}</span>
-                        <strong>${escapeHtml(node.label)}</strong>
-                      </button>`
-                    )
-                    .join('')}
-                </div>
-                <div class="arch-inspector" id="archNodeInspector" aria-live="polite">
-                  ${selectedNode ? `<strong>${escapeHtml(selectedNode.label)}:</strong> ${escapeHtml(selectedNode.role)}` : ''}
-                </div>
-              </div>`
-            : ''
-        }
-
-        <div>
-          <h3>Architecture &amp; Approach</h3>
-          <p>${escapeHtml(cs.approach)}</p>
-        </div>
-
-        ${
-          Array.isArray(cs.decisions) && cs.decisions.length > 0
-            ? `<div>
-                <h3>Key Engineering Decisions</h3>
-                <table class="decision-table">
-                  <thead><tr><th>Decision</th><th>Chosen</th><th>Alternative Rejected</th></tr></thead>
-                  <tbody>
-                    ${cs.decisions
-                      .map(
-                        (d) =>
-                          `<tr><td>${escapeHtml(d.decision)}</td><td>${escapeHtml(d.chosen)}</td><td>${escapeHtml(d.rejected)}</td></tr>`
-                      )
-                      .join('')}
-                  </tbody>
-                </table>
-              </div>`
-            : ''
-        }
-
-        <div>
-          <h3>Challenges &amp; Trade-offs</h3>
-          <p>${escapeHtml(cs.challenges)}</p>
-        </div>
-
-        <div>
-          <h3>Verified Outcomes</h3>
-          <p>${escapeHtml(cs.outcomes)}</p>
-          ${cs.limitations ? `<p class="timeline-desc"><strong>Scope &amp; Limitations:</strong> ${escapeHtml(cs.limitations)}</p>` : ''}
-        </div>
-      </div>
-      <div class="modal-footer">
-        <div class="tech-row">
-          ${(project.techStack || []).map((t) => `<span class="badge badge-tech">${escapeHtml(t)}</span>`).join('')}
-        </div>
-        <div>
-          ${
-            project.githubUrl
-              ? `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('github', { size: 15 })} View Repository</a>`
-              : `<span class="timeline-desc">Repository link configurable in Author Studio</span>`
-          }
-        </div>
-      </div>
-    `;
-
-    openModal('caseStudyModal');
-    if (syncUrl) navigateToProject(project.slug);
-    updateDocumentTitle(project, 'project');
-  }
-
-  function openArticle(slug, { syncUrl = true } = {}) {
-    const post = store.getArticleBySlug(slug);
-    if (!post) return;
-    const panel = document.getElementById('articlePanel');
-    if (!panel) return;
-    const shareUrl = buildShareUrl({ type: 'post', slug: post.slug });
-    const relatedProj = post.relatedProjectSlug ? store.getProjectBySlug(post.relatedProjectSlug) : null;
-
-    panel.innerHTML = `
-      <div class="modal-header">
-        <div>
-          <span class="badge badge-article">Technical Chronicle</span>
-          <h2 id="articleTitle" class="section-title" style="margin-top:0.4rem">${escapeHtml(post.title)}</h2>
-          <p class="section-subtitle">${escapeHtml(post.readingTime)} &middot; ${escapeHtml(post.date)}</p>
-        </div>
-        <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close article">
-          ${svgIcon('x', { size: 18 })}
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="hero-cta-row" style="margin-top:0">
-          <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">${svgIcon('link', { size: 14 })} Copy Article Link</button>
-          ${
-            relatedProj
-              ? `<button type="button" class="btn btn-sm" data-action="open-project" data-slug="${escapeHtml(relatedProj.slug)}">${svgIcon('layers', { size: 14 })} Open Project: ${escapeHtml(relatedProj.title)}</button>`
-              : ''
-          }
-        </div>
-        ${(post.sections || [])
-          .map(
-            (sec, idx) => `
-            <section>
-              <h3>${escapeHtml(sec.heading)}</h3>
-              <p>${escapeHtml(sec.body)}</p>
-              ${
-                sec.code
-                  ? `<div>
-                      <button type="button" class="btn btn-sm" data-action="copy-code" data-post="${escapeHtml(post.slug)}" data-sec="${idx}">${svgIcon('copy', { size: 14 })} Copy ${escapeHtml(sec.code.lang)} snippet</button>
-                      <pre class="code-block"><code>${escapeHtml(sec.code.content)}</code></pre>
-                    </div>`
-                  : ''
-              }
-            </section>`
-          )
-          .join('')}
-      </div>
-    `;
-
-    openModal('articleModal');
-    if (syncUrl) navigateToPost(post.slug);
-    updateDocumentTitle(post, 'post');
-  }
-
-  function openCommandPalette() {
-    const panel = document.getElementById('commandPalettePanel');
-    if (!panel) return;
-    const { projects, articles } = store.getState();
-
-    const renderPaletteItems = (query = '') => {
-      const q = trimNonEmpty(query).toLowerCase();
-      const projMatches = projects.filter(
-        (p) => !q || p.title.toLowerCase().includes(q) || p.techStack.join(' ').toLowerCase().includes(q)
-      );
-      const postMatches = articles.filter(
-        (a) => !q || a.title.toLowerCase().includes(q) || a.tags.join(' ').toLowerCase().includes(q)
-      );
-
-      const listEl = document.getElementById('paletteResults');
-      if (!listEl) return;
-      listEl.innerHTML = [
-        ...projMatches.slice(0, 6).map(
-          (p) => `<button type="button" class="btn" style="justify-content:space-between;width:100%" data-action="open-project" data-slug="${escapeHtml(p.slug)}"><span>${escapeHtml(p.title)}</span><span class="badge badge-track">Case Study</span></button>`
-        ),
-        ...postMatches.slice(0, 4).map(
-          (a) => `<button type="button" class="btn" style="justify-content:space-between;width:100%" data-action="open-article" data-slug="${escapeHtml(a.slug)}"><span>${escapeHtml(a.title)}</span><span class="badge badge-article">Article</span></button>`
-        ),
-      ].join('') || '<p class="timeline-desc">No matching case studies or articles.</p>';
-    };
-
-    panel.innerHTML = `
-      <div class="modal-header">
-        <h2 id="commandPaletteTitle" class="section-title">Quick Navigation</h2>
-        <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close command palette">${svgIcon('x', { size: 18 })}</button>
-      </div>
-      <div class="modal-body">
-        <div class="field-group">
-          <label for="paletteSearchInput" class="field-label">Jump to a Case Study or Chronicle</label>
-          <input id="paletteSearchInput" type="search" class="field-input" placeholder="Type project, technology, or article..." autocomplete="off" />
-        </div>
-        <div id="paletteResults" class="form-grid"></div>
-      </div>
-    `;
-
-    openModal('commandPaletteModal');
-    renderPaletteItems('');
-    const input = document.getElementById('paletteSearchInput');
-    if (input) {
-      input.focus();
-      input.addEventListener('input', (e) => renderPaletteItems(e.target.value));
-    }
-  }
-
-  function openStudioModal() {
-    const panel = document.getElementById('studioPanel');
-    if (!panel) return;
-    const { messages } = store.getState();
-
-    if (!studioUnlocked) {
-      panel.innerHTML = `
-        <div class="modal-header">
-          <h2 id="studioTitle" class="section-title">Author Studio</h2>
-          <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">${svgIcon('x', { size: 18 })}</button>
-        </div>
-        <div class="modal-body">
-          <p class="timeline-desc">Local browser authoring studio (persists drafts to localStorage).</p>
-          <form id="studioUnlockForm" class="form-grid">
-            <div class="field-group">
-              <label for="studioPasscodeInput" class="field-label">Passcode</label>
-              <input id="studioPasscodeInput" type="password" class="field-input" required placeholder="Enter studio passcode" autocomplete="current-password" />
-            </div>
-            <p id="studioAuthError" class="field-error" hidden></p>
-            <button type="submit" class="btn btn-primary">${svgIcon('unlock', { size: 16 })} Unlock Studio</button>
-          </form>
-        </div>
-      `;
-    } else {
-      panel.innerHTML = `
-        <div class="modal-header">
-          <h2 id="studioTitle" class="section-title">Author Studio (Unlocked)</h2>
-          <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">${svgIcon('x', { size: 18 })}</button>
-        </div>
-        <div class="modal-body">
-          <div class="hero-cta-row" style="margin-top:0">
-            <button type="button" class="btn btn-primary btn-sm" data-action="export-json">${svgIcon('download', { size: 14 })} Export Portfolio JSON</button>
-            <button type="button" class="btn btn-sm" data-action="copy-backend-snippet">${svgIcon('code', { size: 14 })} Copy Hardened Backend Snippet</button>
-            <button type="button" class="btn btn-sm" data-action="lock-studio">${svgIcon('lock', { size: 14 })} Lock Studio</button>
-          </div>
-          <div>
-            <h3>Saved Contact Messages (${messages.length})</h3>
-            ${
-              messages.length === 0
-                ? '<p class="timeline-desc">No visitor messages stored locally yet.</p>'
-                : messages
-                    .map(
-                      (m) => `
-                      <div class="card" style="padding:0.85rem;margin-top:0.5rem">
-                        <strong>${escapeHtml(m.subject)}</strong> &mdash; ${escapeHtml(m.name)} (${escapeHtml(m.email)})
-                        <p class="timeline-desc" style="margin-top:0.35rem">${escapeHtml(m.message)}</p>
-                      </div>`
-                    )
-                    .join('')
-            }
-          </div>
-        </div>
-      `;
-    }
-
-    openModal('studioModal');
-  }
-
-  function syncSearchInputs(value) {
-    const clean = String(value ?? '');
-    for (const id of ['navSearchInput', 'mobileSearchInput']) {
-      const input = document.getElementById(id);
-      if (input && input.value !== clean) input.value = clean;
-    }
-    document.querySelectorAll('[data-action="clear-search"]').forEach((btn) => {
-      btn.hidden = clean.length === 0;
-    });
-  }
-
-  function handleRoute(route) {
-    if (route.studio) {
-      openStudioModal();
-      return;
-    }
-    if (route.type === 'project' && route.slug) {
-      openCaseStudy(route.slug, { syncUrl: false });
-      return;
-    }
-    if (route.type === 'post' && route.slug) {
-      openArticle(route.slug, { syncUrl: false });
-      return;
-    }
-    if (route.type === 'track' && route.track) {
-      store.setTrack(route.track);
-    }
-    closeAllModals(false);
-    updateDocumentTitle(null, 'home');
-  }
-
-  // Subscribe state updates
-  store.subscribe(() => {
-    renderHero();
-    renderFilterControls();
-    renderFeed();
-    renderTechMatrix();
-    renderJourney();
-    renderContactSidebar();
+  return renderMonogramAvatarSvg({
+    initials: profile.initials || 'AS',
+    monogram: profile.monogram || 'वृ',
+    size,
+    className,
   });
+}
 
-  // Search listeners
+__exports.svgIcon = svgIcon;
+__exports.renderMonogramAvatarSvg = renderMonogramAvatarSvg;
+__exports.renderAvatarHtml = renderAvatarHtml;
+  },
+  'src/components/Header.js': function(__exports, __require) {
+const { svgIcon } = __require('src/utils/icons.js');
+
+function syncThemeButton() {
+  const btn = document.getElementById('themeToggleBtn');
+  const icon = document.getElementById('themeToggleIcon');
+  const isDark = document.documentElement.classList.contains('dark');
+  if (btn) btn.setAttribute('aria-pressed', String(isDark));
+  if (icon) icon.innerHTML = svgIcon(isDark ? 'sun' : 'moon', { size: 18 });
+}
+
+function toggleTheme() {
+  const nextDark = !document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', nextDark);
+  try {
+    localStorage.setItem('vrittant_theme_v2', nextDark ? 'dark' : 'light');
+  } catch {
+    // Ignore storage failures
+  }
+  syncThemeButton();
+}
+
+function syncSearchInputs(value) {
+  const clean = String(value ?? '');
+  for (const id of ['navSearchInput', 'mobileSearchInput']) {
+    const input = document.getElementById(id);
+    if (input && input.value !== clean) input.value = clean;
+  }
+  document.querySelectorAll('[data-action="clear-search"]').forEach((btn) => {
+    btn.hidden = clean.length === 0;
+  });
+}
+
+function initHeader(store) {
+  syncThemeButton();
+  syncSearchInputs(store.getState().filters.searchQuery);
+
   for (const id of ['navSearchInput', 'mobileSearchInput']) {
     const el = document.getElementById(id);
     if (el) {
@@ -3308,11 +2795,959 @@ function initApp() {
     }
   }
 
-  // Theme toggle
   document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+}
 
-  // Contact form
+__exports.syncThemeButton = syncThemeButton;
+__exports.toggleTheme = toggleTheme;
+__exports.syncSearchInputs = syncSearchInputs;
+__exports.initHeader = initHeader;
+  },
+  'src/components/HeroAndSidebar.js': function(__exports, __require) {
+const { escapeHtml, sanitizeUrl, trimNonEmpty } = __require('src/utils/sanitize.js');
+const { renderAvatarHtml, svgIcon } = __require('src/utils/icons.js');
+
+function renderHero(host, state) {
+  if (!host) return;
+  const { profile, projects, articles } = state;
+  const safeGithub = sanitizeUrl(profile.github);
+  const safeLinkedin = sanitizeUrl(profile.linkedin);
+
+  host.innerHTML = `
+    <div class="hero-identity">
+      <div class="avatar-frame">${renderAvatarHtml(profile, { size: 88 })}</div>
+      <div class="hero-copy">
+        <h1 id="heroHeading" class="hero-title">${escapeHtml(profile.name)}</h1>
+        <p class="hero-role">${escapeHtml(profile.role)}</p>
+        <p class="hero-bio">${escapeHtml(profile.bio)}</p>
+        <div class="hero-meta-row">
+          <span class="meta-inline">${svgIcon('mapPin', { size: 16 })} <span>${escapeHtml(profile.location)}</span></span>
+          <span class="meta-inline">${svgIcon('mail', { size: 16 })} <a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a></span>
+          <span class="meta-inline">${svgIcon('briefcase', { size: 16 })} <span>${escapeHtml(profile.availability)}</span></span>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#chronicles" class="btn btn-primary">${svgIcon('layers', { size: 16 })} View Case Studies</a>
+          <a href="#contact" class="btn">${svgIcon('mail', { size: 16 })} Hire / Contact</a>
+          <button type="button" class="btn" data-action="copy-portfolio-link">${svgIcon('link', { size: 16 })} Copy Portfolio Link</button>
+          ${safeGithub ? `<a href="${escapeHtml(safeGithub)}" target="_blank" rel="noopener noreferrer" class="btn">${svgIcon('github', { size: 16 })} GitHub</a>` : ''}
+          ${safeLinkedin ? `<a href="${escapeHtml(safeLinkedin)}" target="_blank" rel="noopener noreferrer" class="btn">${svgIcon('externalLink', { size: 16 })} LinkedIn</a>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <span class="stat-value" id="statProjectCount">${projects.length}</span>
+        <span class="stat-label">Engineering Case Studies</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-value" id="statArticleCount">${articles.length}</span>
+        <span class="stat-label">Technical Chronicles</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-value">4</span>
+        <span class="stat-label">Core Engineering Tracks</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderTechMatrix(container, state) {
+  if (!container) return;
+  const { profile, filters } = state;
+  const activeTag = trimNonEmpty(filters?.activeTag).toLowerCase();
+
+  container.innerHTML = (profile.skillsByCategory || [])
+    .filter((cat) => cat && typeof cat === 'object' && trimNonEmpty(cat.group))
+    .map(
+      (cat) => `
+      <div class="card matrix-card">
+        <h3>${escapeHtml(cat.group)}</h3>
+        <div class="tech-row">
+          ${(cat.items || [])
+            .map((skill) => {
+              const isActive = activeTag && String(skill).toLowerCase() === activeTag;
+              return `<button
+                type="button"
+                class="badge badge-tech${isActive ? ' is-active' : ''}"
+                data-action="filter-tag"
+                data-tag="${escapeHtml(skill)}"
+                data-skill="${escapeHtml(skill)}"
+                aria-pressed="${String(Boolean(isActive))}"
+              >${escapeHtml(skill)}</button>`;
+            })
+            .join('')}
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+function renderJourney(container, state) {
+  if (!container) return;
+  const { profile } = state;
+  const educationList = Array.isArray(profile.education)
+    ? profile.education.filter((edu) => edu && typeof edu === 'object')
+    : [];
+  const leadershipList = Array.isArray(profile.leadership)
+    ? profile.leadership.filter((item) => item && typeof item === 'object')
+    : [];
+  const certList = Array.isArray(profile.certifications)
+    ? profile.certifications.filter((cert) => cert && typeof cert === 'object')
+    : [];
+
+  container.innerHTML = `
+    <div class="card timeline-card">
+      <h3 class="card-heading-icon">${svgIcon('graduationCap', { size: 18 })} Education</h3>
+      <ul class="timeline-list">
+        ${educationList
+          .map(
+            (edu) => `
+            <li class="timeline-item">
+              <h4>${escapeHtml(edu.degree || '')}</h4>
+              <p class="timeline-meta">${escapeHtml(edu.institution || '')}${edu.period ? ` &middot; ${escapeHtml(edu.period)}` : ''}${edu.score ? ` &middot; ${escapeHtml(edu.score)}` : ''}</p>
+              ${edu.details ? `<p class="timeline-desc">${escapeHtml(edu.details)}</p>` : ''}
+            </li>`
+          )
+          .join('')}
+      </ul>
+    </div>
+    <div class="card timeline-card">
+      <h3 class="card-heading-icon">${svgIcon('award', { size: 18 })} Leadership &amp; Training</h3>
+      <ul class="timeline-list">
+        ${leadershipList
+          .map(
+            (item) => `
+            <li class="timeline-item">
+              <h4>${escapeHtml(item.title || '')}</h4>
+              ${item.period ? `<p class="timeline-meta">${escapeHtml(item.period)}</p>` : ''}
+              ${item.summary ? `<p class="timeline-desc">${escapeHtml(item.summary)}</p>` : ''}
+            </li>`
+          )
+          .join('')}
+        ${certList
+          .map(
+            (cert) => `
+            <li class="timeline-item">
+              <h4>${escapeHtml(cert.title || '')}</h4>
+              ${cert.issuer ? `<p class="timeline-meta">${escapeHtml(cert.issuer)}</p>` : ''}
+            </li>`
+          )
+          .join('')}
+      </ul>
+    </div>
+  `;
+}
+
+__exports.renderHero = renderHero;
+__exports.renderTechMatrix = renderTechMatrix;
+__exports.renderJourney = renderJourney;
+  },
+  'src/components/ChronicleFeed.js': function(__exports, __require) {
+const { TRACK_METADATA } = __require('src/data/projects.js');
+const { escapeHtml } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+
+const TRACK_LABELS = {
+  'full-stack': 'Full-Stack',
+  'ml-ai': 'ML & AI',
+  'mlops-data': 'Data & MLOps',
+  backend: 'Backend Systems',
+};
+
+function renderFilterControls(store) {
+  const { filters } = store.getState();
+  const projects = store.getFilteredProjects();
+  const articles = store.getFilteredArticles();
+
+  const trackBar = document.getElementById('trackFilterBar');
+  if (trackBar) {
+    const pills = [
+      ...TRACK_METADATA,
+      { id: 'blog', label: 'Tech Notes' },
+    ];
+    trackBar.innerHTML = pills
+      .map(
+        (pill) => `
+        <button
+          type="button"
+          class="pill-btn"
+          data-action="select-track"
+          data-track="${escapeHtml(pill.id)}"
+          aria-pressed="${String(filters.track === pill.id)}"
+        >${escapeHtml(pill.label)}</button>`
+      )
+      .join('');
+  }
+
+  const typeSwitch = document.getElementById('contentTypeSwitch');
+  if (typeSwitch) {
+    const types = [
+      { id: 'all', label: 'All' },
+      { id: 'projects', label: 'Case Studies' },
+      { id: 'articles', label: 'Tech Notes' },
+    ];
+    typeSwitch.innerHTML = types
+      .map(
+        (item) => `
+        <button
+          type="button"
+          class="segmented-btn"
+          data-action="select-content-type"
+          data-content-type="${escapeHtml(item.id)}"
+          aria-pressed="${String(filters.contentType === item.id)}"
+        >${escapeHtml(item.label)}</button>`
+      )
+      .join('');
+  }
+
+  const tagIndicator = document.getElementById('activeTagIndicator');
+  if (tagIndicator) {
+    const countLabel = `${projects.length} case ${projects.length === 1 ? 'study' : 'studies'} · ${articles.length} ${articles.length === 1 ? 'note' : 'notes'}`;
+    tagIndicator.innerHTML = filters.activeTag
+      ? `<span class="filter-status-row"><span class="feed-count-label">${escapeHtml(countLabel)}</span><button type="button" class="badge badge-tech is-active" data-action="clear-tag">Tag: ${escapeHtml(filters.activeTag)} &times;</button></span>`
+      : `<span class="feed-count-label">${escapeHtml(countLabel)}</span>`;
+  }
+}
+
+function renderFeed(feedEl, emptyEl, store) {
+  if (!feedEl || !emptyEl) return;
+
+  const state = store.getState();
+  const projects = store.getFilteredProjects();
+  const articles = store.getFilteredArticles();
+
+  const hasExplicitEmptyProjects =
+    state.projects.length === 0 &&
+    state.filters.contentType !== 'articles' &&
+    state.filters.track !== 'blog';
+
+  if (projects.length === 0 && articles.length === 0) {
+    feedEl.innerHTML = '';
+    emptyEl.hidden = false;
+    return;
+  }
+
+  emptyEl.hidden = !hasExplicitEmptyProjects;
+
+  const projectCards = projects.map((proj) => {
+    const bookmarked = store.isBookmarked(proj.slug);
+    const trackLabel = TRACK_LABELS[proj.track] || proj.track;
+    const stackHtml = (proj.techStack || [])
+      .slice(0, 5)
+      .map(
+        (tech) =>
+          `<button type="button" class="badge badge-tech" data-action="filter-tag" data-tag="${escapeHtml(tech)}" data-skill="${escapeHtml(tech)}">${escapeHtml(tech)}</button>`
+      )
+      .join('');
+
+    return `
+      <article class="card chronicle-card" data-project-slug="${escapeHtml(proj.slug)}">
+        <div>
+          <div class="card-meta-top">
+            <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
+            <span class="card-meta-date">${escapeHtml(proj.readingTime)} &middot; ${escapeHtml(proj.date)}</span>
+          </div>
+          <h3>
+            <button type="button" class="card-title-btn" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
+              ${escapeHtml(proj.title)}
+            </button>
+          </h3>
+          <p class="card-summary">${escapeHtml(proj.summary)}</p>
+        </div>
+        <div>
+          <div class="tech-row">${stackHtml}</div>
+          <div class="card-actions">
+            <div class="card-actions-primary">
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-slug="${escapeHtml(proj.slug)}">
+                Read Case Study ${svgIcon('arrowRight', { size: 14 })}
+              </button>
+              <button type="button" class="btn btn-sm" data-action="share-project" data-slug="${escapeHtml(proj.slug)}">
+                ${svgIcon('share', { size: 14 })} Share
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              data-action="toggle-bookmark"
+              data-slug="${escapeHtml(proj.slug)}"
+              aria-pressed="${String(bookmarked)}"
+              aria-label="Bookmark ${escapeHtml(proj.title)}"
+            >
+              ${svgIcon('bookmark', { size: 15 })} ${bookmarked ? 'Saved' : 'Save'}
+            </button>
+          </div>
+        </div>
+      </article>`;
+  });
+
+  const articleCards = articles.map((post) => {
+    const tagHtml = (post.tags || [])
+      .slice(0, 4)
+      .map(
+        (tag) =>
+          `<button type="button" class="badge badge-tech" data-action="filter-tag" data-tag="${escapeHtml(tag)}" data-skill="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
+      )
+      .join('');
+
+    return `
+      <article class="card chronicle-card" data-post-slug="${escapeHtml(post.slug)}">
+        <div>
+          <div class="card-meta-top">
+            <span class="badge badge-article">${svgIcon('book', { size: 12 })} Tech Note</span>
+            <span class="card-meta-date">${escapeHtml(post.readingTime)} &middot; ${escapeHtml(post.date)}</span>
+          </div>
+          <h3>
+            <button type="button" class="card-title-btn" data-action="open-article" data-slug="${escapeHtml(post.slug)}">
+              ${escapeHtml(post.title)}
+            </button>
+          </h3>
+          <p class="card-summary">${escapeHtml(post.summary)}</p>
+        </div>
+        <div>
+          <div class="tech-row">${tagHtml}</div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-sm" data-action="open-article" data-slug="${escapeHtml(post.slug)}">
+              Read Article ${svgIcon('arrowRight', { size: 14 })}
+            </button>
+            <button type="button" class="btn btn-sm" data-action="share-article" data-slug="${escapeHtml(post.slug)}">
+              ${svgIcon('share', { size: 14 })} Share
+            </button>
+          </div>
+        </div>
+      </article>`;
+  });
+
+  feedEl.innerHTML = [...projectCards, ...articleCards].join('');
+}
+
+__exports.TRACK_LABELS = TRACK_LABELS;
+__exports.renderFilterControls = renderFilterControls;
+__exports.renderFeed = renderFeed;
+  },
+  'src/components/ArchitectureSvg.js': function(__exports, __require) {
+const { escapeHtml, slugify } = __require('src/utils/sanitize.js');
+
+function wrapLabelLines(text, maxChars = 19) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return ['Node'];
+  const lines = [];
+  let current = '';
+
+  for (const word of words) {
+    if (!current) {
+      current = word;
+    } else if (`${current} ${word}`.length <= maxChars) {
+      current = `${current} ${word}`;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+
+  if (lines.length <= 2) return lines;
+  return [lines[0], `${lines.slice(1).join(' ').slice(0, maxChars - 1)}…`];
+}
+
+function buildSafeAriaLabel(node, idx) {
+  const roleText = String(node.role || '').trim();
+  const protoText = String(node.protocol || 'REST').trim();
+  const raw = roleText
+    ? `Inspect component ${idx + 1}: ${roleText} (${protoText})`
+    : `Inspect component ${idx + 1}: ${node.id || 'service'} (${protoText})`;
+  // Ensure diagram nodes never match navigation "Next Case Study" / "Previous Case Study" selectors
+  return raw.replace(/\b(next|prev|previous)\b/gi, 'subsequent');
+}
+
+function renderArchitectureSvg(project, selectedNodeId = '') {
+  const nodes = project?.architecture?.nodes || [];
+  const edges = project?.architecture?.edges || [];
+  if (nodes.length === 0) return '';
+
+  const activeId = nodes.some((n) => n.id === selectedNodeId) ? selectedNodeId : nodes[0].id;
+  const activeNode = nodes.find((n) => n.id === activeId) || nodes[0];
+
+  const nodeWidth = 176;
+  const nodeHeight = 78;
+  const gapX = 48;
+  const padX = 24;
+  const padY = 24;
+  const svgWidth = padX * 2 + nodes.length * nodeWidth + Math.max(0, nodes.length - 1) * gapX;
+  const hasSkipEdge = edges.some(([fromId, toId]) => {
+    const f = nodes.findIndex((n) => n.id === fromId);
+    const t = nodes.findIndex((n) => n.id === toId);
+    return f >= 0 && t >= 0 && Math.abs(t - f) > 1;
+  });
+  const svgHeight = hasSkipEdge ? 168 : 132;
+  const markerId = `archArrow-${slugify(project.slug || 'proj') || 'diagram'}`;
+
+  const coords = new Map();
+  nodes.forEach((node, idx) => {
+    const x = padX + idx * (nodeWidth + gapX);
+    const y = padY;
+    coords.set(node.id, { x, y, idx });
+  });
+
+  const edgeSvg = edges
+    .map(([fromId, toId]) => {
+      const from = coords.get(fromId);
+      const to = coords.get(toId);
+      if (!from || !to) return '';
+
+      if (Math.abs(to.idx - from.idx) === 1) {
+        const forward = to.idx > from.idx;
+        const x1 = forward ? from.x + nodeWidth : from.x;
+        const x2 = forward ? to.x - 4 : to.x + nodeWidth + 4;
+        const y = from.y + nodeHeight / 2;
+        return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="arch-edge" marker-end="url(#${escapeHtml(markerId)})" />`;
+      }
+
+      const x1 = from.x + nodeWidth / 2;
+      const x2 = to.x + nodeWidth / 2;
+      const yBottom = from.y + nodeHeight;
+      const midX = (x1 + x2) / 2;
+      const arcY = yBottom + 44;
+      return `<path d="M ${x1} ${yBottom} Q ${midX} ${arcY} ${x2} ${yBottom + 4}" class="arch-edge" fill="none" marker-end="url(#${escapeHtml(markerId)})" />`;
+    })
+    .join('');
+
+  const nodeSvg = nodes
+    .map((node, idx) => {
+      const pos = coords.get(node.id);
+      const isSelected = node.id === activeNode.id;
+      const lines = wrapLabelLines(node.label);
+      const ariaLabel = buildSafeAriaLabel(node, idx);
+
+      return `
+        <g
+          class="arch-svg-node${isSelected ? ' is-selected' : ''}"
+          data-arch-node="true"
+          data-node-id="${escapeHtml(node.id)}"
+          data-project="${escapeHtml(project.slug)}"
+          role="button"
+          tabindex="0"
+          aria-pressed="${String(isSelected)}"
+          aria-label="${escapeHtml(ariaLabel)}"
+        >
+          <rect x="${pos.x}" y="${pos.y}" width="${nodeWidth}" height="${nodeHeight}" rx="10" class="arch-node-box" />
+          <text x="${pos.x + 12}" y="${pos.y + 22}" class="arch-node-proto" aria-hidden="true">${escapeHtml(String(node.protocol || 'REST').slice(0, 22))}</text>
+          ${lines
+            .map(
+              (line, lineIdx) =>
+                `<text x="${pos.x + 12}" y="${pos.y + 42 + lineIdx * 17}" class="arch-node-label" aria-hidden="true">${escapeHtml(line)}</text>`
+            )
+            .join('')}
+        </g>`;
+    })
+    .join('');
+
+  return `
+    <div class="arch-diagram">
+      <div class="arch-diagram-header">
+        <h3>System Architecture Flow</h3>
+        <span class="arch-hint">Click or press Enter on any component to inspect its role</span>
+      </div>
+      <div class="arch-svg-wrap">
+        <svg
+          class="arch-svg"
+          viewBox="0 0 ${svgWidth} ${svgHeight}"
+          role="img"
+          aria-label="System architecture diagram for ${escapeHtml(project.title)}"
+        >
+          <defs>
+            <marker id="${escapeHtml(markerId)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" class="arch-arrow-head" />
+            </marker>
+          </defs>
+          ${edgeSvg}
+          ${nodeSvg}
+        </svg>
+      </div>
+      <div class="arch-inspector" id="archNodeInspector" aria-live="polite">
+        <strong>${escapeHtml(activeNode.label)}</strong>
+        <span class="badge badge-tech">${escapeHtml(activeNode.protocol || 'REST')}</span>
+        <span>${escapeHtml(activeNode.role || '')}</span>
+      </div>
+    </div>
+  `;
+}
+
+function selectArchitectureNode(project, nodeId) {
+  const nodes = project?.architecture?.nodes || [];
+  const node = nodes.find((n) => n.id === nodeId);
+  if (!node) return;
+
+  document.querySelectorAll('[data-arch-node]').forEach((el) => {
+    const selected = el.getAttribute('data-node-id') === node.id;
+    el.setAttribute('aria-pressed', String(selected));
+    el.classList.toggle('is-selected', selected);
+  });
+
+  const inspector = document.getElementById('archNodeInspector');
+  if (inspector) {
+    inspector.innerHTML = `
+      <strong>${escapeHtml(node.label)}</strong>
+      <span class="badge badge-tech">${escapeHtml(node.protocol || 'REST')}</span>
+      <span>${escapeHtml(node.role || '')}</span>
+    `;
+  }
+}
+
+__exports.renderArchitectureSvg = renderArchitectureSvg;
+__exports.selectArchitectureNode = selectArchitectureNode;
+  },
+  'src/components/CaseStudyReader.js': function(__exports, __require) {
+const { TRACK_LABELS } = __require('src/components/ChronicleFeed.js');
+const { renderArchitectureSvg } = __require('src/components/ArchitectureSvg.js');
+const { escapeHtml, sanitizeUrl } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+const { buildShareUrl, buildSocialShareUrls } = __require('src/utils/share.js');
+
+function renderCaseStudyReader(panel, project, store) {
+  if (!panel || !project) return;
+
+  const { projects } = store.getState();
+  const idx = projects.findIndex((p) => p.slug === project.slug);
+  const total = projects.length;
+  const prevProject = total > 1 ? projects[(idx - 1 + total) % total] : null;
+  const nextProject = total > 1 ? projects[(idx + 1) % total] : null;
+
+  const shareUrl = buildShareUrl({ type: 'project', slug: project.slug });
+  const social = buildSocialShareUrls({
+    title: project.title,
+    summary: project.summary,
+    url: shareUrl,
+  });
+
+  const cs = project.caseStudy || {};
+  const safeGithub = sanitizeUrl(project.githubUrl);
+  const safeLive = sanitizeUrl(project.liveUrl);
+  const relatedArticles = (project.relatedPosts || [])
+    .map((slug) => store.getArticleBySlug(slug))
+    .filter(Boolean);
+
+  panel.innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="card-meta-top" style="justify-content:flex-start">
+          <span class="badge badge-track">${escapeHtml(TRACK_LABELS[project.track] || project.track)}</span>
+          <span class="slug-chip">vrittant://case-study/${escapeHtml(project.slug)}</span>
+        </div>
+        <h2 id="caseStudyTitle" class="section-title" style="margin-top:0.4rem">${escapeHtml(project.title)}</h2>
+        <p class="section-subtitle">${escapeHtml(project.readingTime)} &middot; ${escapeHtml(project.date)}</p>
+      </div>
+      <button type="button" class="btn btn-icon no-print" data-action="close-modal" aria-label="Close case study">
+        ${svgIcon('x', { size: 18 })}
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="share-toolbar no-print" role="group" aria-label="Share and export case study">
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">${svgIcon('link', { size: 14 })} Copy Share Link</button>
+        <button type="button" class="btn btn-sm" data-action="native-share" data-slug="${escapeHtml(project.slug)}">${svgIcon('share', { size: 14 })} Share</button>
+        <a href="${escapeHtml(social.linkedin)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
+        <a href="${escapeHtml(social.x)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">X</a>
+        <a href="${escapeHtml(social.whatsapp)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">WhatsApp</a>
+        <a href="${escapeHtml(social.email)}" class="btn btn-sm">${svgIcon('mail', { size: 14 })} Email</a>
+        <button type="button" class="btn btn-sm" data-action="copy-markdown" data-slug="${escapeHtml(project.slug)}">${svgIcon('copy', { size: 14 })} Copy Markdown</button>
+        <button type="button" class="btn btn-sm" data-action="print-case-study">${svgIcon('printer', { size: 14 })} Print PDF</button>
+      </div>
+
+      <section>
+        <h3>1. Problem Statement</h3>
+        <p>${escapeHtml(cs.problem || project.summary)}</p>
+      </section>
+
+      ${renderArchitectureSvg(project)}
+
+      <section>
+        <h3>2. Architecture &amp; Engineering Approach</h3>
+        <p>${escapeHtml(cs.approach || '')}</p>
+      </section>
+
+      ${
+        Array.isArray(cs.decisions) && cs.decisions.length > 0
+          ? `<section>
+              <h3>3. Key Engineering Decisions (Why X over Y)</h3>
+              <div class="table-wrap">
+                <table class="decision-table">
+                  <thead><tr><th>Decision</th><th>Chosen Approach</th><th>Alternative Rejected</th></tr></thead>
+                  <tbody>
+                    ${cs.decisions
+                      .map(
+                        (d) =>
+                          `<tr><td>${escapeHtml(d.decision)}</td><td>${escapeHtml(d.chosen)}</td><td>${escapeHtml(d.rejected)}</td></tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>`
+          : ''
+      }
+
+      ${
+        cs.challenges
+          ? `<section>
+              <h3>4. Challenges &amp; Trade-offs</h3>
+              <p>${escapeHtml(cs.challenges)}</p>
+            </section>`
+          : ''
+      }
+
+      <section>
+        <h3>5. Verified Outcomes &amp; Honest Limitations</h3>
+        <p>${escapeHtml(cs.outcomes || '')}</p>
+        ${cs.limitations ? `<p class="timeline-desc"><strong>Scope &amp; Limitations:</strong> ${escapeHtml(cs.limitations)}</p>` : ''}
+      </section>
+
+      ${
+        relatedArticles.length > 0
+          ? `<section class="related-chronicles no-print">
+              <h3>Related Vrittant Chronicles</h3>
+              <div class="hero-cta-row" style="margin-top:0.5rem">
+                ${relatedArticles
+                  .map(
+                    (post) =>
+                      `<button type="button" class="btn btn-sm" data-action="open-article" data-slug="${escapeHtml(post.slug)}">${svgIcon('book', { size: 14 })} ${escapeHtml(post.title)}</button>`
+                  )
+                  .join('')}
+              </div>
+            </section>`
+          : ''
+      }
+    </div>
+
+    <div class="modal-footer">
+      <div class="tech-row">
+        ${(project.techStack || []).map((t) => `<span class="badge badge-tech">${escapeHtml(t)}</span>`).join('')}
+      </div>
+      <div class="case-study-links">
+        ${
+          safeGithub
+            ? `<a href="${escapeHtml(safeGithub)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('github', { size: 15 })} View Repository</a>`
+            : `<span class="timeline-desc">Repository link pending (configurable in Author Studio)</span>`
+        }
+        ${
+          safeLive
+            ? `<a href="${escapeHtml(safeLive)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${svgIcon('externalLink', { size: 15 })} Live Demo</a>`
+            : ''
+        }
+      </div>
+      ${
+        prevProject && nextProject
+          ? `<div class="case-study-nav no-print">
+              <button type="button" class="btn btn-sm" data-action="prev-project" data-slug="${escapeHtml(prevProject.slug)}">
+                ${svgIcon('chevronLeft', { size: 14 })} Previous Case Study
+              </button>
+              <button type="button" class="btn btn-sm" data-action="next-project" data-slug="${escapeHtml(nextProject.slug)}">
+                Next Case Study ${svgIcon('chevronRight', { size: 14 })}
+              </button>
+            </div>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+__exports.renderCaseStudyReader = renderCaseStudyReader;
+  },
+  'src/components/ArticleReader.js': function(__exports, __require) {
+const { TRACK_LABELS } = __require('src/components/ChronicleFeed.js');
+const { escapeHtml } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+const { buildShareUrl } = __require('src/utils/share.js');
+
+function renderArticleReader(panel, post, store) {
+  if (!panel || !post) return;
+
+  const shareUrl = buildShareUrl({ type: 'post', slug: post.slug });
+  const relatedProj = post.relatedProjectSlug ? store.getProjectBySlug(post.relatedProjectSlug) : null;
+  const trackLabel = TRACK_LABELS[post.track] || 'Engineering';
+
+  panel.innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="card-meta-top" style="justify-content:flex-start">
+          <span class="badge badge-article">${svgIcon('book', { size: 12 })} Technical Chronicle</span>
+          <span class="badge badge-track">${escapeHtml(trackLabel)}</span>
+        </div>
+        <h2 id="articleTitle" class="section-title" style="margin-top:0.4rem">${escapeHtml(post.title)}</h2>
+        <p class="section-subtitle">${escapeHtml(post.readingTime)} &middot; ${escapeHtml(post.date)}</p>
+      </div>
+      <button type="button" class="btn btn-icon no-print" data-action="close-modal" aria-label="Close article">
+        ${svgIcon('x', { size: 18 })}
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="share-toolbar no-print">
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-share-url" data-url="${escapeHtml(shareUrl)}">
+          ${svgIcon('link', { size: 14 })} Copy Article Link
+        </button>
+        <button type="button" class="btn btn-sm" data-action="share-article" data-slug="${escapeHtml(post.slug)}">
+          ${svgIcon('share', { size: 14 })} Share
+        </button>
+        ${
+          relatedProj
+            ? `<button type="button" class="btn btn-sm" data-action="open-project" data-slug="${escapeHtml(relatedProj.slug)}">
+                ${svgIcon('layers', { size: 14 })} Open Case Study: ${escapeHtml(relatedProj.title)}
+              </button>`
+            : ''
+        }
+      </div>
+
+      ${(post.sections || [])
+        .map(
+          (sec, idx) => `
+          <section class="article-section">
+            <h3>${escapeHtml(sec.heading)}</h3>
+            <p>${escapeHtml(sec.body)}</p>
+            ${
+              sec.code
+                ? `<div class="code-card">
+                    <div class="code-card-header">
+                      <span class="code-lang-badge">${escapeHtml(sec.code.lang || 'code')}</span>
+                      <button type="button" class="btn btn-sm" data-action="copy-code" data-post="${escapeHtml(post.slug)}" data-sec="${idx}">
+                        ${svgIcon('copy', { size: 14 })} Copy ${escapeHtml(sec.code.lang || 'code')}
+                      </button>
+                    </div>
+                    <pre class="code-block"><code>${escapeHtml(sec.code.content)}</code></pre>
+                  </div>`
+                : ''
+            }
+          </section>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+__exports.renderArticleReader = renderArticleReader;
+  },
+  'src/components/CommandPalette.js': function(__exports, __require) {
+const { escapeHtml, trimNonEmpty } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+
+function renderCommandPalette(panel, store) {
+  if (!panel) return;
+  let activeIndex = 0;
+
+  panel.innerHTML = `
+    <div class="modal-header">
+      <h2 id="commandPaletteTitle" class="section-title">Command Palette</h2>
+      <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close command palette">
+        ${svgIcon('x', { size: 18 })}
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label for="paletteSearchInput" class="field-label">Jump to a Case Study, Technical Chronicle, Skill, or Action</label>
+        <input
+          id="paletteSearchInput"
+          type="search"
+          class="field-input"
+          placeholder="Search projects, articles, skills, or actions..."
+          autocomplete="off"
+          aria-controls="paletteResults"
+        />
+      </div>
+      <div id="paletteResults" class="palette-results" role="listbox" aria-label="Command palette results"></div>
+      <p class="timeline-desc" style="margin:0">Tip: Use <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to navigate, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close.</p>
+    </div>
+  `;
+
+  const listEl = document.getElementById('paletteResults');
+  const inputEl = document.getElementById('paletteSearchInput');
+
+  function updateActiveHighlight() {
+    const buttons = Array.from(listEl?.querySelectorAll('.palette-item') || []);
+    if (buttons.length === 0) {
+      activeIndex = -1;
+      return;
+    }
+    if (activeIndex < 0 || activeIndex >= buttons.length) {
+      activeIndex = 0;
+    }
+    buttons.forEach((btn, idx) => {
+      const selected = idx === activeIndex;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+      if (selected) {
+        btn.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  function renderResults(query = '') {
+    if (!listEl) return;
+    const { projects, articles, profile } = store.getState();
+    const q = trimNonEmpty(query).toLowerCase();
+
+    const projMatches = projects.filter(
+      (p) =>
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        (p.techStack || []).join(' ').toLowerCase().includes(q)
+    );
+
+    const postMatches = articles.filter(
+      (a) =>
+        !q ||
+        a.title.toLowerCase().includes(q) ||
+        a.summary.toLowerCase().includes(q) ||
+        (a.tags || []).join(' ').toLowerCase().includes(q)
+    );
+
+    const allSkills = Array.from(
+      new Set((profile.skillsByCategory || []).flatMap((cat) => cat.items || []))
+    );
+    const skillMatches = q
+      ? allSkills.filter((skill) => skill.toLowerCase().includes(q)).slice(0, 4)
+      : [];
+
+    const quickActions = [
+      { label: 'Toggle Color Theme (Light / Dark)', action: 'toggle-theme-palette', badge: 'Action' },
+      { label: 'Copy Portfolio Link', action: 'copy-portfolio-link', badge: 'Action' },
+      { label: 'Jump to Contact Section', action: 'jump-contact', badge: 'Section' },
+      { label: 'Open Author Studio', action: 'open-studio', badge: 'Studio' },
+    ].filter((act) => !q || act.label.toLowerCase().includes(q));
+
+    const itemsHtml = [
+      ...projMatches.slice(0, 6).map(
+        (p) =>
+          `<button type="button" role="option" class="btn palette-item" data-action="open-project" data-slug="${escapeHtml(p.slug)}">
+            <span>${escapeHtml(p.title)}</span>
+            <span class="badge badge-track">Case Study</span>
+          </button>`
+      ),
+      ...postMatches.slice(0, 4).map(
+        (a) =>
+          `<button type="button" role="option" class="btn palette-item" data-action="open-article" data-slug="${escapeHtml(a.slug)}">
+            <span>${escapeHtml(a.title)}</span>
+            <span class="badge badge-article">Tech Note</span>
+          </button>`
+      ),
+      ...skillMatches.map(
+        (skill) =>
+          `<button type="button" role="option" class="btn palette-item" data-action="palette-filter-tag" data-tag="${escapeHtml(skill)}">
+            <span>Filter by Skill: ${escapeHtml(skill)}</span>
+            <span class="badge badge-tech">Skill</span>
+          </button>`
+      ),
+      ...quickActions.map(
+        (act) =>
+          `<button type="button" role="option" class="btn palette-item" data-action="${escapeHtml(act.action)}">
+            <span>${escapeHtml(act.label)}</span>
+            <span class="badge badge-tech">${escapeHtml(act.badge)}</span>
+          </button>`
+      ),
+    ];
+
+    listEl.innerHTML =
+      itemsHtml.length > 0
+        ? itemsHtml.join('')
+        : '<p class="timeline-desc" style="margin:0.5rem 0">No matching case studies, articles, or actions.</p>';
+
+    activeIndex = itemsHtml.length > 0 ? 0 : -1;
+    updateActiveHighlight();
+  }
+
+  renderResults('');
+
+  if (inputEl) {
+    inputEl.addEventListener('input', (e) => {
+      renderResults(e.target.value);
+    });
+
+    inputEl.addEventListener('keydown', (e) => {
+      const buttons = Array.from(listEl?.querySelectorAll('.palette-item') || []);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (buttons.length === 0) return;
+        activeIndex = (activeIndex + 1) % buttons.length;
+        updateActiveHighlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (buttons.length === 0) return;
+        activeIndex = (activeIndex - 1 + buttons.length) % buttons.length;
+        updateActiveHighlight();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (buttons.length === 0) return;
+        const targetBtn = buttons[activeIndex >= 0 ? activeIndex : 0];
+        targetBtn?.click();
+      }
+    });
+  }
+}
+
+__exports.renderCommandPalette = renderCommandPalette;
+  },
+  'src/components/ContactSection.js': function(__exports, __require) {
+const { escapeHtml, trimNonEmpty } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+
+function renderContactSidebar(card, state) {
+  if (!card) return;
+  const { profile, backendApiUrl } = state;
+
+  card.innerHTML = `
+    <h3>Direct Engineering Contact</h3>
+    <p class="section-subtitle">${escapeHtml(profile.availability)}</p>
+    <div class="contact-details-list">
+      <div class="meta-inline">${svgIcon('mapPin', { size: 16 })} <span>${escapeHtml(profile.location)}</span></div>
+      <div class="meta-inline">${svgIcon('mail', { size: 16 })} <a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a></div>
+      <div class="meta-inline">${svgIcon('phone', { size: 16 })} <span>${escapeHtml(profile.phone)}</span></div>
+      <div class="hero-cta-row" style="margin-top:0.5rem">
+        <button type="button" class="btn btn-sm" data-action="copy-email">${svgIcon('copy', { size: 14 })} Copy Email</button>
+      </div>
+      <p class="timeline-desc">${
+        backendApiUrl
+          ? 'Direct delivery endpoint connected + local message backup enabled.'
+          : 'Messages are saved locally with instant email-app fallback.'
+      }</p>
+    </div>
+  `;
+}
+
+function buildContactMailtoHref(store) {
+  const { profile } = store.getState();
+  const name = trimNonEmpty(document.getElementById('contactName')?.value);
+  const email = trimNonEmpty(document.getElementById('contactEmail')?.value);
+  const subject = trimNonEmpty(document.getElementById('contactSubject')?.value) || 'Portfolio Inquiry';
+  const message = trimNonEmpty(document.getElementById('contactMessage')?.value);
+
+  const bodyLines = [
+    name ? `Name: ${name}` : '',
+    email ? `Reply Email: ${email}` : '',
+    message ? `\n${message}` : '',
+  ].filter(Boolean);
+
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+function syncMailtoFallback(store) {
+  const btn = document.getElementById('mailtoFallbackBtn');
+  if (!btn) return;
+  const href = buildContactMailtoHref(store);
+  btn.dataset.mailto = href;
+  if (btn instanceof HTMLAnchorElement) {
+    btn.href = href;
+  }
+}
+
+function initContactSection(store, showToast) {
   const contactForm = document.getElementById('contactForm');
+  syncMailtoFallback(store);
+
+  contactForm?.addEventListener('input', () => {
+    syncMailtoFallback(store);
+  });
+
   contactForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errorEl = document.getElementById('contactFormError');
@@ -3324,11 +3759,12 @@ function initApp() {
 
     if (!name || !EMAIL_RE.test(email) || !subject || !message) {
       if (errorEl) {
-        errorEl.textContent = 'Please fill in your name, a valid email address, subject, and message.';
+        errorEl.textContent = 'Please enter your name, a valid email address, subject, and non-empty message.';
         errorEl.hidden = false;
       }
       return;
     }
+
     if (errorEl) errorEl.hidden = true;
     if (submitBtn) submitBtn.disabled = true;
 
@@ -3356,37 +3792,1116 @@ function initApp() {
     }
 
     contactForm.reset();
+    syncMailtoFallback(store);
     if (submitBtn) submitBtn.disabled = false;
   });
 
   document.getElementById('mailtoFallbackBtn')?.addEventListener('click', () => {
-    const { profile } = store.getState();
-    const name = trimNonEmpty(document.getElementById('contactName')?.value);
-    const email = trimNonEmpty(document.getElementById('contactEmail')?.value);
-    const subject = trimNonEmpty(document.getElementById('contactSubject')?.value) || 'Portfolio Inquiry';
-    const message = trimNonEmpty(document.getElementById('contactMessage')?.value);
-    const body = [
-      name ? `Name: ${name}` : '',
-      email ? `Reply Email: ${email}` : '',
-      '',
-      message,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    const href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
+    syncMailtoFallback(store);
+  });
+}
+
+__exports.renderContactSidebar = renderContactSidebar;
+__exports.buildContactMailtoHref = buildContactMailtoHref;
+__exports.syncMailtoFallback = syncMailtoFallback;
+__exports.initContactSection = initContactSection;
+  },
+  'src/components/AuthorStudio.js': function(__exports, __require) {
+const { TRACK_LABELS } = __require('src/components/ChronicleFeed.js');
+const { escapeHtml, sanitizeUrl, trimNonEmpty } = __require('src/utils/sanitize.js');
+const { svgIcon } = __require('src/utils/icons.js');
+const { copyTextToClipboard } = __require('src/utils/share.js');
+const { HARDENED_BACKEND_SNIPPET } = __require('src/state/store.js');
+
+const ALLOWED_AVATAR_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const MAX_AVATAR_BYTES = 512 * 1024;
+
+function createAuthorStudio(store, showToast, onClose) {
+  let unlocked = false;
+  let activeTab = 'profile'; // 'profile' | 'content' | 'backup'
+  let editingProjectSlug = '';
+  let pendingDeleteProjectSlug = '';
+  let editingArticleSlug = '';
+  let pendingDeleteArticleSlug = '';
+  let pendingResetConfirm = false;
+
+  function renderLocked(panel) {
+    panel.innerHTML = `
+      <div class="modal-header">
+        <h2 id="studioTitle" class="section-title">Author Studio</h2>
+        <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">
+          ${svgIcon('x', { size: 18 })}
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="timeline-desc">Local browser authoring studio (persists edits and drafts to localStorage).</p>
+        <form id="studioUnlockForm" class="form-grid" novalidate>
+          <div class="field-group">
+            <label for="studioPasscodeInput" class="field-label">Studio Passcode</label>
+            <input
+              id="studioPasscodeInput"
+              name="passcode"
+              type="password"
+              class="field-input"
+              required
+              placeholder="Enter studio passcode"
+              autocomplete="current-password"
+            />
+          </div>
+          <p id="studioAuthError" class="field-error" role="alert" hidden></p>
+          <div>
+            <button type="submit" class="btn btn-primary">${svgIcon('unlock', { size: 16 })} Unlock Studio</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    const form = document.getElementById('studioUnlockForm');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('studioPasscodeInput');
+      const errEl = document.getElementById('studioAuthError');
+      const valid = await store.verifyStudioPasscode(input?.value || '');
+      if (valid) {
+        unlocked = true;
+        render(panel, '#studioTabProfile');
+      } else if (errEl) {
+        errEl.textContent = 'Invalid passcode.';
+        errEl.hidden = false;
+      }
+    });
+  }
+
+  function renderProfileTab(profile) {
+    return `
+      <div id="studioPanelProfile" role="tabpanel" aria-labelledby="studioTabProfile"${activeTab === 'profile' ? '' : ' hidden'}>
+        <form id="studioProfileForm" class="form-grid" novalidate>
+          <div class="studio-two-col">
+            <div class="field-group">
+              <label for="studioProfileName" class="field-label">Full Name</label>
+              <input id="studioProfileName" name="name" type="text" class="field-input" required value="${escapeHtml(profile.name)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileRole" class="field-label">Engineering Role</label>
+              <input id="studioProfileRole" name="role" type="text" class="field-input" required value="${escapeHtml(profile.role)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileLocation" class="field-label">Location</label>
+              <input id="studioProfileLocation" name="location" type="text" class="field-input" value="${escapeHtml(profile.location)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileAvailability" class="field-label">Availability</label>
+              <input id="studioProfileAvailability" name="availability" type="text" class="field-input" value="${escapeHtml(profile.availability)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileEmail" class="field-label">Email</label>
+              <input id="studioProfileEmail" name="email" type="email" class="field-input" required value="${escapeHtml(profile.email)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfilePhone" class="field-label">Phone</label>
+              <input id="studioProfilePhone" name="phone" type="text" class="field-input" value="${escapeHtml(profile.phone)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileGithub" class="field-label">GitHub URL</label>
+              <input id="studioProfileGithub" name="github" type="url" class="field-input" placeholder="https://github.com/..." value="${escapeHtml(profile.github)}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProfileLinkedin" class="field-label">LinkedIn URL</label>
+              <input id="studioProfileLinkedin" name="linkedin" type="url" class="field-input" placeholder="https://linkedin.com/in/..." value="${escapeHtml(profile.linkedin)}" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="studioAvatarInput" class="field-label">Avatar Image URL (https:// or safe data:image)</label>
+            <input id="studioAvatarInput" name="avatar" type="url" class="field-input" placeholder="https://... or leave blank for monogram SVG" value="${escapeHtml(profile.avatar)}" />
+          </div>
+
+          <div class="field-group">
+            <label for="studioProfileBio" class="field-label">Engineering Bio</label>
+            <textarea id="studioProfileBio" name="bio" rows="3" class="field-input field-textarea">${escapeHtml(profile.bio)}</textarea>
+          </div>
+
+          <p id="studioProfileError" class="field-error" role="alert" hidden></p>
+          <div class="hero-cta-row" style="margin-top:0">
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+          </div>
+        </form>
+
+        <div class="studio-divider"></div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="studioAvatarFileInput" class="field-label">Upload Avatar Image (PNG, JPEG, WebP, GIF &le; 512 KB)</label>
+            <input id="studioAvatarFileInput" type="file" class="field-input" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <p id="studioAvatarUploadError" class="field-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="studio-divider"></div>
+
+        <form id="studioPasscodeForm" class="form-grid" novalidate>
+          <div class="field-group">
+            <label for="studioNewPasscodeInput" class="field-label">Update Studio Passcode (min 4 chars)</label>
+            <div class="studio-inline-row">
+              <input id="studioNewPasscodeInput" name="newPasscode" type="password" class="field-input" minlength="4" placeholder="Enter new passcode" autocomplete="new-password" />
+              <button type="submit" class="btn btn-sm">Update Passcode</button>
+            </div>
+          </div>
+          <p id="studioPasscodeError" class="field-error" role="alert" hidden></p>
+        </form>
+      </div>
+    `;
+  }
+
+  function renderContentTab(projects, articles) {
+    const editingProj = editingProjectSlug ? store.getProjectBySlug(editingProjectSlug) : null;
+    const editingPost = editingArticleSlug ? store.getArticleBySlug(editingArticleSlug) : null;
+
+    return `
+      <div id="studioPanelContent" role="tabpanel" aria-labelledby="studioTabContent"${activeTab === 'content' ? '' : ' hidden'}>
+        <h3>${editingProj ? `Edit Case Study: ${escapeHtml(editingProj.title)}` : 'Add New Case Study'}</h3>
+        <form id="studioProjectForm" class="form-grid" novalidate>
+          <div class="studio-two-col">
+            <div class="field-group">
+              <label for="studioProjTitle" class="field-label">Project Title</label>
+              <input id="studioProjTitle" name="title" type="text" class="field-input" required placeholder="e.g. Distributed Feature Store" value="${escapeHtml(editingProj?.title || '')}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProjTrack" class="field-label">Engineering Track</label>
+              <select id="studioProjTrack" name="track" class="field-input">
+                <option value="full-stack"${editingProj?.track === 'full-stack' ? ' selected' : ''}>Full-Stack</option>
+                <option value="ml-ai"${editingProj?.track === 'ml-ai' ? ' selected' : ''}>ML &amp; AI</option>
+                <option value="mlops-data"${editingProj?.track === 'mlops-data' ? ' selected' : ''}>Data &amp; MLOps</option>
+                <option value="backend"${editingProj?.track === 'backend' ? ' selected' : ''}>Backend Systems</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="studioProjGithub" class="field-label">GitHub Repository URL</label>
+              <input id="studioProjGithub" name="githubUrl" type="url" class="field-input" placeholder="https://github.com/..." value="${escapeHtml(editingProj?.githubUrl || '')}" />
+            </div>
+            <div class="field-group">
+              <label for="studioProjLive" class="field-label">Live Demo URL</label>
+              <input id="studioProjLive" name="liveUrl" type="url" class="field-input" placeholder="https://..." value="${escapeHtml(editingProj?.liveUrl || '')}" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="studioProjTechStack" class="field-label">Tech Stack (comma-separated)</label>
+            <input id="studioProjTechStack" name="techStack" type="text" class="field-input" placeholder="Python, FastAPI, PostgreSQL, Docker" value="${escapeHtml((editingProj?.techStack || []).join(', '))}" />
+          </div>
+
+          <div class="field-group">
+            <label for="studioProjSummary" class="field-label">Summary</label>
+            <textarea id="studioProjSummary" name="summary" rows="2" class="field-input field-textarea" required placeholder="Concise architectural summary...">${escapeHtml(editingProj?.summary || '')}</textarea>
+          </div>
+
+          <div class="studio-two-col">
+            <div class="field-group">
+              <label for="studioProjProblem" class="field-label">Problem Statement</label>
+              <textarea id="studioProjProblem" name="problem" rows="2" class="field-input field-textarea" placeholder="Domain bottleneck...">${escapeHtml(editingProj?.caseStudy?.problem || '')}</textarea>
+            </div>
+            <div class="field-group">
+              <label for="studioProjOutcomes" class="field-label">Outcomes</label>
+              <textarea id="studioProjOutcomes" name="outcomes" rows="2" class="field-input field-textarea" placeholder="Delivered capabilities...">${escapeHtml(editingProj?.caseStudy?.outcomes || '')}</textarea>
+            </div>
+          </div>
+
+          <p id="studioProjectError" class="field-error" role="alert" hidden></p>
+          <div class="hero-cta-row" style="margin-top:0">
+            <button type="submit" class="btn btn-primary btn-sm">${editingProj ? 'Save Project Changes' : 'Add Project'}</button>
+            ${
+              editingProj
+                ? `<button type="button" class="btn btn-sm" data-action="studio-cancel-edit-project">Cancel Edit</button>`
+                : ''
+            }
+          </div>
+        </form>
+
+        <div class="studio-divider"></div>
+
+        <h3>Manage Case Studies (${projects.length})</h3>
+        <div class="studio-list">
+          ${projects
+            .map(
+              (proj) => `
+              <div class="card studio-list-item" data-studio-project="${escapeHtml(proj.slug)}">
+                <div>
+                  <strong>${escapeHtml(proj.title)}</strong>
+                  <span class="badge badge-track">${escapeHtml(TRACK_LABELS[proj.track] || proj.track)}</span>
+                </div>
+                <div class="studio-item-actions">
+                  <button type="button" class="btn btn-sm" data-action="studio-edit-project" data-slug="${escapeHtml(proj.slug)}">
+                    ${svgIcon('edit', { size: 14 })} Edit
+                  </button>
+                  ${
+                    pendingDeleteProjectSlug === proj.slug
+                      ? `<button type="button" class="btn btn-danger btn-sm" data-action="studio-confirm-delete-project" data-slug="${escapeHtml(proj.slug)}">Confirm Delete</button>
+                         <button type="button" class="btn btn-sm" data-action="studio-cancel-delete-project">Cancel</button>`
+                      : `<button type="button" class="btn btn-sm" data-action="studio-delete-project" data-slug="${escapeHtml(proj.slug)}">
+                           ${svgIcon('trash', { size: 14 })} Delete
+                         </button>`
+                  }
+                </div>
+              </div>`
+            )
+            .join('')}
+        </div>
+
+        <div class="studio-divider"></div>
+
+        <h3>${editingPost ? `Edit Tech Note: ${escapeHtml(editingPost.title)}` : 'Add Technical Chronicle'}</h3>
+        <form id="studioArticleForm" class="form-grid" novalidate>
+          <div class="studio-two-col">
+            <div class="field-group">
+              <label for="studioPostTitle" class="field-label">Article Title</label>
+              <input id="studioPostTitle" name="articleTitle" type="text" class="field-input" required placeholder="e.g. Async FastAPI Pitfalls" value="${escapeHtml(editingPost?.title || '')}" />
+            </div>
+            <div class="field-group">
+              <label for="studioPostTrack" class="field-label">Track</label>
+              <select id="studioPostTrack" name="articleTrack" class="field-input">
+                <option value="ml-ai"${editingPost?.track === 'ml-ai' ? ' selected' : ''}>ML &amp; AI</option>
+                <option value="full-stack"${editingPost?.track === 'full-stack' ? ' selected' : ''}>Full-Stack</option>
+                <option value="mlops-data"${editingPost?.track === 'mlops-data' ? ' selected' : ''}>Data &amp; MLOps</option>
+                <option value="backend"${editingPost?.track === 'backend' ? ' selected' : ''}>Backend Systems</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="studioPostSummary" class="field-label">Article Summary</label>
+            <textarea id="studioPostSummary" name="articleSummary" rows="2" class="field-input field-textarea" required>${escapeHtml(editingPost?.summary || '')}</textarea>
+          </div>
+          <p id="studioArticleError" class="field-error" role="alert" hidden></p>
+          <div class="hero-cta-row" style="margin-top:0">
+            <button type="submit" class="btn btn-primary btn-sm">${editingPost ? 'Save Article Changes' : 'Add Article'}</button>
+            ${
+              editingPost
+                ? `<button type="button" class="btn btn-sm" data-action="studio-cancel-edit-article">Cancel Edit</button>`
+                : ''
+            }
+          </div>
+        </form>
+
+        <div class="studio-list" style="margin-top:1rem">
+          ${articles
+            .map(
+              (post) => `
+              <div class="card studio-list-item">
+                <div>
+                  <strong>${escapeHtml(post.title)}</strong>
+                  <span class="badge badge-article">Tech Note</span>
+                </div>
+                <div class="studio-item-actions">
+                  <button type="button" class="btn btn-sm" data-action="studio-edit-article" data-slug="${escapeHtml(post.slug)}">
+                    ${svgIcon('edit', { size: 14 })} Edit
+                  </button>
+                  ${
+                    pendingDeleteArticleSlug === post.slug
+                      ? `<button type="button" class="btn btn-danger btn-sm" data-action="studio-confirm-delete-article" data-slug="${escapeHtml(post.slug)}">Confirm Delete</button>
+                         <button type="button" class="btn btn-sm" data-action="studio-cancel-delete-article">Cancel</button>`
+                      : `<button type="button" class="btn btn-sm" data-action="studio-delete-article" data-slug="${escapeHtml(post.slug)}">
+                           ${svgIcon('trash', { size: 14 })} Delete
+                         </button>`
+                  }
+                </div>
+              </div>`
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBackupTab(state) {
+    const { messages, backendApiUrl } = state;
+    return `
+      <div id="studioPanelBackup" role="tabpanel" aria-labelledby="studioTabBackup"${activeTab === 'backup' ? '' : ' hidden'}>
+        <div class="hero-cta-row" style="margin-top:0">
+          <button type="button" class="btn btn-primary btn-sm" data-action="export-json">${svgIcon('download', { size: 14 })} Export Portfolio JSON</button>
+          <button type="button" class="btn btn-sm" data-action="copy-backend-snippet">${svgIcon('code', { size: 14 })} Copy Hardened Backend Snippet</button>
+          ${
+            pendingResetConfirm
+              ? `<button type="button" class="btn btn-danger btn-sm" data-action="studio-confirm-reset">Confirm Reset Defaults</button>
+                 <button type="button" class="btn btn-sm" data-action="studio-cancel-reset">Cancel</button>`
+              : `<button type="button" class="btn btn-sm" data-action="studio-request-reset">Reset to Defaults</button>`
+          }
+        </div>
+
+        <div class="studio-divider"></div>
+
+        <div class="field-group">
+          <label for="studioImportFileInput" class="field-label">Import Portfolio Backup (.json)</label>
+          <input id="studioImportFileInput" type="file" class="field-input" accept="application/json,.json" />
+          <p id="studioImportError" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="studio-divider"></div>
+
+        <form id="studioApiUrlForm" class="form-grid" novalidate>
+          <div class="field-group">
+            <label for="studioApiUrlInput" class="field-label">Optional Contact Webhook URL (https://)</label>
+            <div class="studio-inline-row">
+              <input id="studioApiUrlInput" name="apiUrl" type="url" class="field-input" placeholder="https://api.example.com/api/contact" value="${escapeHtml(backendApiUrl)}" />
+              <button type="submit" class="btn btn-sm">Save Endpoint</button>
+            </div>
+          </div>
+          <p id="studioApiUrlError" class="field-error" role="alert" hidden></p>
+        </form>
+
+        <div class="studio-divider"></div>
+
+        <div id="studioMessagesInbox">
+          <div class="section-header" style="margin-bottom:0.5rem">
+            <h3 style="margin:0">Messages Inbox (${messages.length})</h3>
+            ${
+              messages.length > 0
+                ? `<button type="button" class="btn btn-sm" data-action="studio-clear-messages">Clear Inbox</button>`
+                : ''
+            }
+          </div>
+          ${
+            messages.length === 0
+              ? '<p class="timeline-desc">No visitor messages stored locally yet.</p>'
+              : messages
+                  .map(
+                    (m) => `
+                    <div class="card studio-message-card">
+                      <div class="studio-list-item">
+                        <div>
+                          <strong>${escapeHtml(m.subject)}</strong> &mdash; ${escapeHtml(m.name)} (&lt;${escapeHtml(m.email)}&gt;)
+                        </div>
+                        <button type="button" class="btn btn-sm" data-action="studio-delete-message" data-id="${escapeHtml(m.id)}">
+                          ${svgIcon('trash', { size: 14 })} Delete
+                        </button>
+                      </div>
+                      <p class="timeline-desc" style="margin-top:0.35rem">${escapeHtml(m.message)}</p>
+                    </div>`
+                  )
+                  .join('')
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function wireUnlockedEvents(panel) {
+    // Tab switching
+    const tabs = Array.from(panel.querySelectorAll('[role="tab"]'));
+    tabs.forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        activeTab = tabBtn.getAttribute('data-tab') || 'profile';
+        render(panel, tabBtn.id ? `#${tabBtn.id}` : '[role="tab"][aria-selected="true"]');
+      });
+      tabBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const idx = tabs.indexOf(tabBtn);
+          const nextIdx = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+          activeTab = tabs[nextIdx].getAttribute('data-tab') || 'profile';
+          render(panel, tabs[nextIdx].id ? `#${tabs[nextIdx].id}` : '[role="tab"][aria-selected="true"]');
+        }
+      });
+    });
+
+    // Profile form
+    document.getElementById('studioProfileForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const errEl = document.getElementById('studioProfileError');
+      const data = new FormData(form);
+      const rawAvatar = String(data.get('avatar') || '').trim();
+      const rawGithub = String(data.get('github') || '').trim();
+      const rawLinkedin = String(data.get('linkedin') || '').trim();
+
+      if (rawAvatar && !sanitizeUrl(rawAvatar, { allowDataImage: true })) {
+        if (errEl) {
+          errEl.textContent = 'Invalid avatar URL. Only https://, http://, or safe raster data:image URIs are allowed.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (rawGithub && !sanitizeUrl(rawGithub)) {
+        if (errEl) {
+          errEl.textContent = 'Invalid GitHub URL. Use https:// or http://.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (rawLinkedin && !sanitizeUrl(rawLinkedin)) {
+        if (errEl) {
+          errEl.textContent = 'Invalid LinkedIn URL. Use https:// or http://.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      if (errEl) errEl.hidden = true;
+      const res = store.updateProfile({
+        name: String(data.get('name') || ''),
+        role: String(data.get('role') || ''),
+        location: String(data.get('location') || ''),
+        availability: String(data.get('availability') || ''),
+        email: String(data.get('email') || ''),
+        phone: String(data.get('phone') || ''),
+        github: rawGithub,
+        linkedin: rawLinkedin,
+        avatar: rawAvatar,
+        bio: String(data.get('bio') || ''),
+      });
+      if (res.ok) {
+        showToast('Profile updated.');
+      } else if (errEl) {
+        errEl.textContent = res.error || 'Failed to update profile.';
+        errEl.hidden = false;
+      }
+    });
+
+    // Avatar file upload validation (MIME + <= 512KB)
+    document.getElementById('studioAvatarFileInput')?.addEventListener('change', (e) => {
+      const input = e.currentTarget;
+      const errEl = document.getElementById('studioAvatarUploadError');
+      const file = input.files?.[0];
+      if (!file) return;
+
+      if (!ALLOWED_AVATAR_TYPES.has(file.type)) {
+        if (errEl) {
+          errEl.textContent = 'Invalid file type. Upload a PNG, JPEG, WebP, or GIF image.';
+          errEl.hidden = false;
+        }
+        input.value = '';
+        return;
+      }
+      if (file.size > MAX_AVATAR_BYTES) {
+        if (errEl) {
+          errEl.textContent = 'Image exceeds 512 KB limit. Choose a smaller file.';
+          errEl.hidden = false;
+        }
+        input.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.addEventListener('load', () => {
+        const result = typeof reader.result === 'string' ? reader.result : '';
+        const safeDataUri = sanitizeUrl(result, { allowDataImage: true });
+        if (!safeDataUri) {
+          if (errEl) {
+            errEl.textContent = 'Unsupported image encoding.';
+            errEl.hidden = false;
+          }
+          return;
+        }
+        if (errEl) errEl.hidden = true;
+        const res = store.updateProfile({ avatar: safeDataUri });
+        if (res.ok) {
+          showToast('Avatar image updated.');
+          render(panel, '#studioAvatarFileInput');
+        }
+      });
+      reader.readAsDataURL(file);
+    });
+
+    // Change passcode
+    document.getElementById('studioPasscodeForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('studioNewPasscodeInput');
+      const errEl = document.getElementById('studioPasscodeError');
+      const res = await store.updateStudioPasscode(input?.value || '');
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error || 'Unable to update passcode.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      if (input) input.value = '';
+      showToast('Studio passcode updated.');
+    });
+
+    // Project Add / Edit form
+    document.getElementById('studioProjectForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const errEl = document.getElementById('studioProjectError');
+      const data = new FormData(form);
+
+      const title = trimNonEmpty(String(data.get('title') || ''));
+      const summary = trimNonEmpty(String(data.get('summary') || ''));
+      const rawGithub = String(data.get('githubUrl') || '').trim();
+      const rawLive = String(data.get('liveUrl') || '').trim();
+
+      if (!title) {
+        if (errEl) {
+          errEl.textContent = 'Project title cannot be empty.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (rawGithub && !sanitizeUrl(rawGithub)) {
+        if (errEl) {
+          errEl.textContent = 'Invalid GitHub URL. Only https:// or http:// URLs are allowed.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (rawLive && !sanitizeUrl(rawLive)) {
+        if (errEl) {
+          errEl.textContent = 'Invalid Live URL. Only https:// or http:// URLs are allowed.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      const existing = editingProjectSlug ? store.getProjectBySlug(editingProjectSlug) : null;
+      const techStack = String(data.get('techStack') || '')
+        .split(',')
+        .map((s) => trimNonEmpty(s))
+        .filter(Boolean);
+
+      const payload = {
+        ...(existing || {}),
+        title,
+        track: String(data.get('track') || 'full-stack'),
+        summary: summary || existing?.summary || 'Engineering case study on Vrittant.',
+        techStack: techStack.length > 0 ? techStack : existing?.techStack || [],
+        githubUrl: rawGithub,
+        liveUrl: rawLive,
+        caseStudy: {
+          ...(existing?.caseStudy || {}),
+          problem: trimNonEmpty(String(data.get('problem') || '')) || existing?.caseStudy?.problem || '',
+          outcomes: trimNonEmpty(String(data.get('outcomes') || '')) || existing?.caseStudy?.outcomes || '',
+        },
+      };
+
+      const res = store.upsertProject(payload);
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error || 'Unable to save project.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      editingProjectSlug = '';
+      showToast(existing ? 'Case study updated.' : 'New case study added.');
+      render(panel, '#studioProjTitle');
+    });
+
+    // Article Add / Edit form
+    document.getElementById('studioArticleForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const errEl = document.getElementById('studioArticleError');
+      const data = new FormData(form);
+      const title = trimNonEmpty(String(data.get('articleTitle') || ''));
+      const summary = trimNonEmpty(String(data.get('articleSummary') || ''));
+
+      if (!title || !summary) {
+        if (errEl) {
+          errEl.textContent = 'Article title and summary are required.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      const existing = editingArticleSlug ? store.getArticleBySlug(editingArticleSlug) : null;
+      const res = store.upsertArticle({
+        ...(existing || {}),
+        title,
+        track: String(data.get('articleTrack') || 'ml-ai'),
+        summary,
+      });
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error || 'Unable to save article.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+
+      editingArticleSlug = '';
+      showToast(existing ? 'Article updated.' : 'New article added.');
+      render(panel, '#studioPostTitle');
+    });
+
+    // JSON Import
+    document.getElementById('studioImportFileInput')?.addEventListener('change', (e) => {
+      const input = e.currentTarget;
+      const errEl = document.getElementById('studioImportError');
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.addEventListener('load', () => {
+        const text = typeof reader.result === 'string' ? reader.result : '';
+        const res = store.importPortfolioJson(text);
+        if (!res.ok) {
+          if (errEl) {
+            errEl.textContent = res.error || 'Invalid portfolio JSON file.';
+            errEl.hidden = false;
+          }
+          input.value = '';
+          return;
+        }
+        if (errEl) errEl.hidden = true;
+        showToast('Portfolio JSON imported.');
+        render(panel, '#studioImportFileInput');
+      });
+      reader.readAsText(file);
+    });
+
+    // Backend API URL form
+    document.getElementById('studioApiUrlForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('studioApiUrlInput');
+      const errEl = document.getElementById('studioApiUrlError');
+      const res = store.setBackendApiUrl(input?.value || '');
+      if (!res.ok) {
+        if (errEl) {
+          errEl.textContent = res.error || 'Invalid URL.';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      showToast(res.url ? 'Contact webhook saved.' : 'Contact webhook cleared.');
+      render(panel, '#studioApiUrlInput');
+    });
+
+    // Delegated button actions inside Studio panel (attach once per panel)
+    if (!panel.dataset.studioWired) {
+      panel.dataset.studioWired = 'true';
+      panel.addEventListener('click', async (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        const actionEl = target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.getAttribute('data-action');
+        const slug = actionEl.getAttribute('data-slug') || '';
+
+        if (action === 'close-modal') {
+          onClose();
+        } else if (action === 'lock-studio') {
+          unlocked = false;
+          editingProjectSlug = '';
+          pendingDeleteProjectSlug = '';
+          editingArticleSlug = '';
+          pendingDeleteArticleSlug = '';
+          pendingResetConfirm = false;
+          render(panel, '#studioPasscodeInput');
+        } else if (action === 'studio-edit-project') {
+          editingProjectSlug = slug;
+          pendingDeleteProjectSlug = '';
+          render(panel, '#studioProjTitle');
+        } else if (action === 'studio-cancel-edit-project') {
+          editingProjectSlug = '';
+          render(panel, '#studioProjTitle');
+        } else if (action === 'studio-delete-project') {
+          pendingDeleteProjectSlug = slug;
+          render(panel, '[data-action="studio-cancel-delete-project"]');
+        } else if (action === 'studio-cancel-delete-project') {
+          const prevSlug = pendingDeleteProjectSlug;
+          pendingDeleteProjectSlug = '';
+          render(
+            panel,
+            prevSlug ? `[data-action="studio-delete-project"][data-slug="${prevSlug}"]` : '#studioTabContent'
+          );
+        } else if (action === 'studio-confirm-delete-project') {
+          const res = store.deleteProject(slug);
+          pendingDeleteProjectSlug = '';
+          if (editingProjectSlug === slug) editingProjectSlug = '';
+          if (res.ok) showToast('Case study deleted.');
+          render(panel, '#studioProjTitle');
+        } else if (action === 'studio-edit-article') {
+          editingArticleSlug = slug;
+          pendingDeleteArticleSlug = '';
+          render(panel, '#studioPostTitle');
+        } else if (action === 'studio-cancel-edit-article') {
+          editingArticleSlug = '';
+          render(panel, '#studioPostTitle');
+        } else if (action === 'studio-delete-article') {
+          pendingDeleteArticleSlug = slug;
+          render(panel, '[data-action="studio-cancel-delete-article"]');
+        } else if (action === 'studio-cancel-delete-article') {
+          const prevSlug = pendingDeleteArticleSlug;
+          pendingDeleteArticleSlug = '';
+          render(
+            panel,
+            prevSlug ? `[data-action="studio-delete-article"][data-slug="${prevSlug}"]` : '#studioTabContent'
+          );
+        } else if (action === 'studio-confirm-delete-article') {
+          const res = store.deleteArticle(slug);
+          pendingDeleteArticleSlug = '';
+          if (editingArticleSlug === slug) editingArticleSlug = '';
+          if (res.ok) showToast('Article deleted.');
+          render(panel, '#studioPostTitle');
+        } else if (action === 'export-json') {
+          const json = store.exportPortfolioJson();
+          const copied = await copyTextToClipboard(json);
+          try {
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'vrittant-portfolio-backup.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+          } catch {
+            // Clipboard copy still succeeds in headless/restricted contexts
+          }
+          showToast(copied ? 'Portfolio JSON exported and copied.' : 'Portfolio JSON exported.');
+        } else if (action === 'copy-backend-snippet') {
+          const ok = await copyTextToClipboard(HARDENED_BACKEND_SNIPPET);
+          showToast(ok ? 'Hardened Express/Nodemailer snippet copied.' : 'Copy failed.');
+        } else if (action === 'studio-request-reset') {
+          pendingResetConfirm = true;
+          render(panel, '[data-action="studio-cancel-reset"]');
+        } else if (action === 'studio-cancel-reset') {
+          pendingResetConfirm = false;
+          render(panel, '[data-action="studio-request-reset"]');
+        } else if (action === 'studio-confirm-reset') {
+          store.resetToDefaults();
+          pendingResetConfirm = false;
+          editingProjectSlug = '';
+          editingArticleSlug = '';
+          showToast('Portfolio reset to verified defaults.');
+          render(panel, '[data-action="studio-request-reset"]');
+        } else if (action === 'studio-delete-message') {
+          const id = actionEl.getAttribute('data-id') || '';
+          if (store.deleteMessage(id).ok) {
+            showToast('Message removed.');
+            render(panel, '#studioTabBackup');
+          }
+        } else if (action === 'studio-clear-messages') {
+          if (store.clearMessages().ok) {
+            showToast('Inbox cleared.');
+            render(panel, '#studioTabBackup');
+          }
+        }
+      });
+    }
+  }
+
+  function restoreStudioFocus(panel, focusSelector = '', fallbackId = '') {
+    const modal = panel.closest('[role="dialog"]');
+    if (modal && modal.hidden) return;
+
+    const candidates = [];
+    if (focusSelector) candidates.push(panel.querySelector(focusSelector));
+    if (fallbackId) candidates.push(document.getElementById(fallbackId));
+    if (!unlocked) {
+      candidates.push(document.getElementById('studioPasscodeInput'));
+    } else {
+      candidates.push(panel.querySelector('[role="tab"][aria-selected="true"]'));
+    }
+    candidates.push(
+      panel.querySelector('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+
+    for (const el of candidates) {
+      if (el instanceof HTMLElement && !el.closest('[hidden]') && !el.hasAttribute('hidden')) {
+        el.focus();
+        return;
+      }
+    }
+  }
+
+  function render(panel, focusSelector = '') {
+    if (!panel) return;
+    const prevFocusId =
+      document.activeElement instanceof HTMLElement && panel.contains(document.activeElement)
+        ? document.activeElement.id
+        : '';
+
+    if (!unlocked) {
+      renderLocked(panel);
+      restoreStudioFocus(panel, focusSelector, prevFocusId);
+      return;
+    }
+
+    const state = store.getState();
+    panel.innerHTML = `
+      <div class="modal-header">
+        <div>
+          <h2 id="studioTitle" class="section-title">Author Studio (Unlocked)</h2>
+          <p class="section-subtitle">Local Browser Studio &mdash; edits persist in your browser's localStorage.</p>
+        </div>
+        <div class="studio-item-actions">
+          <button type="button" class="btn btn-sm" data-action="lock-studio">${svgIcon('lock', { size: 14 })} Lock Studio</button>
+          <button type="button" class="btn btn-icon" data-action="close-modal" aria-label="Close Author Studio">
+            ${svgIcon('x', { size: 18 })}
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="studio-tabs" role="tablist" aria-label="Author Studio sections">
+          <button
+            type="button"
+            role="tab"
+            id="studioTabProfile"
+            class="pill-btn"
+            data-tab="profile"
+            aria-selected="${String(activeTab === 'profile')}"
+            aria-controls="studioPanelProfile"
+          >Profile &amp; Avatar</button>
+          <button
+            type="button"
+            role="tab"
+            id="studioTabContent"
+            class="pill-btn"
+            data-tab="content"
+            aria-selected="${String(activeTab === 'content')}"
+            aria-controls="studioPanelContent"
+          >Projects &amp; Posts</button>
+          <button
+            type="button"
+            role="tab"
+            id="studioTabBackup"
+            class="pill-btn"
+            data-tab="backup"
+            aria-selected="${String(activeTab === 'backup')}"
+            aria-controls="studioPanelBackup"
+          >Backup &amp; Inbox (${state.messages.length})</button>
+        </div>
+
+        ${renderProfileTab(state.profile)}
+        ${renderContentTab(state.projects, state.articles)}
+        ${renderBackupTab(state)}
+      </div>
+    `;
+
+    wireUnlockedEvents(panel);
+    restoreStudioFocus(panel, focusSelector, prevFocusId);
+  }
+
+  return {
+    render,
+    isUnlocked: () => unlocked,
+    lock: () => {
+      unlocked = false;
+    },
+  };
+}
+
+__exports.createAuthorStudio = createAuthorStudio;
+  },
+  'src/main.js': function(__exports, __require) {
+const { createStore } = __require('src/state/store.js');
+const {
+  clearRoute,
+  initRouter,
+  navigateToPost,
+  navigateToProject,
+  navigateToTrack,
+  parseRoute,
+  replaceRoute,
+  updateDocumentTitle,
+} = __require('src/state/router.js');
+const { escapeHtml } = __require('src/utils/sanitize.js');
+const {
+  buildShareUrl,
+  copyTextToClipboard,
+  nativeShare,
+  projectToMarkdown,
+} = __require('src/utils/share.js');
+const { initHeader, syncSearchInputs, toggleTheme } = __require('src/components/Header.js');
+const { renderHero, renderJourney, renderTechMatrix } = __require('src/components/HeroAndSidebar.js');
+const { renderFeed, renderFilterControls } = __require('src/components/ChronicleFeed.js');
+const { selectArchitectureNode } = __require('src/components/ArchitectureSvg.js');
+const { renderCaseStudyReader } = __require('src/components/CaseStudyReader.js');
+const { renderArticleReader } = __require('src/components/ArticleReader.js');
+const { renderCommandPalette } = __require('src/components/CommandPalette.js');
+const {
+  initContactSection,
+  renderContactSidebar,
+  syncMailtoFallback,
+} = __require('src/components/ContactSection.js');
+const { createAuthorStudio } = __require('src/components/AuthorStudio.js');
+
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
+}
+
+function getFocusableElements(root) {
+  if (!root) return [];
+  return Array.from(
+    root.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => {
+    if (el.hasAttribute('hidden')) return false;
+    const style = window.getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' && !el.closest('[hidden]');
+  });
+}
+
+function isEditableFocused() {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement)) return false;
+  const tag = active.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable;
+}
+
+function initApp() {
+  const store = createStore();
+  let lastTriggerEl = null;
+  let activeModalId = null;
+
+  function closeAllModals(restoreFocus = true) {
+    for (const id of ['caseStudyModal', 'articleModal', 'commandPaletteModal', 'studioModal']) {
+      const el = document.getElementById(id);
+      if (el) el.hidden = true;
+    }
+    document.body.classList.remove('modal-open');
+    activeModalId = null;
+    if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
+  }
+
+  function openModal(modalId) {
+    if (!activeModalId && document.activeElement instanceof HTMLElement) {
+      lastTriggerEl = document.activeElement;
+    }
+    closeAllModals(false);
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    activeModalId = modalId;
+    const focusables = getFocusableElements(modal);
+    if (focusables.length > 0) {
+      focusables[0].focus();
+    }
+  }
+
+  function syncRouteAfterModalClose() {
+    replaceRoute({ track: store.getState().filters.track });
+  }
+
+  const authorStudio = createAuthorStudio(store, showToast, () => {
+    closeAllModals(true);
+    syncRouteAfterModalClose();
+    updateDocumentTitle(null, 'home');
   });
 
-  // Delegated click & form handlers
+  function openCaseStudy(slug, { syncUrl = true } = {}) {
+    const project = store.getProjectBySlug(slug);
+    if (!project) return;
+    const panel = document.getElementById('caseStudyPanel');
+    if (!panel) return;
+
+    renderCaseStudyReader(panel, project, store);
+    openModal('caseStudyModal');
+    if (syncUrl) navigateToProject(project.slug);
+    updateDocumentTitle(project, 'project');
+  }
+
+  function openArticle(slug, { syncUrl = true } = {}) {
+    const post = store.getArticleBySlug(slug);
+    if (!post) return;
+    const panel = document.getElementById('articlePanel');
+    if (!panel) return;
+
+    renderArticleReader(panel, post, store);
+    openModal('articleModal');
+    if (syncUrl) navigateToPost(post.slug);
+    updateDocumentTitle(post, 'post');
+  }
+
+  function openCommandPalette() {
+    const panel = document.getElementById('commandPalettePanel');
+    if (!panel) return;
+    renderCommandPalette(panel, store);
+    openModal('commandPaletteModal');
+    document.getElementById('paletteSearchInput')?.focus();
+  }
+
+  function openStudioModal() {
+    const panel = document.getElementById('studioPanel');
+    if (!panel) return;
+    authorStudio.render(panel);
+    openModal('studioModal');
+  }
+
+  function renderAllSections() {
+    const state = store.getState();
+    renderHero(document.getElementById('heroContent'), state);
+    renderFilterControls(store);
+    renderFeed(
+      document.getElementById('chronicleFeed'),
+      document.getElementById('emptyFeedState'),
+      store
+    );
+    renderTechMatrix(document.getElementById('techMatrix'), state);
+    renderJourney(document.getElementById('journeyGrid'), state);
+    renderContactSidebar(document.getElementById('contactDetailsCard'), state);
+  }
+
+  function handleRoute(route) {
+    if (route.studio) {
+      openStudioModal();
+      return;
+    }
+    if (route.type === 'project' && route.slug) {
+      openCaseStudy(route.slug, { syncUrl: false });
+      return;
+    }
+    if (route.type === 'post' && route.slug) {
+      openArticle(route.slug, { syncUrl: false });
+      return;
+    }
+    if (route.type === 'track' && route.track) {
+      store.setTrack(route.track);
+    } else if (route.type === 'home' && store.getState().filters.track !== 'all') {
+      store.setTrack('all');
+    }
+    closeAllModals(false);
+    updateDocumentTitle(null, 'home');
+  }
+
+  store.subscribe(renderAllSections);
+
+  initHeader(store);
+  initContactSection(store, showToast);
+
+  // Delegated click handler (supports both HTMLElement and inline SVGElement targets)
   document.addEventListener('click', async (e) => {
     const target = e.target;
-    if (!(target instanceof HTMLElement)) return;
+    if (!(target instanceof Element)) return;
 
     // Backdrop click closes active modal
     if (activeModalId && target.id === activeModalId) {
+      const wasContentModal =
+        activeModalId === 'caseStudyModal' ||
+        activeModalId === 'articleModal' ||
+        activeModalId === 'studioModal';
       closeAllModals(true);
-      clearRoute();
-      updateDocumentTitle(null, 'home');
+      if (wasContentModal) {
+        syncRouteAfterModalClose();
+        updateDocumentTitle(null, 'home');
+      }
+      return;
+    }
+
+    // Interactive SVG architecture node click
+    const archNode = target.closest('[data-arch-node]');
+    if (archNode) {
+      const slug = archNode.getAttribute('data-project') || '';
+      const nodeId = archNode.getAttribute('data-node-id') || '';
+      const proj = store.getProjectBySlug(slug);
+      if (proj) selectArchitectureNode(proj, nodeId);
       return;
     }
 
@@ -3401,7 +4916,12 @@ function initApp() {
     } else if (action === 'select-content-type') {
       store.setContentType(actionEl.getAttribute('data-content-type') || 'all');
     } else if (action === 'filter-tag') {
+      const tag = actionEl.getAttribute('data-tag') || actionEl.getAttribute('data-skill') || '';
+      store.setActiveTag(tag);
+      document.getElementById('chronicles')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (action === 'palette-filter-tag') {
       const tag = actionEl.getAttribute('data-tag') || '';
+      closeAllModals(false);
       store.setActiveTag(tag);
       document.getElementById('chronicles')?.scrollIntoView({ behavior: 'smooth' });
     } else if (action === 'clear-tag') {
@@ -3413,17 +4933,20 @@ function initApp() {
       syncSearchInputs('');
       store.resetFilters();
       clearRoute();
-    } else if (action === 'open-project') {
-      lastTriggerEl = actionEl;
+    } else if (action === 'open-project' || action === 'prev-project' || action === 'next-project') {
+      if (!activeModalId && actionEl instanceof HTMLElement) lastTriggerEl = actionEl;
       openCaseStudy(actionEl.getAttribute('data-slug') || '');
     } else if (action === 'open-article') {
-      lastTriggerEl = actionEl;
+      if (!activeModalId && actionEl instanceof HTMLElement) lastTriggerEl = actionEl;
       openArticle(actionEl.getAttribute('data-slug') || '');
     } else if (action === 'close-modal') {
-      const wasContentModal = activeModalId === 'caseStudyModal' || activeModalId === 'articleModal';
+      const wasContentModal =
+        activeModalId === 'caseStudyModal' ||
+        activeModalId === 'articleModal' ||
+        activeModalId === 'studioModal';
       closeAllModals(true);
       if (wasContentModal) {
-        clearRoute();
+        syncRouteAfterModalClose();
         updateDocumentTitle(null, 'home');
       }
     } else if (action === 'toggle-bookmark') {
@@ -3441,6 +4964,7 @@ function initApp() {
       const ok = await copyTextToClipboard(url);
       showToast(ok ? `Copied article link: ?post=${slug}` : url);
     } else if (action === 'copy-portfolio-link') {
+      if (activeModalId === 'commandPaletteModal') closeAllModals(false);
       const ok = await copyTextToClipboard(buildShareUrl({}));
       showToast(ok ? 'Portfolio link copied to clipboard.' : 'Copy failed.');
     } else if (action === 'copy-share-url') {
@@ -3465,20 +4989,6 @@ function initApp() {
       }
     } else if (action === 'print-case-study') {
       window.print();
-    } else if (action === 'select-arch-node') {
-      const proj = store.getProjectBySlug(actionEl.getAttribute('data-project') || '');
-      const nodeId = actionEl.getAttribute('data-node');
-      const node = proj?.architecture?.nodes?.find((n) => n.id === nodeId);
-      if (node) {
-        activeArchNodeId = node.id;
-        document.querySelectorAll('.arch-node-btn').forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-node') === activeArchNodeId));
-        });
-        const inspector = document.getElementById('archNodeInspector');
-        if (inspector) {
-          inspector.innerHTML = `<strong>${escapeHtml(node.label)}:</strong> ${escapeHtml(node.role)}`;
-        }
-      }
     } else if (action === 'copy-code') {
       const post = store.getArticleBySlug(actionEl.getAttribute('data-post') || '');
       const idx = Number(actionEl.getAttribute('data-sec'));
@@ -3494,88 +5004,122 @@ function initApp() {
       const subj = document.getElementById('contactSubject');
       if (subj) {
         subj.value = actionEl.getAttribute('data-subject') || '';
+        syncMailtoFallback(store);
         subj.focus();
       }
     } else if (action === 'open-command-palette') {
-      lastTriggerEl = actionEl;
+      if (actionEl instanceof HTMLElement) lastTriggerEl = actionEl;
       openCommandPalette();
+    } else if (action === 'toggle-theme-palette') {
+      toggleTheme();
+      closeAllModals(true);
+    } else if (action === 'jump-contact') {
+      closeAllModals(false);
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     } else if (action === 'open-studio') {
-      lastTriggerEl = actionEl;
+      if (!activeModalId && actionEl instanceof HTMLElement) lastTriggerEl = actionEl;
       openStudioModal();
-    } else if (action === 'lock-studio') {
-      studioUnlocked = false;
-      openStudioModal();
-    } else if (action === 'export-json') {
-      const ok = await copyTextToClipboard(store.exportPortfolioJson());
-      showToast(ok ? 'Portfolio JSON copied to clipboard.' : 'Export failed.');
-    } else if (action === 'copy-backend-snippet') {
-      const ok = await copyTextToClipboard(HARDENED_BACKEND_SNIPPET);
-      showToast(ok ? 'Hardened Express/Nodemailer snippet copied.' : 'Copy failed.');
     }
   });
 
-  document.addEventListener('submit', async (e) => {
-    const form = e.target;
-    if (!(form instanceof HTMLFormElement) || form.id !== 'studioUnlockForm') return;
-    e.preventDefault();
-    const passInput = document.getElementById('studioPasscodeInput');
-    const errEl = document.getElementById('studioAuthError');
-    const valid = await store.verifyStudioPasscode(passInput?.value || '');
-    if (valid) {
-      studioUnlocked = true;
-      openStudioModal();
-    } else if (errEl) {
-      errEl.textContent = 'Invalid passcode.';
-      errEl.hidden = false;
-    }
-  });
-
-  // Keyboard shortcuts & modal focus trap
+  // Keyboard shortcuts, SVG node inspection, & modal focus traps
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       openCommandPalette();
       return;
     }
+
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !activeModalId && !isEditableFocused()) {
+      e.preventDefault();
+      openCommandPalette();
+      return;
+    }
+
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
       e.preventDefault();
       openStudioModal();
       return;
     }
+
+    // Keyboard activation (Enter / Space) for inline SVG architecture nodes
+    const target = e.target;
+    if (target instanceof Element) {
+      const archNode = target.closest('[data-arch-node]');
+      if (archNode && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        const slug = archNode.getAttribute('data-project') || '';
+        const nodeId = archNode.getAttribute('data-node-id') || '';
+        const proj = store.getProjectBySlug(slug);
+        if (proj) selectArchitectureNode(proj, nodeId);
+        return;
+      }
+    }
+
     if (e.key === 'Escape' && activeModalId) {
-      const wasContentModal = activeModalId === 'caseStudyModal' || activeModalId === 'articleModal';
+      const wasContentModal =
+        activeModalId === 'caseStudyModal' ||
+        activeModalId === 'articleModal' ||
+        activeModalId === 'studioModal';
       closeAllModals(true);
       if (wasContentModal) {
-        clearRoute();
+        syncRouteAfterModalClose();
         updateDocumentTitle(null, 'home');
       }
       return;
     }
+
+    // ArrowLeft / ArrowRight case study navigation inside #caseStudyModal
+    if (
+      activeModalId === 'caseStudyModal' &&
+      (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
+      !isEditableFocused()
+    ) {
+      const actionName = e.key === 'ArrowRight' ? 'next-project' : 'prev-project';
+      const navBtn = document.querySelector(`#caseStudyModal [data-action="${actionName}"]`);
+      const nextSlug = navBtn?.getAttribute('data-slug') || '';
+      if (nextSlug) {
+        e.preventDefault();
+        openCaseStudy(nextSlug);
+      }
+      return;
+    }
+
     if (e.key === 'Tab' && activeModalId) {
       const modal = document.getElementById(activeModalId);
       const focusables = getFocusableElements(modal);
-      if (focusables.length === 0) return;
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      const activeEl = document.activeElement;
+      if (!modal || !modal.contains(activeEl)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && activeEl === first) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+      } else if (!e.shiftKey && activeEl === last) {
         e.preventDefault();
         first.focus();
       }
     }
   });
 
-  // Initial render & routing
-  syncThemeButton();
-  renderHero();
-  renderFilterControls();
-  renderFeed();
-  renderTechMatrix();
-  renderJourney();
-  renderContactSidebar();
+  // Expose safe read-only slug helper in case footer copyright needs dynamic escaping
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
+  const footerOwner = document.getElementById('footerOwner');
+  if (footerOwner) {
+    const ownerName = escapeHtml(store.getState().profile.name);
+    footerOwner.innerHTML = `&copy; <span id="footerYear">${new Date().getFullYear()}</span> ${ownerName} &middot; Vrittant (वृत्तान्त)`;
+  }
 
+  renderAllSections();
   initRouter(handleRoute);
   handleRoute(parseRoute());
 }

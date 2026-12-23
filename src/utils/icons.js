@@ -49,7 +49,7 @@ const ICON_PATHS = {
  */
 export function svgIcon(name, options = {}) {
   const { size = 18, className = '', label = '' } = options;
-  const path = ICON_PATHS[name] || ICON_PATHS.code;
+  const path = Object.hasOwn(ICON_PATHS, name) ? ICON_PATHS[name] : ICON_PATHS.code;
   const a11y = label
     ? `role="img" aria-label="${escapeHtml(label)}"`
     : 'aria-hidden="true"';
